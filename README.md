@@ -171,7 +171,7 @@ node --check data.js && node --check data-shop.js && node --check data-breeds.js
 node scripts/make-icons.js
 ```
 
-> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v8`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
+> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v9`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
 
 ### 本地存储结构
 

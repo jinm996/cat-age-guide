@@ -3,8 +3,9 @@
  * ------------------------------------------------------------
  * 维护说明：
  *   1. 每个品种是 breeds 中的独立对象，固定结构如下：
- *      { id, name, en, aliases[], coat, size, origin, lifespan, weight,
+ *      { id, name, en, aliases[], coat, size, origin, lifespan, weight, weightKg,
  *        temperament[], summary, sections[4]{key,icon,title,items[]}, watch[], refs[] }
+ *      weight 是展示文本（如 3.5–6 kg），weightKg 是对应的数值区间 [最低, 最高]，两者必须一致。
  *   2. coat 只能是：短毛 / 长毛 / 卷毛 / 无毛
  *      size 只能是：小型 / 中型 / 中大型 / 大型
  *      sections 的 key 固定为 feeding（喂养方式）、grooming（梳毛与清洁）、
@@ -12,6 +13,9 @@
  *   3. refs 引用本文件 references 或 data.js references 中的 id；
  *      新增内容请尽量附上指南、文献或权威机构来源。
  *   4. 修改后运行 node scripts/validate-data.js 校验结构与引用完整性。
+ *   5. 定量喂养的公共参数在 feedingBasis（热量密度、饮水、零食比例、营养底线）、
+ *      agePlans（7 档年龄的系数/餐次/养育重点）与 bcsScale（9 分制 BCS 与超出比例），
+ *      调整后同样跑校验脚本确认范围首尾相接、系数合法。
  *
  * 内容整理自公开兽医指南、学术文献与品种资料，仅供一般养护参考，
  * 不能替代执业兽医诊断与治疗，也不构成对任何繁育者的推荐。
