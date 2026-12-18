@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>猫生指南 · 按猫龄养猫</title>
-  <meta name="description" content="按猫龄查找养猫注意事项：从奶猫到老年猫的喂养、疫苗、护理、禁忌食物与急救指南。手机和电脑都能用。">
+  <title>猫生指南 · 搜一搜，猫的事都有答案</title>
+  <meta name="description" content="以搜索为核心的猫咪养护查询工具：猫呕吐、软便、尿闭、黑下巴怎么办？按猫龄养育、猫粮猫罐头猫条猫零食猫玩具选购攻略，附指南与学术参考来源。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBF6EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="猫生指南 · 按猫龄养猫">
-  <meta property="og:description" content="从奶猫到老年猫：按年龄查看喂养、疫苗、护理要点，还有禁忌食物与急救指引。">
+  <meta property="og:title" content="猫生指南 · 搜一搜，猫的事都有答案">
+  <meta property="og:description" content="猫咪状况处理、养育方法、选购攻略、急救禁忌与成长阶段，一个搜索框全部查到，附指南与学术参考来源。">
   <meta property="og:type" content="website">
 
   <link rel="manifest" href="./manifest.webmanifest">
@@ -25,7 +25,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#home" data-tab="home" aria-label="猫生指南 · 首页">
+      <a class="brand" href="#search" data-tab="search" aria-label="猫生指南 · 首页">
         <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
           <rect width="48" height="48" rx="14" fill="#E07A2E"/>
           <path d="M13.6 20.5 12 9.4l9 6.3Z" fill="#FFF"/>
@@ -39,7 +39,7 @@
         </svg>
         <span class="brand-text">
           <strong>猫生指南</strong>
-          <small>按猫龄养猫</small>
+          <small>搜一搜，猫的事都有答案</small>
         </span>
       </a>
 
@@ -50,12 +50,103 @@
   </header>
 
   <main id="main" class="container">
-    <!-- ============ 首页 ============ -->
-    <section id="tab-home" class="tab-panel">
-      <div class="hero">
-        <p class="eyebrow">CAT AGE GUIDE</p>
-        <h1>按猫龄养猫，<br>每一步都有数。</h1>
-        <p class="hero-sub">从奶猫到老年猫，选一个年龄，看这一阶段该做什么、该注意什么。</p>
+    <!-- ============ 搜索（首页） ============ -->
+    <section id="tab-search" class="tab-panel">
+      <div class="search-hero">
+        <p class="eyebrow">SEARCH FIRST · 猫咪养护查询</p>
+        <h1>猫怎么了？<br>搜一下。</h1>
+        <p class="hero-sub">输入症状、状况或选购问题，从状况处理、养育方法、选购攻略、急救与成长阶段里一起找答案。</p>
+        <div class="search-box">
+          <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.6"/>
+            <path d="m19.8 19.8-3.7-3.7"/>
+          </svg>
+          <input id="mainSearch" type="search" placeholder="试试：猫吐黄水、黑下巴、猫粮怎么选、猫条…" aria-label="搜索猫咪养护内容" autocomplete="off" enterkeyhint="search">
+          <button id="mainSearchClear" class="search-clear" type="button" aria-label="清空搜索" hidden>&times;</button>
+        </div>
+      </div>
+
+      <div id="searchEmpty" class="search-empty">
+        <section class="block" id="recentBlock" hidden aria-labelledby="recentTitle">
+          <div class="block-head">
+            <h2 id="recentTitle">最近搜索</h2>
+            <button class="link-btn" id="recentClear" type="button">清空记录</button>
+          </div>
+          <div class="chips" id="recentChips"></div>
+        </section>
+
+        <section class="block" aria-labelledby="hotTitle">
+          <div class="block-head">
+            <h2 id="hotTitle">热门搜索</h2>
+            <span class="muted">点一下直接查</span>
+          </div>
+          <div class="chips" id="hotSearches"></div>
+        </section>
+
+        <section class="block" aria-labelledby="browseTitle">
+          <div class="block-head">
+            <h2 id="browseTitle">按类别浏览</h2>
+            <span class="muted">也可以从分类慢慢看</span>
+          </div>
+          <div class="browse-grid" id="browseGrid"></div>
+        </section>
+
+        <div class="card active-cat-card" id="activeCatCard" hidden></div>
+      </div>
+
+      <div id="searchResults" class="search-results" hidden>
+        <div class="results-head">
+          <p id="searchSummary" class="results-summary" aria-live="polite"></p>
+          <div id="searchFilters" class="chips results-filters" role="group" aria-label="结果类型筛选"></div>
+        </div>
+        <div id="searchList" class="result-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ 状况（知识库） ============ -->
+    <section id="tab-library" class="tab-panel" hidden>
+      <div class="page-head">
+        <p class="eyebrow">SYMPTOMS &amp; CARE</p>
+        <h1>查状况与养育</h1>
+        <p class="hero-sub">按类别查看：常见状况先做什么、何时必须就医，以及日常养育方法。每条内容都附参考来源。</p>
+      </div>
+      <div id="libCats" class="chips" role="group" aria-label="状况分类"></div>
+      <div class="lib-toolbar">
+        <div id="libKinds" class="chips kind-chips" role="group" aria-label="内容类型"></div>
+        <p id="libCount" class="muted lib-count" aria-live="polite"></p>
+      </div>
+      <div id="libList" class="lib-list"></div>
+    </section>
+
+    <!-- ============ 购物攻略 ============ -->
+    <section id="tab-shopping" class="tab-panel" hidden>
+      <div class="page-head">
+        <p class="eyebrow">BUYING GUIDE</p>
+        <h1>选购攻略</h1>
+        <p class="hero-sub">看懂标签和配料表，再决定买什么：猫粮、猫罐头、猫条、猫零食、猫玩具，每篇都有可操作的判断标准。</p>
+      </div>
+
+      <div class="card principles-card" id="shoppingPrinciples"></div>
+
+      <div class="block">
+        <div class="block-head">
+          <h2>五篇攻略</h2>
+          <span class="muted">点击展开 · 附快检清单</span>
+        </div>
+        <div id="shopCats" class="chips shop-cats" role="group" aria-label="选购分类快捷跳转"></div>
+        <div id="shopList" class="shop-list"></div>
+      </div>
+
+      <p class="footnote">选购内容基于标签法规、营养标准与兽医指南整理，不构成对任何品牌的推荐；患病猫咪的饮食与用品请遵循兽医建议。</p>
+    </section>
+
+    <!-- ============ 阶段（年龄计算 + 多猫档案） ============ -->
+    <section id="tab-stages" class="tab-panel" hidden>
+      <div class="page-head">
+        <p class="eyebrow">LIFE STAGES &amp; AGE</p>
+        <h1>按月龄养猫</h1>
+        <p class="hero-sub">选择猫咪档案，或直接输入年龄，换算成人类年龄，查看这一阶段的照护要点与待办清单。</p>
+        <p class="stages-who" id="stagesWho"></p>
       </div>
 
       <div class="card age-card">
@@ -96,38 +187,15 @@
         <div id="currentStage"></div>
       </section>
 
+      <section class="block" aria-labelledby="allStagesTitle">
+        <div class="block-head">
+          <h2 id="allStagesTitle">全部七个阶段</h2>
+          <span class="muted">点击展开</span>
+        </div>
+        <div id="stagesList" class="stages-list"></div>
+      </section>
+
       <p class="footnote">内容仅供一般养护参考，不能替代执业兽医的诊断和治疗。紧急情况请查看「急救」页。</p>
-    </section>
-
-    <!-- ============ 阶段 ============ -->
-    <section id="tab-stages" class="tab-panel" hidden>
-      <div class="page-head">
-        <p class="eyebrow">LIFE STAGES</p>
-        <h1>七个成长阶段</h1>
-        <p class="hero-sub">从奶猫到老年猫，每个阶段该做什么，一次看完。</p>
-        <p class="stages-who" id="stagesWho"></p>
-      </div>
-      <div id="stagesList" class="stages-list"></div>
-    </section>
-
-    <!-- ============ 百科 ============ -->
-    <section id="tab-wiki" class="tab-panel" hidden>
-      <div class="page-head">
-        <p class="eyebrow">CARE NOTES</p>
-        <h1>养猫注意事项</h1>
-        <p class="hero-sub">喂养、医疗、行为、居家安全、清洁打理，遇到问题先搜一搜。</p>
-      </div>
-      <div class="search-wrap">
-        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.6"/>
-          <path d="m19.8 19.8-3.7-3.7"/>
-        </svg>
-        <input id="wikiSearch" type="search" placeholder="搜索：驱虫、尿闭、洗澡、乱尿…" aria-label="搜索注意事项" autocomplete="off">
-        <button id="wikiClear" class="search-clear" type="button" aria-label="清空搜索" hidden>&times;</button>
-      </div>
-      <div id="wikiCats" class="chips" role="group" aria-label="分类筛选"></div>
-      <p id="wikiCount" class="muted wiki-count" aria-live="polite"></p>
-      <div id="wikiList" class="note-list"></div>
     </section>
 
     <!-- ============ 急救 ============ -->
@@ -200,12 +268,16 @@
   </main>
 
   <footer class="footer">
-    <p><strong>猫生指南</strong> · MIT License · 欢迎提交 PR 补充内容</p>
-    <p class="footer-sub">所有数据只保存在你的浏览器本地，不会上传。内容仅供养护参考，不替代兽医诊疗。</p>
+    <p><strong>猫生指南</strong> · MIT License · 欢迎提交 PR 补充内容与修正出处</p>
+    <p class="footer-links">
+      <button class="link-btn" id="refsOpenBtn" type="button">查看全部参考来源（<span id="refCount">0</span>）</button>
+    </p>
+    <p class="footer-sub">所有个人数据只保存在你的浏览器本地，不会上传。内容仅供养护参考，不替代兽医诊疗。</p>
   </footer>
 
   <nav class="bottomnav" id="bottomNav" aria-label="底部导航"></nav>
 
+  <!-- 猫咪档案弹窗 -->
   <dialog id="catDialog" class="cat-dialog" aria-labelledby="catDialogTitle">
     <div class="dialog-inner">
       <div class="dialog-head">
@@ -245,11 +317,29 @@
     </div>
   </dialog>
 
+  <!-- 参考来源弹窗 -->
+  <dialog id="refsDialog" class="cat-dialog refs-dialog" aria-labelledby="refsDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="refsDialogTitle">参考来源</h2>
+          <p class="dialog-sub">指南、学术文献、法规标准与权威机构资料，点击标题可跳转原文</p>
+        </div>
+        <button class="dialog-close" id="refsDialogClose" type="button" aria-label="关闭参考来源">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <ol class="refs-full" id="refsList"></ol>
+        <p class="refs-note">部分文献需通过机构数据库访问，链接指向 DOI 或官方页面。内容整理于 2026-12，仅供一般参考，不能替代兽医诊疗；具体诊疗请以执业兽医意见为准。</p>
+      </div>
+    </div>
+  </dialog>
+
   <noscript>
     <p class="noscript">猫生指南需要启用 JavaScript 才能使用。</p>
   </noscript>
 
   <script src="./data.js"></script>
+  <script src="./data-shop.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

@@ -1,11 +1,12 @@
 /*
- * 猫生指南 · 交互逻辑
- * 零依赖原生 JS，数据来自 data.js（window.CAT_DATA）。
+ * 猫生指南 · 交互逻辑（v2.0 · 搜索优先）
+ * 零依赖原生 JS：数据来自 data.js（window.CAT_DATA）与 data-shop.js（window.CAT_SHOPPING）。
  */
 (function () {
   'use strict';
 
   var DATA = window.CAT_DATA;
+  var SHOP = window.CAT_SHOPPING || { principles: null, categories: [], guides: [] };
   if (!DATA) return;
 
   var MAX_MONTHS = 300; // 25 岁
@@ -15,13 +16,16 @@
   var STORE_ACTIVE = 'catguide:active';
   var STORE_THEME = 'catguide:theme';
   var STORE_VET = 'catguide:vet';
+  var STORE_RECENT = 'catguide:recent';
+  var MAX_RECENT = 8;
 
   var AVATAR_COLORS = ['#E07A2E', '#558B6B', '#4C7FA3', '#BF6577', '#8668B0', '#9A7647'];
 
   var TABS = [
-    { id: 'home', label: '首页', icon: 'home' },
+    { id: 'search', label: '搜索', icon: 'search' },
+    { id: 'library', label: '状况', icon: 'book' },
+    { id: 'shopping', label: '购物', icon: 'bag' },
     { id: 'stages', label: '阶段', icon: 'paw' },
-    { id: 'wiki', label: '百科', icon: 'book' },
     { id: 'emergency', label: '急救', icon: 'medical' }
   ];
 
@@ -33,13 +37,27 @@
     { label: '2 岁', m: 24 },
     { label: '4 岁', m: 48 },
     { label: '7 岁', m: 84 },
-    { label: '11 岁', m: 132 },
+    { label: '10 岁', m: 120 },
     { label: '15 岁', m: 180 }
   ];
 
+  var HOT_SEARCHES = ['猫吐黄水', '软便', '尿闭', '黑下巴', '打喷嚏', '应激', '驱虫', '猫粮怎么选', '猫罐头', '猫条', '猫玩具', '猫零食'];
+
   var LEVEL_TEXT = { high: '高危', mid: '危险', watch: '留意' };
 
+  var TYPE_LABEL = { symptom: '状况', care: '养育', shop: '购物', toxic: '禁忌', flag: '急救', step: '急救', stage: '阶段' };
+
+  var FILTER_GROUPS = [
+    { id: 'all', label: '全部' },
+    { id: 'symptom', label: '状况' },
+    { id: 'care', label: '养育' },
+    { id: 'shop', label: '购物' },
+    { id: 'emergency', label: '急救' },
+    { id: 'stage', label: '阶段' }
+  ];
+
   var ICONS = {
+    search: '<circle cx="11" cy="11" r="6.6"/><path d="m19.8 19.8-3.7-3.7"/>',
     home: '<path d="M3 10.8 12 3l9 7.8"/><path d="M5.5 9.3V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.3"/><path d="M9.5 20.5v-5.8h5v5.8"/>',
     paw: '<g fill="currentColor" stroke="none"><ellipse cx="12" cy="15.4" rx="4.3" ry="3.5"/><ellipse cx="6.1" cy="10.9" rx="1.9" ry="2.5" transform="rotate(-18 6.1 10.9)"/><ellipse cx="9.9" cy="7.1" rx="1.9" ry="2.6" transform="rotate(-6 9.9 7.1)"/><ellipse cx="14.1" cy="7.1" rx="1.9" ry="2.6" transform="rotate(6 14.1 7.1)"/><ellipse cx="17.9" cy="10.9" rx="1.9" ry="2.5" transform="rotate(18 17.9 10.9)"/></g>',
     book: '<path d="M2.5 5.2h6.3A3.2 3.2 0 0 1 12 8.4v12.1a2.7 2.7 0 0 0-2.7-2.5H2.5Z"/><path d="M21.5 5.2h-6.3A3.2 3.2 0 0 0 12 8.4v12.1a2.7 2.7 0 0 1 2.7-2.5h6.8Z"/>',
@@ -54,7 +72,16 @@
     chevron: '<path d="m6 9 6 6 6-6"/>',
     reset: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.8v4.6h-4.6"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
-    edit: '<path d="M4 20h4l10-10-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>'
+    bag: '<path d="M5.2 8.5h13.6l-1.2 10.3a2.2 2.2 0 0 1-2.2 1.9H8.6a2.2 2.2 0 0 1-2.2-1.9Z"/><path d="M8.8 10.5V7.2a3.2 3.2 0 0 1 6.4 0v3.3"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/>',
+    wind: '<path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M3 12h14a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 16h6.5a2.4 2.4 0 1 1-2.4 2.4"/>',
+    sparkles: '<path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7Z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>',
+    tooth: '<path d="M7.2 3.5c1.9 0 3 1 4.8 1s2.9-1 4.8-1c2.1 0 3.2 2.1 3.2 5.2 0 4.6-1.4 6.7-2.4 10.5-.6 2.3-2.3 2-2.6-.4-.4-3-.8-5-3-5s-2.6 2-3 5c-.3 2.4-2 2.7-2.6.4C5.4 15.4 4 13.3 4 8.7c0-3.1 1.1-5.2 3.2-5.2Z"/>',
+    alert: '<path d="M12 3.6 2.9 19.3h18.2Z"/><path d="M12 9.8v4.6"/><circle cx="12" cy="16.9" r=".7" fill="currentColor" stroke="none"/>',
+    can: '<path d="M5.5 9.5h13v8a3.2 3.2 0 0 1-3.2 3.2h-6.6a3.2 3.2 0 0 1-3.2-3.2Z"/><ellipse cx="12" cy="9.5" rx="6.5" ry="2.3"/>',
+    sachet: '<path d="M7.5 4h9l1.8 2.6L16.5 20h-9L5.7 6.6Z"/><path d="M8.8 8.6h6.4"/><path d="M10 12.5h4"/>',
+    snack: '<circle cx="12" cy="12" r="8.3"/><circle cx="9.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="11.3" cy="14.4" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="14.2" r=".8" fill="currentColor" stroke="none"/>',
+    toy: '<circle cx="12" cy="12" r="8.5"/><path d="M5 9c4 2 10 2 14 0M5 15c4-2 10-2 14 0M12 3.5c-3 5-3 12 0 17"/>'
   };
 
   /* ---------- 小工具 ---------- */
@@ -74,6 +101,10 @@
     return String(value).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
   var store = {
@@ -124,6 +155,16 @@
     var r = m % 12;
     return y + ' 岁' + (r ? ' ' + r + ' 个月' : '');
   }
+
+  /* ---------- 数据查找 ---------- */
+  var REF_MAP = {};
+  DATA.references.forEach(function (r) { REF_MAP[r.id] = r; });
+
+  var GUIDE_MAP = {};
+  (SHOP.guides || []).forEach(function (g) { GUIDE_MAP[g.id] = g; });
+
+  var ENTRY_MAP = {};
+  DATA.library.forEach(function (e) { ENTRY_MAP[e.id] = e; });
 
   function stageFor(m) {
     for (var i = 0; i < DATA.stages.length; i++) {
@@ -203,15 +244,18 @@
   }
 
   var state = {
+    view: 'search',
+    searchQuery: '',
+    searchFilter: 'all',
+    recent: [],
+    libCat: 'all',
+    libKind: 'all',
+    toxicCat: 'all',
     profiles: [],
     activeId: '',
     months: 3,
     checks: {},
-    wikiCat: 'all',
-    wikiQuery: '',
-    toxicCat: 'all',
     openStages: {},
-    view: 'home',
     vetTimer: null
   };
 
@@ -258,7 +302,273 @@
     return isFinite(v) && v > 0 ? v : 0;
   }
 
-  /* ---------- 导航 ---------- */
+  /* ============================================================
+   * 搜索索引与匹配
+   * ============================================================ */
+  var INDEX = [];
+
+  function makeIndexEntry(type, id, title, aliases, tags, body, raw) {
+    return {
+      type: type, id: id, title: title || '',
+      aliases: aliases || [], tags: tags || [], body: body || '', raw: raw,
+      _title: (title || '').toLowerCase(),
+      _aliases: (aliases || []).join(' ').toLowerCase(),
+      _tags: (tags || []).join(' ').toLowerCase(),
+      _body: (body || '').toLowerCase()
+    };
+  }
+
+  function buildSearchIndex() {
+    var idx = [];
+
+    DATA.library.forEach(function (e) {
+      var body = [e.summary || ''].concat(e.steps || [], e.vet || [], e.prevent || []).join(' ');
+      idx.push(makeIndexEntry(
+        e.kind === 'symptom' ? 'symptom' : 'care', e.id, e.title,
+        (e.aliases || []).concat(categoryOf(e.cat).name), e.tags || [], body, e
+      ));
+    });
+
+    (SHOP.guides || []).forEach(function (g) {
+      var body = [g.tagline, g.verdict].concat(
+        (g.sections || []).reduce(function (arr, s) { return arr.concat(s.title, s.items); }, []),
+        g.checklist || [], g.pitfalls || []
+      ).join(' ');
+      idx.push(makeIndexEntry('shop', g.id, g.name + '怎么选', g.aliases || [], g.tags || [], body, g));
+    });
+
+    DATA.toxics.forEach(function (t, i) {
+      var groupName = '';
+      DATA.toxicGroups.forEach(function (g) { if (g.id === t.group) groupName = g.name; });
+      idx.push(makeIndexEntry(
+        'toxic', 'toxic-' + i, t.name,
+        ['有毒', '毒物', '禁忌', '不能吃', '误食', groupName],
+        ['毒物', '有毒', '禁忌', '不能吃', '误食', groupName], t.note, { toxic: t }
+      ));
+    });
+
+    DATA.redFlags.forEach(function (f, i) {
+      idx.push(makeIndexEntry('flag', 'flag-' + i, f.title, ['急救', '急诊', '红旗', '立刻就医', '危险', '中毒'], ['急救', '急诊', '红旗'], f.desc, { flag: f }));
+    });
+
+    DATA.emergencySteps.forEach(function (s, i) {
+      idx.push(makeIndexEntry('step', 'step-' + i, s.title, ['急救', '急救步骤', '处理'], ['急救', '步骤', '处理'], s.text, { step: s }));
+    });
+
+    DATA.stages.forEach(function (s) {
+      var body = [s.tagline, s.intro].concat(
+        (s.sections || []).reduce(function (arr, sec) { return arr.concat(sec.title, sec.items); }, []),
+        (s.checklist || []).map(function (c) { return c.text; })
+      ).join(' ');
+      idx.push(makeIndexEntry(
+        'stage', s.id, s.name + ' · ' + s.range,
+        [s.name, s.range, s.aa, s.en, '月龄', '阶段', '年龄'],
+        ['阶段', '月龄', '年龄', s.name, s.range, s.aa], body, s
+      ));
+    });
+
+    return idx;
+  }
+
+  function normalizeQuery(q) {
+    return q.toLowerCase()
+      .replace(/猫咪/g, '猫')
+      .replace(/猫猫/g, '猫')
+      .replace(/[？?！!。.，,]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // 把查询拆成“词组”，每个词组给出原形和去掉疑问/语气词后的备选
+  function buildTermGroups(norm) {
+    return norm.split(/[\s、；;:：""''（）()]+/).filter(Boolean).map(function (part) {
+      var alts = [part];
+      var cleaned = part
+        .replace(/(怎么办|怎么回事|怎么处理|如何|为什么|能不能|可以吗|可以|吗|呢|呀|啊|吧)/g, '')
+        .replace(/[了的]/g, '')
+        .trim();
+      if (cleaned && cleaned !== part) alts.push(cleaned);
+      return alts;
+    });
+  }
+
+  function scoreEntry(entry, norm, groups) {
+    var score = 0;
+    for (var i = 0; i < groups.length; i++) {
+      var alts = groups[i];
+      var best = 0;
+      for (var j = 0; j < alts.length; j++) {
+        var w = alts[j];
+        var s = 0;
+        if (entry._title.indexOf(w) !== -1) s = 8;
+        else if (entry._aliases.indexOf(w) !== -1) s = 6;
+        else if (entry._tags.indexOf(w) !== -1) s = 4;
+        else if (entry._body.indexOf(w) !== -1) s = 2;
+        if (s > best) best = s;
+      }
+      if (!best) return 0; // 多个词组必须全部命中
+      score += best;
+    }
+    if (norm.length >= 2) {
+      if (entry._title.indexOf(norm) !== -1) score += 6;
+      else if (entry._aliases.indexOf(norm) !== -1) score += 4;
+    }
+    if (entry.type === 'symptom' || entry.type === 'shop') score += 0.5;
+    return score;
+  }
+
+  var FUZZY_STOP_WORDS = [
+    '怎么回事', '怎么处理', '怎么办', '为什么', '能不能', '可以吗', '要不要', '是不是', '有没有',
+    '是什么', '有哪些', '我们家', '请问', '我家', '小猫', '猫咪', '猫猫', '一直', '总是', '老是',
+    '经常', '突然', '最近', '今天', '昨天', '好像', '有点', '一点', '一个', '一下', '需要',
+    '应该', '因为', '什么', '原因', '哪些', '怎么', '如何', '可以', '还是', '或者', '吗', '呢',
+    '啊', '吧', '了', '的', '呀', '哦', '嘛', '和', '与', '及', '就', '都', '也', '很', '太',
+    '特别', '非常', '比较'
+  ].sort(function (a, b) { return b.length - a.length; });
+
+  function stripFillers(text) {
+    var out = text;
+    FUZZY_STOP_WORDS.forEach(function (w) { out = out.split(w).join(''); });
+    return out;
+  }
+
+  // 精确匹配为 0 时的中文二元组近似匹配
+  function fuzzySearch(norm) {
+    var cleaned = stripFillers(norm).replace(/[^\u4e00-\u9fa5a-z0-9]/g, '');
+    if (!cleaned) cleaned = norm.replace(/[^\u4e00-\u9fa5a-z0-9]/g, '');
+    var grams = [];
+    if (cleaned.length >= 2) {
+      for (var i = 0; i < cleaned.length - 1; i++) grams.push(cleaned.slice(i, i + 2));
+    } else if (cleaned.length === 1) {
+      grams = [cleaned];
+    }
+    grams = grams.filter(function (g, idx) { return grams.indexOf(g) === idx; });
+    if (!grams.length) return { hits: [], grams: [] };
+
+    var need = Math.max(1, Math.min(3, Math.ceil(grams.length * 0.34)));
+    if (grams.length >= 3) need = Math.max(2, need);
+
+    var hits = [];
+    INDEX.forEach(function (entry) {
+      var matched = 0;
+      var score = 0;
+      grams.forEach(function (gr) {
+        var s = 0;
+        if (entry._title.indexOf(gr) !== -1) s = 7;
+        else if (entry._aliases.indexOf(gr) !== -1) s = 5;
+        else if (entry._tags.indexOf(gr) !== -1) s = 3;
+        else if (entry._body.indexOf(gr) !== -1) s = 1;
+        if (s) { matched++; score += s; }
+      });
+      if (matched >= need && score >= 2) hits.push({ entry: entry, score: score + matched });
+    });
+    hits.sort(function (a, b) { return b.score - a.score; });
+    return { hits: hits, grams: grams };
+  }
+
+  function searchAll(query) {
+    var q = query.trim().toLowerCase();
+    if (!q) return { total: 0, items: [], terms: [], fuzzy: false };
+
+    var norm = normalizeQuery(q);
+    var groups = buildTermGroups(norm);
+
+    var hits = [];
+    INDEX.forEach(function (entry) {
+      var score = scoreEntry(entry, norm, groups);
+      if (score > 0) hits.push({ entry: entry, score: score });
+    });
+
+    var terms = [];
+    groups.forEach(function (g) {
+      g.forEach(function (t) { if (terms.indexOf(t) === -1) terms.push(t); });
+    });
+
+    var fuzzy = false;
+    if (!hits.length) {
+      fuzzy = true;
+      var fb = fuzzySearch(norm);
+      hits = fb.hits;
+      terms = fb.grams;
+    }
+
+    hits.sort(function (a, b) { return b.score - a.score; });
+    return { total: hits.length, items: hits, terms: terms, fuzzy: fuzzy };
+  }
+
+  function highlight(text, terms) {
+    var safe = escapeHtml(text == null ? '' : text);
+    if (!terms || !terms.length) return safe;
+    var list = terms.filter(function (t) { return t; }).slice().sort(function (a, b) { return b.length - a.length; });
+    if (!list.length) return safe;
+    try {
+      var re = new RegExp('(' + list.map(escapeRegExp).join('|') + ')', 'gi');
+      return safe.replace(re, '<mark>$1</mark>');
+    } catch (e) {
+      return safe;
+    }
+  }
+
+  function containsAny(text, terms) {
+    var low = String(text).toLowerCase();
+    for (var i = 0; i < terms.length; i++) {
+      if (terms[i] && low.indexOf(terms[i].toLowerCase()) !== -1) return true;
+    }
+    return false;
+  }
+
+  function filterGroupOf(type) {
+    if (type === 'symptom') return 'symptom';
+    if (type === 'care') return 'care';
+    if (type === 'shop') return 'shop';
+    if (type === 'stage') return 'stage';
+    return 'emergency';
+  }
+
+  /* ---------- 参考来源 ---------- */
+  function refsHtml(ids) {
+    if (!ids || !ids.length) return '';
+    var html = '<div class="refs"><span class="refs-label">参考来源</span>';
+    ids.forEach(function (id) {
+      var r = REF_MAP[id];
+      if (!r) return;
+      if (r.url) {
+        html += '<a class="ref-chip" href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(r.detail) + '">' + escapeHtml(r.label) + '</a>';
+      } else {
+        html += '<span class="ref-chip" title="' + escapeHtml(r.detail) + '">' + escapeHtml(r.label) + '</span>';
+      }
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function openRefsDialog() {
+    $('#refsList').innerHTML = DATA.references.map(function (r) {
+      var title = r.url
+        ? '<a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(r.label) + '</a>'
+        : escapeHtml(r.label);
+      return '<li>' + title + '<div class="ref-detail">' + escapeHtml(r.detail) + '</div></li>';
+    }).join('');
+    var dlg = $('#refsDialog');
+    if (dlg.showModal) {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+  }
+
+  function closeRefsDialog() {
+    var dlg = $('#refsDialog');
+    if (dlg.close) {
+      if (dlg.open) dlg.close();
+    } else {
+      dlg.removeAttribute('open');
+    }
+  }
+
+  /* ============================================================
+   * 导航
+   * ============================================================ */
   function renderNavs() {
     $('#topNav').innerHTML = TABS.map(function (t) {
       return '<button class="topnav-item" type="button" data-tab="' + t.id + '">' +
@@ -267,19 +577,21 @@
 
     $('#bottomNav').innerHTML = TABS.map(function (t) {
       return '<button class="bn-item" type="button" data-tab="' + t.id + '">' +
-        '<span class="bn-ic">' + icon(t.icon, 22) + '</span><span>' + t.label + '</span></button>';
+        '<span class="bn-ic">' + icon(t.icon, 21) + '</span><span>' + t.label + '</span></button>';
     }).join('');
   }
 
   function switchTab(id, skipHistory) {
     var valid = TABS.some(function (t) { return t.id === id; });
-    if (!valid) id = 'home';
+    if (!valid) id = 'search';
     state.view = id;
 
     $$('.tab-panel').forEach(function (panel) {
       panel.hidden = panel.id !== 'tab-' + id;
     });
     $$('[data-tab]').forEach(function (btn) {
+      if (!btn.classList) return;
+      if (!btn.classList.contains('topnav-item') && !btn.classList.contains('bn-item')) return;
       var active = btn.dataset.tab === id;
       btn.classList.toggle('is-active', active);
       if (active) btn.setAttribute('aria-current', 'page');
@@ -293,15 +605,450 @@
     }
 
     if (id === 'stages') renderStages();
+    if (id === 'search' && state.searchQuery.trim()) renderSearchResults();
 
     window.scrollTo(0, 0);
   }
 
-  /* ---------- 首页：年龄控制 ---------- */
+  /* ============================================================
+   * 搜索首页
+   * ============================================================ */
+  function loadRecent() {
+    var arr = store.get(STORE_RECENT, []);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(function (s) { return typeof s === 'string' && s.trim(); }).slice(0, MAX_RECENT);
+  }
+
+  function addRecent(term) {
+    term = String(term || '').trim();
+    if (!term) return;
+    var arr = loadRecent().filter(function (s) { return s !== term; });
+    arr.unshift(term);
+    state.recent = arr.slice(0, MAX_RECENT);
+    store.set(STORE_RECENT, state.recent);
+    renderRecent();
+  }
+
+  function clearRecent() {
+    state.recent = [];
+    store.set(STORE_RECENT, []);
+    renderRecent();
+  }
+
+  function renderRecent() {
+    var block = $('#recentBlock');
+    if (!state.recent.length) {
+      block.hidden = true;
+      $('#recentChips').innerHTML = '';
+      return;
+    }
+    block.hidden = false;
+    $('#recentChips').innerHTML = state.recent.map(function (t) {
+      return '<button class="chip" type="button" data-search="' + escapeHtml(t) + '">' +
+        icon('clock', 13) + escapeHtml(t) + '</button>';
+    }).join('');
+  }
+
+  function renderHotSearches() {
+    $('#hotSearches').innerHTML = HOT_SEARCHES.map(function (t) {
+      return '<button class="chip" type="button" data-search="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
+    }).join('');
+  }
+
+  function renderBrowseGrid() {
+    var symptomCount = DATA.library.filter(function (e) { return e.kind === 'symptom'; }).length;
+    var careCount = DATA.library.length - symptomCount;
+    var cards = [
+      { tab: 'library', icon: 'book', title: '状况处理', desc: symptomCount + ' 条常见状况：先做什么、何时就医', extra: '另含养育方法 ' + careCount + ' 条' },
+      { tab: 'shopping', icon: 'bag', title: '选购攻略', desc: (SHOP.guides || []).length + ' 篇：猫粮、猫罐头、猫条、猫零食、猫玩具', extra: '判断标准与避坑' },
+      { tab: 'stages', icon: 'paw', title: '成长阶段', desc: '7 个阶段：0–2 月到 10 岁以上，含年龄换算', extra: '多猫档案在此管理' },
+      { tab: 'emergency', icon: 'alert', title: '急救与禁忌', desc: DATA.redFlags.length + ' 条红旗信号 · ' + DATA.toxics.length + ' 项禁忌', extra: '急救步骤与联系卡' }
+    ];
+    $('#browseGrid').innerHTML = cards.map(function (c) {
+      return '<button class="card browse-card" type="button" data-tab="' + c.tab + '">' +
+        '<span class="browse-icon" aria-hidden="true">' + icon(c.icon, 21) + '</span>' +
+        '<span class="browse-title">' + c.title + '</span>' +
+        '<span class="browse-desc">' + c.desc + '</span>' +
+        '<span class="browse-extra">' + c.extra + ' →</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderActiveCatCard() {
+    var box = $('#activeCatCard');
+    if (!box) return;
+    var p = activeProfile();
+    if (!p) { box.hidden = true; return; }
+    var stage = stageFor(p.months);
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="active-cat-main">' +
+        '<span class="cat-avatar" style="--avi:' + avatarColor(p) + '" aria-hidden="true">' + escapeHtml(avatarText(p.name)) + '</span>' +
+        '<div class="active-cat-text">' +
+          '<span class="active-cat-label">当前档案</span>' +
+          '<strong>' + escapeHtml(p.name) + ' · ' + escapeHtml(formatCatAge(p.months)) + ' · ' + escapeHtml(stage.name) + '</strong>' +
+        '</div>' +
+      '</div>' +
+      '<button class="link-btn" type="button" data-tab="stages">看阶段照护 →</button>';
+  }
+
+  function applySearchChip(term) {
+    var input = $('#mainSearch');
+    input.value = term;
+    state.searchQuery = term;
+    state.searchFilter = 'all';
+    $('#mainSearchClear').hidden = false;
+    addRecent(term);
+    renderSearchResults();
+    window.setTimeout(function () {
+      var target = $('#searchResults');
+      if (target.hidden) return;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }, 30);
+  }
+
+  function renderSearchFilters(counts) {
+    var html = '';
+    FILTER_GROUPS.forEach(function (g) {
+      var count = g.id === 'all' ? counts.all : (counts[g.id] || 0);
+      if (g.id !== 'all' && !count) return;
+      var active = state.searchFilter === g.id;
+      html += '<button class="chip chip-sm' + (active ? ' is-active' : '') + '" type="button" data-result-filter="' + g.id +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + g.label +
+        ' <span class="chip-count">' + count + '</span></button>';
+    });
+    $('#searchFilters').innerHTML = html;
+  }
+
+  function renderSearchResults() {
+    var q = state.searchQuery.trim();
+    var emptyBox = $('#searchEmpty');
+    var resultsBox = $('#searchResults');
+
+    if (!q) {
+      emptyBox.hidden = false;
+      resultsBox.hidden = true;
+      renderRecent();
+      renderActiveCatCard();
+      return;
+    }
+
+    var res = searchAll(q);
+    var counts = { all: res.total };
+    res.items.forEach(function (h) {
+      var grp = filterGroupOf(h.entry.type);
+      counts[grp] = (counts[grp] || 0) + 1;
+    });
+    if (state.searchFilter !== 'all' && !counts[state.searchFilter]) state.searchFilter = 'all';
+    var filtered = state.searchFilter === 'all'
+      ? res.items
+      : res.items.filter(function (h) { return filterGroupOf(h.entry.type) === state.searchFilter; });
+
+    emptyBox.hidden = true;
+    resultsBox.hidden = false;
+
+    var summary = '';
+    if (!res.total) summary = '没有找到与“' + q + '”相关的内容';
+    else if (res.fuzzy) summary = '按关键词相似度找到 ' + res.total + ' 条结果（精确匹配为 0，可换个更短的关键词）';
+    else summary = '找到 ' + res.total + ' 条与“' + q + '”相关的内容';
+    $('#searchSummary').textContent = summary;
+
+    renderSearchFilters(counts);
+
+    if (!res.total) {
+      var tryList = ['呕吐', '软便', '应激', '猫粮怎么选', '猫条', '驱虫'];
+      $('#searchList').innerHTML = '<div class="empty"><strong>换个说法试试</strong>' +
+        '试试更短的关键词，比如“呕吐”“猫条”；或者从下面的常见问题开始：' +
+        '<div class="chips empty-chips">' + tryList.map(function (t) {
+          return '<button class="chip" type="button" data-search="' + t + '">' + t + '</button>';
+        }).join('') + '</div></div>';
+      return;
+    }
+
+    var html = filtered.map(function (h, idx) {
+      var open = idx < 3;
+      var e = h.entry;
+      if (e.type === 'symptom' || e.type === 'care') return entryCardHtml(e.raw, { open: open, terms: res.terms });
+      if (e.type === 'shop') return shopResultCardHtml(e.raw, { open: open, terms: res.terms });
+      if (e.type === 'toxic') return toxicResultCardHtml(e.raw.toxic, open, res.terms);
+      if (e.type === 'flag') return flagResultCardHtml(e.raw.flag, open, res.terms);
+      if (e.type === 'step') return stepResultCardHtml(e.raw.step, open, res.terms);
+      if (e.type === 'stage') return stageResultCardHtml(e.raw, open, res.terms);
+      return '';
+    }).join('');
+
+    $('#searchList').innerHTML = html || '<div class="empty"><strong>这个类型下没有结果</strong>切换到“全部”看看。</div>';
+  }
+
+  /* ---------- 结果卡片模板 ---------- */
+  function entryCardHtml(entry, opts) {
+    opts = opts || {};
+    var cat = categoryOf(entry.cat);
+    var terms = opts.terms || [];
+    var hl = function (t) { return highlight(t, terms); };
+    var isSymptom = entry.kind === 'symptom';
+
+    var pills =
+      '<span class="kind-pill ' + (isSymptom ? 'kind-symptom' : 'kind-care') + '">' + (isSymptom ? '状况' : '养育') + '</span>' +
+      '<span class="cat-pill">' + icon(cat.icon, 12) + escapeHtml(cat.name) + '</span>' +
+      (entry.emergency ? '<span class="urgent-pill">急症</span>' : '');
+
+    var body = '';
+    if (entry.summary) body += '<p class="entry-lead">' + hl(entry.summary) + '</p>';
+    if (entry.steps && entry.steps.length) {
+      body += '<div class="entry-section"><h4>' + (isSymptom ? '现在可以这样做' : '要点') + '</h4><ul class="bullets">' +
+        entry.steps.map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (entry.vet && entry.vet.length) {
+      body += '<div class="entry-section vet-section"><h4>' + icon('alert', 15) + (isSymptom ? '这些情况请就医' : '出现这些情况请就医') + '</h4><ul class="bullets">' +
+        entry.vet.map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (entry.prevent && entry.prevent.length) {
+      body += '<div class="entry-section"><h4>' + (isSymptom ? '预防与长期养护' : '长期养护') + '</h4><ul class="bullets">' +
+        entry.prevent.map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    body += refsHtml(entry.refs);
+
+    return '<details class="card entry-card' + (entry.emergency ? ' is-urgent' : '') + '" data-entry-id="' + escapeHtml(entry.id) + '"' + (opts.open ? ' open' : '') + '>' +
+      '<summary class="entry-summary">' +
+        '<span class="entry-summary-main">' +
+          '<span class="entry-pills">' + pills + '</span>' +
+          '<span class="entry-title">' + hl(entry.title) + '</span>' +
+          '<span class="entry-preview">' + hl(entry.summary || '') + '</span>' +
+        '</span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
+      '</summary>' +
+      '<div class="entry-body">' + body + '</div>' +
+    '</details>';
+  }
+
+  function shopResultCardHtml(g, opts) {
+    opts = opts || {};
+    var terms = opts.terms || [];
+    var hl = function (t) { return highlight(t, terms); };
+
+    var pool = [];
+    (g.sections || []).forEach(function (s) {
+      (s.items || []).forEach(function (it) { pool.push(it); });
+    });
+    var picked = pool.filter(function (it) { return containsAny(it, terms); }).slice(0, 3);
+    if (!picked.length) picked = pool.slice(0, 3);
+
+    var body = '<p class="entry-lead">' + hl(g.verdict) + '</p>' +
+      '<ul class="bullets">' + picked.map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul>' +
+      '<div class="result-actions"><button class="btn primary small" type="button" data-open-guide="' + g.id + '">' +
+        '查看完整「' + escapeHtml(g.name) + '」攻略' + icon('chevron', 14) + '</button></div>' +
+      refsHtml(g.refs);
+
+    return '<details class="card entry-card"' + (opts.open ? ' open' : '') + '>' +
+      '<summary class="entry-summary">' +
+        '<span class="entry-summary-main">' +
+          '<span class="entry-pills"><span class="kind-pill kind-shop">购物</span><span class="cat-pill">选购攻略</span></span>' +
+          '<span class="entry-title">' + hl(g.name + '怎么选') + '</span>' +
+          '<span class="entry-preview">' + hl(g.tagline) + '</span>' +
+        '</span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
+      '</summary>' +
+      '<div class="entry-body">' + body + '</div>' +
+    '</details>';
+  }
+
+  function toxicResultCardHtml(t, open, terms) {
+    var levelText = LEVEL_TEXT[t.level] || '留意';
+    return '<details class="card entry-card toxic-result"' + (open ? ' open' : '') + '>' +
+      '<summary class="entry-summary">' +
+        '<span class="entry-summary-main">' +
+          '<span class="entry-pills"><span class="kind-pill kind-toxic">禁忌</span>' +
+            '<span class="level-pill lvl-' + t.level + '">' + levelText + '</span></span>' +
+          '<span class="entry-title">' + highlight(t.name, terms) + '</span>' +
+        '</span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
+      '</summary>' +
+      '<div class="entry-body">' +
+        '<p class="entry-lead">' + highlight(t.note, terms) + '</p>' +
+        '<div class="result-actions"><button class="btn ghost small" type="button" data-tab="emergency">打开急救与禁忌清单</button></div>' +
+      '</div>' +
+    '</details>';
+  }
+
+  function flagResultCardHtml(f, open, terms) {
+    return '<details class="card entry-card flag-result is-urgent"' + (open ? ' open' : '') + '>' +
+      '<summary class="entry-summary">' +
+        '<span class="entry-summary-main">' +
+          '<span class="entry-pills"><span class="kind-pill kind-urgent">急救</span><span class="cat-pill">红旗信号</span></span>' +
+          '<span class="entry-title">' + highlight(f.title, terms) + '</span>' +
+        '</span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
+      '</summary>' +
+      '<div class="entry-body">' +
+        '<p class="entry-lead">' + highlight(f.desc, terms) + '</p>' +
+        '<div class="result-actions"><button class="btn ghost small" type="button" data-tab="emergency">打开急救页 · 处理步骤与联系卡</button></div>' +
+      '</div>' +
+    '</details>';
+  }
+
+  function stepResultCardHtml(s, open, terms) {
+    return '<details class="card entry-card flag-result"' + (open ? ' open' : '') + '>' +
+      '<summary class="entry-summary">' +
+        '<span class="entry-summary-main">' +
+          '<span class="entry-pills"><span class="kind-pill kind-urgent">急救</span><span class="cat-pill">处理步骤</span></span>' +
+          '<span class="entry-title">' + highlight(s.title, terms) + '</span>' +
+        '</span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
+      '</summary>' +
+      '<div class="entry-body">' +
+        '<p class="entry-lead">' + highlight(s.text, terms) + '</p>' +
+        '<div class="result-actions"><button class="btn ghost small" type="button" data-tab="emergency">打开急救页</button></div>' +
+      '</div>' +
+    '</details>';
+  }
+
+  function stageResultCardHtml(s, open, terms) {
+    return '<details class="card entry-card"' + (open ? ' open' : '') + '>' +
+      '<summary class="entry-summary">' +
+        '<span class="entry-summary-main">' +
+          '<span class="entry-pills"><span class="kind-pill kind-stage">阶段</span><span class="cat-pill">' + escapeHtml(s.range) + '</span></span>' +
+          '<span class="entry-title">' + highlight(s.name, terms) + '</span>' +
+          '<span class="entry-preview">' + highlight(s.tagline, terms) + '</span>' +
+        '</span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
+      '</summary>' +
+      '<div class="entry-body">' +
+        '<p class="entry-lead">' + highlight(s.intro, terms) + '</p>' +
+        '<div class="result-actions"><button class="btn ghost small" type="button" data-open-stage="' + s.id + '">查看该阶段照护要点与待办' + icon('chevron', 14) + '</button></div>' +
+      '</div>' +
+    '</details>';
+  }
+
+  /* ============================================================
+   * 状况（知识库）
+   * ============================================================ */
+  function renderLibCats() {
+    var all = [{ id: 'all', name: '全部', icon: 'book' }].concat(DATA.categories);
+    $('#libCats').innerHTML = all.map(function (c) {
+      var active = state.libCat === c.id;
+      return '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-lib-cat="' + c.id +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + icon(c.icon || 'book', 14) + escapeHtml(c.name) + '</button>';
+    }).join('');
+  }
+
+  function renderLibKinds() {
+    var kinds = [{ id: 'all', name: '全部' }, { id: 'symptom', name: '状况处理' }, { id: 'care', name: '养育方法' }];
+    $('#libKinds').innerHTML = kinds.map(function (k) {
+      var active = state.libKind === k.id;
+      return '<button class="chip chip-sm' + (active ? ' is-active' : '') + '" type="button" data-lib-kind="' + k.id +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + k.name + '</button>';
+    }).join('');
+  }
+
+  function renderLibrary() {
+    var list = DATA.library.filter(function (e) {
+      if (state.libCat !== 'all' && e.cat !== state.libCat) return false;
+      if (state.libKind !== 'all' && e.kind !== state.libKind) return false;
+      return true;
+    });
+    $('#libCount').textContent = '共 ' + list.length + ' 条 · 每条附参考来源';
+    if (!list.length) {
+      $('#libList').innerHTML = '<div class="empty"><strong>这个筛选下暂时没有内容</strong>换一个分类或类型看看。</div>';
+      return;
+    }
+    $('#libList').innerHTML = list.map(function (e) { return entryCardHtml(e, { open: false }); }).join('');
+  }
+
+  /* ============================================================
+   * 购物攻略
+   * ============================================================ */
+  function renderPrinciples() {
+    var box = $('#shoppingPrinciples');
+    var p = SHOP.principles;
+    if (!p) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="principles-head">' +
+        '<span class="eyebrow">HOW TO CHOOSE</span>' +
+        '<h2>' + escapeHtml(p.title) + '</h2>' +
+        '<p class="muted">' + escapeHtml(p.subtitle) + '</p>' +
+      '</div>' +
+      '<ol class="principles-list">' + (p.items || []).map(function (it, i) {
+        return '<li><span class="principle-num">' + (i + 1) + '</span>' +
+          '<div><strong>' + escapeHtml(it.title) + '</strong><p>' + escapeHtml(it.text) + '</p></div></li>';
+      }).join('') + '</ol>';
+  }
+
+  function renderShopNav() {
+    $('#shopCats').innerHTML = (SHOP.categories || []).map(function (c) {
+      return '<button class="chip" type="button" data-open-guide="' + c.id + '">' + icon(c.icon, 15) + escapeHtml(c.name) + '</button>';
+    }).join('');
+  }
+
+  function shopGuideHtml(g, open) {
+    var body = '';
+    body += '<div class="verdict-box"><span class="verdict-label">一句话结论</span><p>' + escapeHtml(g.verdict) + '</p></div>';
+    body += '<div class="shop-sections">' + (g.sections || []).map(function (sec) {
+      return '<section class="shop-section"><h4>' + escapeHtml(sec.title) + '</h4><ul class="bullets">' +
+        (sec.items || []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></section>';
+    }).join('') + '</div>';
+    body += '<div class="checklist-box"><h4>' + icon('check', 16) + '下单前快检清单</h4><ul class="quick-checks">' +
+      (g.checklist || []).map(function (t) {
+        return '<li><span class="quick-dot" aria-hidden="true"></span><span>' + escapeHtml(t) + '</span></li>';
+      }).join('') + '</ul></div>';
+    body += '<div class="pitfall-box"><h4>' + icon('alert', 16) + '常见宣传话术与避坑</h4><ul class="bullets">' +
+      (g.pitfalls || []).map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>';
+    body += refsHtml(g.refs);
+
+    return '<details class="card shop-card" data-guide-id="' + g.id + '"' + (open ? ' open' : '') + '>' +
+      '<summary class="shop-summary">' +
+        '<span class="shop-icon" aria-hidden="true">' + icon(g.icon, 22) + '</span>' +
+        '<span class="shop-head"><span class="shop-title">' + escapeHtml(g.name) + '</span>' +
+          '<span class="shop-tagline">' + escapeHtml(g.tagline) + '</span></span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 20) + '</span>' +
+      '</summary>' +
+      '<div class="shop-body">' + body + '</div>' +
+    '</details>';
+  }
+
+  function renderShopping() {
+    renderPrinciples();
+    renderShopNav();
+    $('#shopList').innerHTML = (SHOP.guides || []).map(function (g) { return shopGuideHtml(g, false); }).join('');
+  }
+
+  function openGuide(id) {
+    if (!GUIDE_MAP[id]) return;
+    if (state.view !== 'shopping') switchTab('shopping');
+    var card = $('.shop-card[data-guide-id="' + id + '"]');
+    if (!card) { renderShopping(); card = $('.shop-card[data-guide-id="' + id + '"]'); }
+    card.open = true;
+    window.setTimeout(function () {
+      var top = card.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      card.classList.add('flash');
+      window.setTimeout(function () { card.classList.remove('flash'); }, 1400);
+    }, 40);
+  }
+
+  function openStage(id) {
+    if (!stageById(id)) return;
+    state.openStages[id] = true;
+    if (state.view !== 'stages') switchTab('stages');
+    else renderStages();
+    window.setTimeout(function () {
+      var card = $('.stage-card[data-stage-id="' + id + '"]');
+      if (!card) return;
+      var top = card.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      card.classList.add('flash');
+      window.setTimeout(function () { card.classList.remove('flash'); }, 1400);
+    }, 60);
+  }
+
+  /* ============================================================
+   * 阶段与年龄
+   * ============================================================ */
   function renderAgeChips() {
     $('#ageChips').innerHTML = AGE_CHIPS.map(function (c) {
-      return '<button class="chip" type="button" data-months="' + c.m + '" aria-pressed="false">' +
-        c.label + '</button>';
+      return '<button class="chip" type="button" data-months="' + c.m + '" aria-pressed="false">' + c.label + '</button>';
     }).join('');
   }
 
@@ -311,10 +1058,6 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-  }
-
-  function ensureStageOpen() {
-    state.openStages[stageFor(state.months).id] = true;
   }
 
   function syncAgeUI(months, source) {
@@ -339,8 +1082,10 @@
     updateAgeChips();
     renderAgeResult();
     renderCurrentStage();
-    ensureStageOpen();
     renderCatChips();
+    renderActiveCatCard();
+    updateStagesWho();
+    updateStagesCurrent();
   }
 
   function renderAgeResult() {
@@ -368,7 +1113,6 @@
       '</div>';
   }
 
-  /* ---------- 阶段内容渲染 ---------- */
   function sectionHtml(sec) {
     return '<section class="card sec-card">' +
       '<h3 class="sec-title">' + icon(sec.icon, 18) + escapeHtml(sec.title) + '</h3>' +
@@ -413,14 +1157,41 @@
     updateProgress(stage.id);
   }
 
+  function updateStagesWho() {
+    var el = $('#stagesWho');
+    if (!el) return;
+    var active = activeProfile();
+    el.textContent = active
+      ? '当前档案：' + active.name + '（' + formatCatAge(active.months) + '）· 可在上方切换或管理档案'
+      : '';
+  }
+
+  // 只更新阶段列表里的“当前阶段”高亮，避免每次输入年龄都整表重渲染
+  function updateStagesCurrent() {
+    var list = $('#stagesList');
+    if (!list || !list.children.length) return;
+    var currentId = stageFor(state.months).id;
+    $$('.stage-card', list).forEach(function (card) {
+      var isCur = card.dataset.stageId === currentId;
+      card.classList.toggle('current', isCur);
+      var pill = card.querySelector('.current-pill');
+      if (isCur && !pill) {
+        var title = card.querySelector('.stage-sum-title');
+        if (title) {
+          var sp = document.createElement('span');
+          sp.className = 'current-pill';
+          sp.textContent = '当前阶段';
+          title.appendChild(sp);
+        }
+      } else if (!isCur && pill && pill.parentNode) {
+        pill.parentNode.removeChild(pill);
+      }
+    });
+  }
+
   function renderStages() {
     var current = stageFor(state.months);
-    ensureStageOpen();
-
-    var active = activeProfile();
-    $('#stagesWho').textContent = active
-      ? '正在查看「' + active.name + '」的待办清单，可在首页切换猫咪'
-      : '';
+    updateStagesWho();
 
     $('#stagesList').innerHTML = DATA.stages.map(function (stage, idx) {
       var open = !!state.openStages[stage.id];
@@ -475,135 +1246,9 @@
     updateProgress(stageId);
   }
 
-  /* ---------- 百科：搜索与筛选 ---------- */
-  function renderWikiChips() {
-    var all = [{ id: 'all', name: '全部', icon: 'book' }].concat(DATA.categories);
-    $('#wikiCats').innerHTML = all.map(function (c) {
-      var active = state.wikiCat === c.id;
-      return '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-wiki-cat="' + c.id +
-        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + icon(c.icon || 'book', 14) +
-        escapeHtml(c.name) + '</button>';
-    }).join('');
-  }
-
-  function escapeRegExp(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  }
-
-  function highlight(text, query) {
-    var safe = escapeHtml(text);
-    if (!query) return safe;
-    var words = query.trim().split(/\s+/).filter(Boolean).map(escapeRegExp);
-    if (!words.length) return safe;
-    try {
-      var re = new RegExp('(' + words.join('|') + ')', 'gi');
-      return safe.replace(re, '<mark>$1</mark>');
-    } catch (e) {
-      return safe;
-    }
-  }
-
-  function noteHeadHtml(note, query) {
-    var cat = categoryOf(note.cat);
-    return '<span class="note-cat">' + icon(cat.icon, 12) + escapeHtml(cat.name) + '</span>' +
-      '<span class="note-title">' + highlight(note.title, query) + '</span>';
-  }
-
-  function renderWikiList() {
-    var q = state.wikiQuery.trim();
-    var words = q ? q.toLowerCase().split(/\s+/) : [];
-
-    var list = DATA.notes.filter(function (note) {
-      if (state.wikiCat !== 'all' && note.cat !== state.wikiCat) return false;
-      if (!words.length) return true;
-      var hay = (note.title + ' ' + note.tags.join(' ') + ' ' + note.points.join(' ')).toLowerCase();
-      return words.every(function (w) { return hay.indexOf(w) !== -1; });
-    });
-
-    $('#wikiCount').textContent = q
-      ? '找到 ' + list.length + ' 条与“' + q + '”相关的内容'
-      : '共 ' + list.length + ' 条';
-
-    if (!list.length) {
-      $('#wikiList').innerHTML = '<div class="empty"><strong>没有找到相关内容</strong>' +
-        '换个关键词试试，比如“驱虫”“尿闭”“洗澡”，或切换到“全部”分类。</div>';
-      return;
-    }
-
-    $('#wikiList').innerHTML = list.map(function (note) {
-      return '<details class="card note-card"' + (q ? ' open' : '') + '>' +
-        '<summary class="note-summary">' + noteHeadHtml(note, q) +
-          '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
-        '</summary>' +
-        '<div class="note-body"><ul class="bullets">' +
-          note.points.map(function (p) { return '<li>' + highlight(p, q) + '</li>'; }).join('') +
-        '</ul></div>' +
-      '</details>';
-    }).join('');
-  }
-
-  /* ---------- 急救页 ---------- */
-  function renderEmergency() {
-    $('#emergencyNote').textContent = DATA.emergencyNote;
-
-    $('#redFlags').innerHTML = DATA.redFlags.map(function (f) {
-      return '<div class="card flag-card">' +
-        '<span class="flag-dot" aria-hidden="true"></span>' +
-        '<div><h3>' + escapeHtml(f.title) + '</h3><p>' + escapeHtml(f.desc) + '</p></div>' +
-      '</div>';
-    }).join('');
-
-    $('#emergencySteps').innerHTML = DATA.emergencySteps.map(function (s, i) {
-      return '<li><span class="step-num">' + (i + 1) + '</span>' +
-        '<div><h3>' + escapeHtml(s.title) + '</h3><p>' + escapeHtml(s.text) + '</p></div></li>';
-    }).join('');
-
-    renderToxicChips();
-    renderToxicList();
-    renderVet();
-  }
-
-  function renderToxicChips() {
-    var all = [{ id: 'all', name: '全部' }].concat(DATA.toxicGroups);
-    $('#toxicCats').innerHTML = all.map(function (g) {
-      var active = state.toxicCat === g.id;
-      return '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-toxic-cat="' + g.id +
-        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + escapeHtml(g.name) + '</button>';
-    }).join('');
-  }
-
-  function renderToxicList() {
-    var list = DATA.toxics.filter(function (t) {
-      return state.toxicCat === 'all' || t.group === state.toxicCat;
-    });
-
-    $('#toxicList').innerHTML = list.map(function (t) {
-      return '<div class="card toxic-item lvl-' + t.level + '">' +
-        '<div class="toxic-top"><strong>' + escapeHtml(t.name) + '</strong>' +
-          '<span class="level-pill">' + (LEVEL_TEXT[t.level] || '留意') + '</span></div>' +
-        '<p>' + escapeHtml(t.note) + '</p>' +
-      '</div>';
-    }).join('');
-  }
-
-  function renderVet() {
-    var vet = store.get(STORE_VET, null) || {};
-    if (typeof vet.name === 'string') $('#vetName').value = vet.name;
-    if (typeof vet.phone === 'string') $('#vetPhone').value = vet.phone;
-  }
-
-  function saveVet() {
-    store.set(STORE_VET, {
-      name: $('#vetName').value.trim(),
-      phone: $('#vetPhone').value.trim()
-    });
-    var saved = $('#vetSaved');
-    saved.textContent = '已自动保存在本机';
-    window.clearTimeout(state.vetTimer);
-    state.vetTimer = window.setTimeout(function () { saved.textContent = ''; }, 1800);
-  }
-
-  /* ---------- 多猫档案：切换条与弹窗 ---------- */
+  /* ============================================================
+   * 多猫档案：切换条与弹窗
+   * ============================================================ */
   function avatarColor(profile) {
     var text = profile.id + profile.name;
     var hash = 0;
@@ -642,6 +1287,7 @@
     applyActiveProfile(profile, true);
     state.openStages = {};
     syncAgeUI(profile.months);
+    if (state.view === 'stages') renderStages();
   }
 
   function renderCatManageList() {
@@ -760,6 +1406,7 @@
       if (editing && editing.id === state.activeId) {
         state.openStages = {};
         syncAgeUI(months);
+        if (state.view === 'stages') renderStages();
       } else {
         renderCatChips();
       }
@@ -774,6 +1421,7 @@
     closeCatDialog();
     state.openStages = {};
     syncAgeUI(months);
+    if (state.view === 'stages') renderStages();
   }
 
   function handleCatDelete(id) {
@@ -805,14 +1453,81 @@
       saveProfiles();
       state.openStages = {};
       syncAgeUI(next.months);
+      if (state.view === 'stages') renderStages();
     } else {
       saveProfiles();
       renderCatChips();
+      renderActiveCatCard();
     }
     renderCatManageList();
   }
 
-  /* ---------- 主题 ---------- */
+  /* ============================================================
+   * 急救页
+   * ============================================================ */
+  function renderEmergency() {
+    $('#emergencyNote').textContent = DATA.emergencyNote;
+
+    $('#redFlags').innerHTML = DATA.redFlags.map(function (f) {
+      return '<div class="card flag-card">' +
+        '<span class="flag-dot" aria-hidden="true"></span>' +
+        '<div><h3>' + escapeHtml(f.title) + '</h3><p>' + escapeHtml(f.desc) + '</p></div>' +
+      '</div>';
+    }).join('');
+
+    $('#emergencySteps').innerHTML = DATA.emergencySteps.map(function (s, i) {
+      return '<li><span class="step-num">' + (i + 1) + '</span>' +
+        '<div><h3>' + escapeHtml(s.title) + '</h3><p>' + escapeHtml(s.text) + '</p></div></li>';
+    }).join('');
+
+    renderToxicChips();
+    renderToxicList();
+    renderVet();
+  }
+
+  function renderToxicChips() {
+    var all = [{ id: 'all', name: '全部' }].concat(DATA.toxicGroups);
+    $('#toxicCats').innerHTML = all.map(function (g) {
+      var active = state.toxicCat === g.id;
+      return '<button class="chip' + (active ? ' is-active' : '') + '" type="button" data-toxic-cat="' + g.id +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + escapeHtml(g.name) + '</button>';
+    }).join('');
+  }
+
+  function renderToxicList() {
+    var list = DATA.toxics.filter(function (t) {
+      return state.toxicCat === 'all' || t.group === state.toxicCat;
+    });
+
+    $('#toxicList').innerHTML = list.map(function (t) {
+      return '<div class="card toxic-item lvl-' + t.level + '">' +
+        '<div class="toxic-top"><strong>' + escapeHtml(t.name) + '</strong>' +
+          '<span class="level-pill lvl-' + t.level + '">' + (LEVEL_TEXT[t.level] || '留意') + '</span></div>' +
+        '<p>' + escapeHtml(t.note) + '</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderVet() {
+    var vet = store.get(STORE_VET, null) || {};
+    if (typeof vet.name === 'string') $('#vetName').value = vet.name;
+    if (typeof vet.phone === 'string') $('#vetPhone').value = vet.phone;
+  }
+
+  function saveVet() {
+    store.set(STORE_VET, {
+      name: $('#vetName').value.trim(),
+      phone: $('#vetPhone').value.trim()
+    });
+    var saved = $('#vetSaved');
+    saved.textContent = '已自动保存在本机';
+    window.clearTimeout(state.vetTimer);
+    state.vetTimer = window.setTimeout(function () { saved.textContent = ''; }, 1800);
+  }
+
+  /* ============================================================
+   * 主题
+   * ============================================================ */
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     var btn = $('#themeToggle');
@@ -839,9 +1554,11 @@
     }
   }
 
-  /* ---------- 事件绑定 ---------- */
+  /* ============================================================
+   * 事件绑定
+   * ============================================================ */
   function bindEvents() {
-    // 点击委托：导航、年龄快捷、百科分类、毒物分类、重置清单
+    // 点击委托
     document.addEventListener('click', function (e) {
       if (!e.target || !e.target.closest) return;
       var el;
@@ -853,25 +1570,50 @@
         return;
       }
 
-      el = e.target.closest('#ageChips .chip');
+      el = e.target.closest('[data-search]');
       if (el) {
-        syncAgeUI(Number(el.dataset.months));
+        applySearchChip(el.dataset.search);
         return;
       }
 
-      el = e.target.closest('#wikiCats .chip');
+      el = e.target.closest('[data-result-filter]');
       if (el) {
-        state.wikiCat = el.dataset.wikiCat;
-        renderWikiChips();
-        renderWikiList();
+        state.searchFilter = el.dataset.resultFilter;
+        renderSearchResults();
         return;
       }
 
-      el = e.target.closest('#toxicCats .chip');
+      el = e.target.closest('#recentClear');
       if (el) {
-        state.toxicCat = el.dataset.toxicCat;
-        renderToxicChips();
-        renderToxicList();
+        clearRecent();
+        return;
+      }
+
+      el = e.target.closest('[data-open-guide]');
+      if (el) {
+        openGuide(el.dataset.openGuide);
+        return;
+      }
+
+      el = e.target.closest('[data-open-stage]');
+      if (el) {
+        openStage(el.dataset.openStage);
+        return;
+      }
+
+      el = e.target.closest('[data-lib-cat]');
+      if (el) {
+        state.libCat = el.dataset.libCat;
+        renderLibCats();
+        renderLibrary();
+        return;
+      }
+
+      el = e.target.closest('[data-lib-kind]');
+      if (el) {
+        state.libKind = el.dataset.libKind;
+        renderLibKinds();
+        renderLibrary();
         return;
       }
 
@@ -917,11 +1659,62 @@
         return;
       }
 
+      el = e.target.closest('#refsOpenBtn');
+      if (el) {
+        openRefsDialog();
+        return;
+      }
+
+      el = e.target.closest('#refsDialogClose');
+      if (el) {
+        closeRefsDialog();
+        return;
+      }
+
+      el = e.target.closest('#ageChips .chip');
+      if (el) {
+        syncAgeUI(Number(el.dataset.months));
+        return;
+      }
+
+      el = e.target.closest('#toxicCats .chip');
+      if (el) {
+        state.toxicCat = el.dataset.toxicCat;
+        renderToxicChips();
+        renderToxicList();
+        return;
+      }
+
       el = e.target.closest('[data-reset-stage]');
       if (el) {
         resetStage(el.dataset.resetStage);
         return;
       }
+    });
+
+    // 主搜索框
+    $('#mainSearch').addEventListener('input', function (e) {
+      state.searchQuery = e.target.value;
+      state.searchFilter = 'all';
+      $('#mainSearchClear').hidden = !e.target.value;
+      renderSearchResults();
+    });
+    $('#mainSearch').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        var q = e.target.value.trim();
+        if (q) addRecent(q);
+        renderSearchResults();
+        e.target.blur();
+      }
+    });
+    $('#mainSearchClear').addEventListener('click', function () {
+      state.searchQuery = '';
+      state.searchFilter = 'all';
+      $('#mainSearch').value = '';
+      $('#mainSearchClear').hidden = true;
+      renderSearchResults();
+      $('#mainSearch').focus();
     });
 
     // 年龄滑块
@@ -964,33 +1757,11 @@
       }
     }, true);
 
-    // 百科搜索
-    $('#wikiSearch').addEventListener('input', function (e) {
-      state.wikiQuery = e.target.value;
-      $('#wikiClear').hidden = !e.target.value;
-      renderWikiList();
-    });
-    $('#wikiClear').addEventListener('click', function () {
-      state.wikiQuery = '';
-      $('#wikiSearch').value = '';
-      $('#wikiClear').hidden = true;
-      renderWikiList();
-      $('#wikiSearch').focus();
-    });
-
     // 紧急联系卡
     $('#vetName').addEventListener('input', saveVet);
     $('#vetPhone').addEventListener('input', saveVet);
 
-    // 深浅色切换
-    $('#themeToggle').addEventListener('click', function () {
-      var current = document.documentElement.getAttribute('data-theme');
-      var next = current === 'dark' ? 'light' : 'dark';
-      store.set(STORE_THEME, next);
-      applyTheme(next);
-    });
-
-    // 多猫档案弹窗
+    // 猫咪档案弹窗
     $('#catDialog').addEventListener('click', function (e) {
       if (e.target === this) closeCatDialog();
     });
@@ -1000,6 +1771,19 @@
       clearTimeout(catUi.deleteTimer);
     });
     $('#catForm').addEventListener('submit', submitCatForm);
+
+    // 参考来源弹窗
+    $('#refsDialog').addEventListener('click', function (e) {
+      if (e.target === this) closeRefsDialog();
+    });
+
+    // 深浅色切换
+    $('#themeToggle').addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme');
+      var next = current === 'dark' ? 'light' : 'dark';
+      store.set(STORE_THEME, next);
+      applyTheme(next);
+    });
 
     // 浏览器前进/后退
     window.addEventListener('hashchange', function () {
@@ -1021,18 +1805,26 @@
 
   /* ---------- 启动 ---------- */
   function init() {
+    INDEX = buildSearchIndex();
     initProfiles();
+    state.recent = loadRecent();
     renderNavs();
+    renderHotSearches();
+    renderRecent();
+    renderBrowseGrid();
     renderAgeChips();
-    renderWikiChips();
+    renderLibCats();
+    renderLibKinds();
     renderEmergency();
+    renderShopping();
+    renderLibrary();
     bindEvents();
     initTheme();
     syncAgeUI(state.months);
-    renderWikiList();
+    $('#refCount').textContent = String(DATA.references.length);
 
     var initial = (window.location.hash || '').replace(/^#/, '');
-    switchTab(initial || 'home', true);
+    switchTab(initial || 'search', true);
 
     registerSW();
   }
