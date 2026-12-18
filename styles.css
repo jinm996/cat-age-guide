@@ -2376,6 +2376,154 @@ a.ref-chip::after { content: "↗"; margin-left: 3px; font-size: 10px; opacity: 
   .feed-tile-value { font-size: 14px; }
 }
 
+/* ---------- BCS 体况评分 ---------- */
+.bcs-block {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.bcs-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+.bcs-title { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.bcs-tip { font-size: 11.5px; color: var(--ink-3); }
+
+.bcs-scale {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+.bcs-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 0 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line-strong);
+  border-bottom-width: 3px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.bcs-num { font-size: 15px; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.bcs-btn.zone-under { border-bottom-color: var(--blue); }
+.bcs-btn.zone-ideal { border-bottom-color: var(--green); }
+.bcs-btn.zone-over { border-bottom-color: var(--amber); }
+.bcs-btn.zone-obese { border-bottom-color: var(--red); }
+.bcs-btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+
+.bcs-btn.is-active.zone-under { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 22%, transparent); }
+.bcs-btn.is-active.zone-ideal { background: var(--green-soft); border-color: var(--green); color: var(--green); box-shadow: 0 0 0 2px color-mix(in srgb, var(--green) 22%, transparent); }
+.bcs-btn.is-active.zone-over { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); box-shadow: 0 0 0 2px color-mix(in srgb, var(--amber) 22%, transparent); }
+.bcs-btn.is-active.zone-obese { background: var(--red-soft); border-color: var(--red); color: var(--red); box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 22%, transparent); }
+
+.bcs-legend {
+  display: grid;
+  grid-template-columns: 3fr 2fr 2fr 2fr;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-3);
+}
+.bcs-legend .zone-under { color: var(--blue); }
+.bcs-legend .zone-ideal { color: var(--green); }
+.bcs-legend .zone-over { color: var(--amber); }
+.bcs-legend .zone-obese { color: var(--red); }
+
+.bcs-hint {
+  margin: 9px 0 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  font-size: 12px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.bcs-hint.zone-under { background: var(--blue-soft); }
+.bcs-hint.zone-ideal { background: var(--green-soft); }
+.bcs-hint.zone-over { background: var(--amber-soft); }
+.bcs-hint.zone-obese { background: var(--red-soft); }
+
+/* 品种卡内的 BCS 推荐建议 */
+.bcs-advice {
+  margin: 0 0 10px;
+  padding: 9px 11px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  background: var(--card);
+}
+.bcs-advice.mode-loss { border-left-color: var(--amber); background: color-mix(in srgb, var(--amber-soft) 55%, var(--card)); }
+.bcs-advice.mode-gain { border-left-color: var(--blue); background: color-mix(in srgb, var(--blue-soft) 55%, var(--card)); }
+.bcs-advice.mode-info { border-left-color: var(--ink-3); background: var(--card); }
+.bcs-advice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin-bottom: 5px;
+}
+.bcs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.bcs-advice.mode-loss .bcs-badge { background: var(--amber-soft); color: var(--amber); }
+.bcs-advice.mode-gain .bcs-badge { background: var(--blue-soft); color: var(--blue); }
+.bcs-advice.mode-info .bcs-badge { background: var(--bg-soft); color: var(--ink-2); }
+.bcs-advice-score { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.bcs-advice-target {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.bcs-advice p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.feed-plan.mode-loss {
+  background: color-mix(in srgb, var(--amber-soft) 50%, var(--accent-soft));
+  border-color: color-mix(in srgb, var(--amber) 32%, var(--line));
+}
+.feed-plan.mode-gain {
+  background: color-mix(in srgb, var(--blue-soft) 45%, var(--accent-soft));
+  border-color: color-mix(in srgb, var(--blue) 28%, var(--line));
+}
+
+@media (max-width: 620px) {
+  .bcs-scale { gap: 4px; }
+  .bcs-btn { padding: 6px 0 5px; border-radius: 10px; }
+  .bcs-num { font-size: 14px; }
+  .bcs-legend { font-size: 9.5px; gap: 2px; }
+  .bcs-advice p { font-size: 12px; }
+}
+
 /* ---------- 动效偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

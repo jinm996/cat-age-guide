@@ -126,6 +126,19 @@ agePlans.forEach((p, i) => {
   ok(Array.isArray(p.focus) && p.focus.length >= 3, 'agePlan ' + p.id + ' focus 不足 3 条');
 });
 
+/* ---------- BCS 体况评分 ---------- */
+const bcs = BREEDS.bcsScale || {};
+ok(Array.isArray(bcs.levels) && bcs.levels.length === 9, 'bcsScale.levels 应为 9 档');
+(bcs.levels || []).forEach((lv, i) => {
+  ok(lv.score === i + 1, `bcsScale 第 ${i + 1} 档 score 应为 ${i + 1}`);
+  ok(['under', 'ideal', 'over', 'obese'].includes(lv.zone), `bcs 档 ${lv.score} zone 非法`);
+  ok(lv.label && lv.desc, `bcs 档 ${lv.score} 缺少 label/desc`);
+});
+ok(Array.isArray(bcs.ideal) && bcs.ideal.join(',') === '4,5', 'bcsScale.ideal 应为 [4,5]');
+ok(bcs.excessByScore && bcs.excessByScore['6'] === 0.1 && bcs.excessByScore['7'] === 0.2 && bcs.excessByScore['8'] === 0.3 && bcs.excessByScore['9'] === 0.4,
+  'bcsScale.excessByScore 应按 AAHA：6→10%、7→20%、8→30%、9→40%');
+useRefs(bcs.refs, 'bcsScale');
+
 /* ---------- 品种养护库 ---------- */
 const breedIds = new Set();
 const breedNames = new Set();
@@ -171,6 +184,7 @@ console.log(`毒物 ${DATA.toxics.length} 项 / 红旗 ${DATA.redFlags.length} �
 console.log(`购物攻略：${SHOP.guides.length} 篇 / 快检 ${SHOP.guides.reduce((n, g) => n + g.checklist.length, 0)} 条`);
 console.log(`品种库：${BREEDS.breeds.length} 个品种 / ${BREEDS.breeds.reduce((n, b) => n + b.sections.length, 0)} 个养护分节 / ${BREEDS.breeds.reduce((n, b) => n + b.sections.reduce((m, s) => m + s.items.length, 0), 0)} 条要点 / ${BREEDS.breeds.reduce((n, b) => n + b.watch.length, 0)} 条留意信号`);
 console.log(`年龄方案：${agePlans.length} 档（${agePlans.map((p) => p.short).join(' / ')}）`);
+console.log(`BCS 体况：${(bcs.levels || []).length} 分制，超出比例 ${JSON.stringify(bcs.excessByScore)}`);
 
 if (errors.length) {
   console.error('\n校验未通过：');

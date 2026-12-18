@@ -11,6 +11,7 @@
   var BREEDS = window.CAT_BREEDS || { meta: {}, references: [], coatTypes: [], sizeTypes: [], breeds: [] };
   var BREED_LIST = BREEDS.breeds || [];
   var AGE_PLANS = BREEDS.agePlans || [];
+  var BCS = BREEDS.bcsScale || { ideal: [4, 5], levels: [], excessByScore: {}, refs: [] };
   var FEED = BREEDS.feedingBasis || {
     dryKcalPerKg: [3600, 4200], wetKcalPer100g: [80, 100], waterMlPerKg: [50, 60], treatRatio: 0.1, refs: []
   };
@@ -26,6 +27,7 @@
   var STORE_RECENT = 'catguide:recent';
   var STORE_PLAN_AGE = 'catguide:planAge';
   var STORE_PLAN_WEIGHT = 'catguide:planWeight';
+  var STORE_PLAN_BCS = 'catguide:planBcs';
   var MAX_RECENT = 8;
 
   var AVATAR_COLORS = ['#E07A2E', '#558B6B', '#4C7FA3', '#BF6577', '#8668B0', '#9A7647'];
@@ -279,6 +281,7 @@
     breedSize: 'all',
     planAge: 'adult',
     planWeight: null,
+    planBcs: 5,
     vetTimer: null
   };
 
@@ -1005,15 +1008,61 @@
     return String(Math.round(n * 100) / 100);
   }
 
+  function bcsLevel(score) {
+    var list = BCS.levels || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].score === score) return list[i];
+    }
+    return null;
+  }
+
+  function currentBcs() {
+    var n = Math.round(Number(state.planBcs));
+    if (!isFinite(n) || n < 1 || n > 9) return 5;
+    return n;
+  }
+
+  function bcsRecommendationText(plan, bcs, weight) {
+    if (!plan || plan.milk) return '';
+    if (plan.min < 12) {
+      return (bcs === 4 || bcs === 5)
+        ? '生长期按年龄与体重曲线评估'
+        : '生长期 BCS 仅作参考，不套用成猫减重/增重方案';
+    }
+    if (bcs >= 6) {
+      if (weight == null) return '推荐减重方案：请填写当前体重以计算目标体重与热量';
+      var excess = (BCS.excessByScore || {})[String(bcs)] || 0;
+      var target = weight / (1 + excess);
+      var kcal = 0.8 * rerKcal(target);
+      return '推荐减重方案：目标体重约 ' + fmtKg(target) + ' kg，减重热量约 ' + Math.round(kcal) + ' kcal/日（0.8 × RER 目标体重）';
+    }
+    if (bcs <= 3) {
+      if (weight == null) return '推荐增重/恢复方案：请填写当前体重以计算热量';
+      var f = plan.factor || [1.2, 1.4];
+      var lo = rerKcal(weight) * f[0] * 1.1;
+      var hi = rerKcal(weight) * f[1] * 1.2;
+      return '推荐增重/恢复方案：约 ' + Math.round(lo) + '–' + Math.round(hi) + ' kcal/日（标准热量 × 1.1–1.2）';
+    }
+    return '推荐维持方案：按当前年龄系数喂量，每 2–4 周复评';
+  }
+
   function computeFeedingPlan(breed, plan, weightKg) {
     var dry = FEED.dryKcalPerKg || [3600, 4200];
     var wet = FEED.wetKcalPer100g || [80, 100];
     var water = FEED.waterMlPerKg || [50, 60];
     var treatRatio = typeof FEED.treatRatio === 'number' ? FEED.treatRatio : 0.1;
+    var bcs = currentBcs();
+    var lv = bcsLevel(bcs);
+    var bcsTag = 'BCS ' + bcs + '/9' + (lv ? ' ' + lv.label : '');
 
     if (plan.milk) {
       return {
         milk: true,
+        showBcs: false,
+        modeClass: 'info',
+        modeLabel: '奶猫期方案',
+        targetWeight: null,
+        advice: '奶猫期不做 BCS 体况评分推荐；4 月龄后可在体检时请兽医评估 BCS 与肌肉状况。',
         basisLabel: '奶猫期 · 按频次与温度管理',
         tiles: [
           { label: '喂养方式', value: '母乳 / 幼猫奶粉', sub: '不喂牛奶；冲调约 38℃' },
@@ -1029,37 +1078,104 @@
       };
     }
 
-    var wLo, wHi, exact = false;
-    if (weightKg != null) {
+    var exact = weightKg != null;
+    var wLo, wHi;
+    if (exact) {
       wLo = wHi = weightKg;
-      exact = true;
     } else {
       wLo = breed.weightKg[0];
       wHi = breed.weightKg[1];
     }
+    var isGrowth = plan.min < 12;
+    var bcsMode = 'maintain';
+    if (!isGrowth) {
+      if (bcs >= 6) bcsMode = 'loss';
+      else if (bcs <= 3) bcsMode = 'gain';
+    }
+    var f = plan.factor || [1.2, 1.4];
 
-    // 生长期（<12 月龄）体重变化大，不能用成年体重外推
-    if (!exact && plan.min < 12) {
+    // 生长期未填体重，或成猫 BCS 偏离理想但未填体重：不能用成年体重区间代替
+    if (!exact && (isGrowth || bcsMode !== 'maintain')) {
+      var needNote;
+      if (isGrowth) {
+        needNote = '当前选择的是生长期（' + plan.label + '）。幼猫/少年的体重与成年差异很大，请在上方「当前体重」填入现在的体重（kg），即可生成对应的 kcal、干粮/湿粮克数与零食上限。'
+          + ((bcs !== 4 && bcs !== 5) ? ' 生长期 BCS 仅作参考，不套用成猫减重/增重方案。' : '');
+      } else if (bcsMode === 'loss') {
+        needNote = '当前 ' + bcsTag + '，需要按目标体重计算减重热量：请在上方「当前体重」填入现在的体重（kg），系统会自动给出目标体重、减重热量与喂量。';
+      } else {
+        needNote = '当前 ' + bcsTag + '，需要按当前体重计算增重热量：请在上方「当前体重」填入现在的体重（kg），系统会自动给出增重热量与喂量。';
+      }
       return {
         needWeight: true,
-        basisLabel: '生长期 · 请先填写当前体重',
+        bcsScore: bcs,
+        bcsLabel: bcsTag,
+        showBcs: true,
+        modeClass: bcsMode === 'loss' ? 'loss' : (bcsMode === 'gain' ? 'gain' : 'ideal'),
+        modeLabel: bcsMode === 'loss' ? '减重 · 待填体重' : (bcsMode === 'gain' ? '增重 · 待填体重' : (isGrowth ? '生长期方案' : '维持方案')),
+        targetWeight: null,
+        advice: needNote,
+        basisLabel: '请先填写当前体重',
         tiles: [
-          { label: '每日热量', value: '填体重后计算', sub: '生长期不能按成年体重外推' },
+          { label: '每日热量', value: '填体重后计算', sub: isGrowth ? '生长期不能按成年体重外推' : 'BCS ' + bcs + '/9 需按实际体重计算' },
           { label: '干粮（单喂）', value: '—', sub: '需先知道当前体重（kg）' },
           { label: '湿粮（单喂）', value: '—', sub: '需先知道当前体重（kg）' },
           { label: '总饮水', value: water[0] + '–' + water[1] + ' ml/kg·日', sub: '含食物水分' },
           { label: '每日餐次', value: plan.meals, sub: '按每日热量均分' },
           { label: '零食上限', value: '—', sub: '需先知道当前体重（kg）' }
         ],
-        formula: 'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（本档：' + plan.factorLabel + '）。',
-        note: '当前选择的是生长期（' + plan.label + '）。幼猫/少年的体重与成年差异很大，请在上方「当前体重」填入现在的体重（kg），即可生成对应的 kcal、干粮/湿粮克数与零食上限。',
+        formula: 'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（本档：' + plan.factorLabel + '）。'
+          + (bcsMode === 'loss' ? '减重期按 0.8 × RER(目标体重) 估算（AAHA 2021）。' : ''),
+        note: needNote,
         standards: ''
       };
     }
 
-    var f = plan.factor || [1.2, 1.4];
-    var kcalLo = rerKcal(wLo) * f[0];
-    var kcalHi = rerKcal(wHi) * f[1];
+    var kcalLo, kcalHi, factorNote, advice, modeClass = 'ideal', modeLabel = '推荐维持方案';
+    var targetWeight = null, formulaExtra = '';
+
+    if (bcsMode === 'loss') {
+      var excess = (BCS.excessByScore || {})[String(bcs)] || 0;
+      targetWeight = weightKg / (1 + excess);
+      var kcalLoss = 0.8 * rerKcal(targetWeight);
+      kcalLo = kcalHi = kcalLoss;
+      wLo = wHi = weightKg; // 饮水按当前体重
+      factorNote = '减重 0.8 × RER(目标 ' + fmtKg(targetWeight) + ' kg)';
+      modeClass = 'loss';
+      modeLabel = '推荐减重方案';
+      if (bcs >= 8) {
+        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：按 AAHA 2021 估算超出理想体重约 ' + Math.round(excess * 100) + '%，目标体重约 ' + fmtKg(targetWeight) + ' kg。肥胖猫请勿自行断食或快速节食（可能诱发脂肪肝），建议尽快在兽医指导下使用减重处方粮，并筛查糖尿病、关节与心脏问题；减重速度每周不超过体重的 1%。';
+      } else {
+        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：按 AAHA 2021 估算超出理想体重约 ' + Math.round(excess * 100) + '%，目标体重约 ' + fmtKg(targetWeight) + ' kg。按 0.8 × RER(目标体重) 作为减重起始热量，少量多餐、减少零食与自由采食；不建议只把维持粮减半（易缺乏维生素与矿物质），优先兽医推荐的减重配方；每周固定称重，减重速度不超过每周体重的 1%。';
+      }
+      formulaExtra = '目标体重 = 当前体重 ÷ (1 + 超出比例)，BCS 6/7/8/9 分别按超出理想体重 10%/20%/30%/40% 计（AAHA 2021 Table 2）；减重热量按 0.8 × RER(目标体重) 估算，需兽医复核。';
+    } else if (bcsMode === 'gain') {
+      kcalLo = rerKcal(wLo) * f[0] * 1.1;
+      kcalHi = rerKcal(wHi) * f[1] * 1.2;
+      factorNote = 'RER × ' + (f[0] === f[1] ? String(f[0]) : f[0] + '–' + f[1]) + ' × 1.1–1.2（增重）';
+      modeClass = 'gain';
+      modeLabel = '推荐增重方案';
+      if (bcs <= 2) {
+        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：明显偏瘦，建议尽快就医排查寄生虫、牙齿疼痛、甲亢、慢性肾病、糖尿病与消化道疾病，不要自行在家猛加食；确诊无病后按标准热量上浮 10–20% 少量多餐，每周称重。';
+      } else {
+        advice = 'BCS 3/9（偏瘦）：先排查换粮、寄生虫、应激或潜在疾病；无明确病因时可在标准热量上增加约 10–20%，少量多餐，每周称重，目标回到 BCS 4–5。';
+      }
+      formulaExtra = '增重/恢复期热量按标准年龄系数 × 1.1–1.2 估算（需兽医确认并先排查消瘦原因）；目标体重由兽医结合体况与肌肉状况评估。';
+    } else {
+      kcalLo = rerKcal(wLo) * f[0];
+      kcalHi = rerKcal(wHi) * f[1];
+      factorNote = 'RER × ' + (f[0] === f[1] ? String(f[0]) : f[0] + '–' + f[1]);
+      if (isGrowth) {
+        modeClass = 'ideal';
+        modeLabel = '生长期方案';
+        advice = (bcs === 4 || bcs === 5)
+          ? '生长期体况参考：BCS ' + bcs + '/9 在理想范围；热量继续按年龄系数与当前体重计算，每周称重并参考生长曲线。'
+          : '当前为生长期（' + plan.label + '），BCS ' + bcs + '/9 仅作参考，不套用成猫减重/增重方案；如明显偏胖或偏瘦，请由兽医结合生长曲线与肌肉状况评估。';
+      } else {
+        modeLabel = '推荐维持方案';
+        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：体况理想，按当前年龄系数维持喂量；每 2–4 周复评体重与 BCS，若腰围变圆或体重上升，回选 BCS 6 重新计算。';
+      }
+    }
+
     var dryLo = kcalLo / (dry[1] / 1000);
     var dryHi = kcalHi / (dry[0] / 1000);
     var wetLo = kcalLo / (wet[1] / 100);
@@ -1068,16 +1184,23 @@
     var waterHi = wHi * water[1];
     var treatLo = kcalLo * treatRatio;
     var treatHi = kcalHi * treatRatio;
-    var factorText = f[0] === f[1] ? String(f[0]) : f[0] + '–' + f[1];
+    var subKcal = bcsMode === 'loss'
+      ? '0.8 × RER(目标 ' + fmtKg(targetWeight) + ' kg)'
+      : factorNote + '；RER ' + Math.round(rerKcal(wLo)) + (exact ? '' : '–' + Math.round(rerKcal(wHi))) + ' kcal';
+
     var basisLabel = exact
-      ? '按当前体重 ' + fmtKg(weightKg) + ' kg 计算'
-      : '按品种成年体重 ' + fmtKg(wLo) + '–' + fmtKg(wHi) + ' kg 估算';
+      ? '按当前体重 ' + fmtKg(weightKg) + ' kg 计算 · ' + bcsTag
+      : '按品种成年体重 ' + fmtKg(wLo) + '–' + fmtKg(wHi) + ' kg 估算 · ' + bcsTag;
+    if (exact) {
+      if (bcsMode === 'loss') basisLabel += ' · 减重';
+      else if (bcsMode === 'gain') basisLabel += ' · 增重';
+    }
 
     var tiles = [
       {
         label: '每日热量（MER）',
         value: numRange(kcalLo, kcalHi, 'kcal/日', 1),
-        sub: 'RER × ' + factorText + '；RER ' + Math.round(rerKcal(wLo)) + (exact ? '' : '–' + Math.round(rerKcal(wHi))) + ' kcal'
+        sub: subKcal
       },
       {
         label: '干粮（单喂）',
@@ -1092,12 +1215,12 @@
       {
         label: '总饮水',
         value: numRange(waterLo, waterHi, 'ml/日', 5),
-        sub: water[0] + '–' + water[1] + ' ml/kg·日，含食物水分'
+        sub: water[0] + '–' + water[1] + ' ml/kg·日，含食物水分' + (bcsMode === 'loss' ? '（按当前体重）' : '')
       },
       {
         label: '每日餐次',
         value: plan.meals,
-        sub: '按每日热量均分'
+        sub: bcsMode === 'loss' ? '定时定量，可拆成 3–4 小餐' : '按每日热量均分'
       },
       {
         label: '零食上限',
@@ -1107,11 +1230,20 @@
     ];
 
     return {
+      bcsScore: bcs,
+      bcsLabel: bcsTag,
+      bcsMode: bcsMode,
+      modeClass: modeClass,
+      modeLabel: modeLabel,
+      targetWeight: targetWeight,
+      advice: advice,
       basisLabel: basisLabel,
       tiles: tiles,
-      formula: 'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（本档：' + plan.factorLabel + '）。干粮按 ' + dry[0] + '–' + dry[1] + ' kcal/kg、湿粮按 ' + wet[0] + '–' + wet[1] + ' kcal/100g 估算；实际喂量请用包装标示代谢能（ME）换算：每日克数 = 每日热量 ÷ 每克热量；混喂按比例折算；饮水为总需水量（含食物水分）。',
+      formula: 'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（本档：' + plan.factorLabel + '）。' + formulaExtra
+        + ' 干粮按 ' + dry[0] + '–' + dry[1] + ' kcal/kg、湿粮按 ' + wet[0] + '–' + wet[1] + ' kcal/100g 估算；实际喂量请用包装标示代谢能（ME）换算：每日克数 = 每日热量 ÷ 每克热量；混喂按比例折算；饮水为总需水量（含食物水分）。',
       note: '',
       standards: '营养底线（干物质基础）：幼猫粗蛋白 ' + ((FEED.proteinDm || {}).growth || '≥30%') + '、成猫 ' + ((FEED.proteinDm || {}).adult || '≥26%') + '；粗脂肪 ' + (FEED.fatDm || '≥9%') + '；牛磺酸 ' + (FEED.taurineDm || '干粮 ≥0.10%，罐头 ≥0.20%') + '。'
+        + (bcsMode === 'loss' ? ' 减重期建议使用兽医推荐的减重处方粮/配方，保证蛋白与微量营养素。' : '')
     };
   }
 
@@ -1127,11 +1259,24 @@
         '<span class="feed-tile-sub">' + escapeHtml(t.sub) + '</span></div>';
     }).join('');
 
-    var html = '<section class="feed-plan" data-feed-plan="' + escapeHtml(breed.id) + '" data-plan-age="' + escapeHtml(plan.id) + '">' +
+    var adviceHtml = '';
+    if (calc.advice) {
+      adviceHtml = '<div class="bcs-advice mode-' + escapeHtml(calc.modeClass || 'ideal') + '">' +
+        '<div class="bcs-advice-head">' +
+          '<span class="bcs-badge">' + escapeHtml(calc.modeLabel || '') + '</span>' +
+          (calc.showBcs !== false && calc.bcsLabel ? '<span class="bcs-advice-score">' + escapeHtml(calc.bcsLabel) + '</span>' : '') +
+          (calc.targetWeight ? '<span class="bcs-advice-target">目标体重约 ' + fmtKg(calc.targetWeight) + ' kg</span>' : '') +
+        '</div>' +
+        '<p>' + escapeHtml(calc.advice) + '</p>' +
+      '</div>';
+    }
+
+    var html = '<section class="feed-plan mode-' + escapeHtml(calc.modeClass || 'ideal') + '" data-feed-plan="' + escapeHtml(breed.id) + '" data-plan-age="' + escapeHtml(plan.id) + '" data-plan-bcs="' + escapeHtml(calc.bcsScore || currentBcs()) + '">' +
       '<div class="feed-plan-head">' +
         '<span class="plan-badge">' + icon('sparkles', 14) + '按年龄生成 · ' + escapeHtml(plan.label) + '</span>' +
         '<span class="plan-basis">' + escapeHtml(calc.basisLabel) + '</span>' +
       '</div>' +
+      adviceHtml +
       '<div class="feed-grid">' + tiles + '</div>' +
       (calc.note ? '<p class="feed-note">' + escapeHtml(calc.note) + '</p>' : '') +
       '<p class="feed-formula">' + escapeHtml(calc.formula) + '</p>' +
@@ -1161,11 +1306,52 @@
       var el = $('#' + id);
       if (el && document.activeElement !== el) el.value = state.planWeight == null ? '' : String(state.planWeight);
     });
+
+    var bcs = currentBcs();
+    var lv = bcsLevel(bcs);
+    var bcsBtns = (BCS.levels || []).map(function (item) {
+      var active = item.score === bcs;
+      return '<button class="bcs-btn zone-' + escapeHtml(item.zone) + (active ? ' is-active' : '') + '" type="button" data-bcs="' + item.score +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="BCS ' + item.score + ' 分：' + escapeHtml(item.label) + '">' +
+        '<span class="bcs-num">' + item.score + '</span></button>';
+    }).join('');
+    ['homeBcsScale', 'breedBcsScale'].forEach(function (id) {
+      var el = $('#' + id);
+      if (el) el.innerHTML = bcsBtns;
+    });
+    var rec = plan ? bcsRecommendationText(plan, bcs, state.planWeight) : '';
+    var hint = lv ? ('BCS ' + bcs + '/9 · ' + lv.label + '：' + lv.desc + (rec ? ' → ' + rec + '。' : '')) : '';
+    ['homeBcsHint', 'breedBcsHint'].forEach(function (id) {
+      var el = $('#' + id);
+      if (el) {
+        el.textContent = hint;
+        el.className = 'bcs-hint zone-' + (lv ? lv.zone : 'ideal');
+      }
+    });
+
     if (plan) {
       var txt = '当前方案：' + plan.label + ' · ' + plan.factorLabel + ' · 每日 ' + plan.meals;
       if (state.planWeight != null) txt += ' · 当前体重 ' + state.planWeight + ' kg';
       else if (plan.min < 12) txt += ' · 生长期请填当前体重以生成精确克数';
       else txt += ' · 未填体重时按品种成年体重区间估算';
+      if (!plan.milk) {
+        txt += ' · BCS ' + bcs + '/9' + (lv ? ' ' + lv.label : '');
+        if (plan.min < 12) {
+          if (bcs !== 4 && bcs !== 5) txt += '（生长期仅参考）';
+        } else if (bcs >= 6) {
+          if (state.planWeight != null) {
+            var ex = (BCS.excessByScore || {})[String(bcs)] || 0;
+            var tw = state.planWeight / (1 + ex);
+            txt += ' → 推荐减重方案（目标体重约 ' + fmtKg(tw) + ' kg）';
+          } else {
+            txt += ' → 推荐减重方案（请填体重）';
+          }
+        } else if (bcs <= 3) {
+          txt += ' → 推荐增重方案' + (state.planWeight != null ? '' : '（请填体重）');
+        } else {
+          txt += ' → 推荐维持方案';
+        }
+      }
       ['homePlanSummary', 'breedPlanSummary'].forEach(function (id) {
         var el = $('#' + id);
         if (el) el.textContent = txt;
@@ -1182,6 +1368,15 @@
     if (!agePlanById(id)) return;
     state.planAge = id;
     store.set(STORE_PLAN_AGE, id);
+    renderPlanControls();
+    refreshPlanOutputs();
+  }
+
+  function setPlanBcs(score) {
+    var n = Math.round(Number(score));
+    if (!isFinite(n) || n < 1 || n > 9) return;
+    state.planBcs = n;
+    store.set(STORE_PLAN_BCS, n);
     renderPlanControls();
     refreshPlanOutputs();
   }
@@ -1204,6 +1399,8 @@
     state.planAge = agePlanById(storedAge) ? storedAge : 'adult';
     if (!agePlanById(state.planAge)) state.planAge = AGE_PLANS.length ? AGE_PLANS[0].id : 'adult';
     state.planWeight = normalizePlanWeight(store.get(STORE_PLAN_WEIGHT, null));
+    var storedBcs = Math.round(Number(store.get(STORE_PLAN_BCS, 5)));
+    state.planBcs = (isFinite(storedBcs) && storedBcs >= 1 && storedBcs <= 9) ? storedBcs : 5;
   }
 
   function breedCardHtml(b, opts) {
@@ -2054,6 +2251,12 @@
       el = e.target.closest('[data-breed-age]');
       if (el) {
         setPlanAge(el.dataset.breedAge);
+        return;
+      }
+
+      el = e.target.closest('[data-bcs]');
+      if (el) {
+        setPlanBcs(el.dataset.bcs);
         return;
       }
 

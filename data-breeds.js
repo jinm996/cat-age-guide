@@ -88,6 +88,13 @@ window.CAT_BREEDS = {
       detail:
         'American Animal Hospital Association. 2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats. 能量计算公式：RER = 70 × 体重(kg)^0.75，MER = RER × 生命阶段系数；猫系数：绝育成猫 1.2–1.4、未绝育成猫 1.4–1.6、不活跃/易胖 1.0、减重 0.8、生长（<4 月龄 3.0；≥4 月龄 2.0）. 系数为估算起点，需按体重与体况评分动态调整.',
       url: 'https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf'
+    },
+    {
+      id: 'r-wsava-bcs',
+      label: 'WSAVA 猫体况评分（BCS）9 分制图表',
+      detail:
+        'World Small Animal Veterinary Association. Body Condition Score — Cat（9 分制：1 极度消瘦、5 理想、9 重度肥胖；以肋骨触感、俯视腰线与侧视腹部上收综合判断）.',
+      url: 'https://wsava.org/wp-content/uploads/2020/01/Cat-Body-Condition-Scoring-2017.pdf'
     }
   ],
 
@@ -220,6 +227,25 @@ window.CAT_BREEDS = {
       ]
     }
   ],
+
+  /* ============ BCS 体况评分（9 分制，WSAVA 图表 + AAHA 2021 超出比例） ============ */
+  bcsScale: {
+    refs: ['r-wsava-bcs', 'r-aaha-2021'],
+    ideal: [4, 5],
+    // AAHA 2021 Table 2：BCS 6/7/8/9 分别约超出理想体重 10% / 20% / 30% / 40%
+    excessByScore: { '6': 0.10, '7': 0.20, '8': 0.30, '9': 0.40 },
+    levels: [
+      { score: 1, zone: 'under', label: '极度消瘦', desc: '肋骨、脊柱与骨盆明显可见，几乎无脂肪覆盖，腹部严重上收；需尽快就医评估。' },
+      { score: 2, zone: 'under', label: '非常瘦', desc: '肋骨与腰椎明显可见、易摸到，几乎无脂肪，腹部明显上收。' },
+      { score: 3, zone: 'under', label: '偏瘦', desc: '肋骨容易摸到、脂肪覆盖很少，俯视腰线明显，侧看腹部上收明显。' },
+      { score: 4, zone: 'ideal', label: '理想偏瘦', desc: '肋骨可摸到且脂肪覆盖少，俯视可见腰线，侧看腹部轻微上收。' },
+      { score: 5, zone: 'ideal', label: '理想', desc: '比例匀称：肋骨上覆薄层脂肪可摸到，俯视腰线可见，腹部脂肪垫极少。' },
+      { score: 6, zone: 'over', label: '略超重', desc: '肋骨上覆稍多脂肪，腰线与腹部脂肪垫可见但不明显，腹部上收消失。' },
+      { score: 7, zone: 'over', label: '超重', desc: '肋骨不易摸到，腰线难以看见，腹部圆润，腹部脂肪垫中等。' },
+      { score: 8, zone: 'obese', label: '肥胖', desc: '肋骨被厚脂肪覆盖摸不到，腰线消失，腹部明显膨大、脂肪垫突出。' },
+      { score: 9, zone: 'obese', label: '重度肥胖', desc: '肋骨完全摸不到，腰背、面部与四肢大量脂肪堆积，腹部下垂、无腰线。' }
+    ]
+  },
 
   coatTypes: ['短毛', '长毛', '卷毛', '无毛'],
   sizeTypes: ['小型', '中型', '中大型', '大型'],
