@@ -9,10 +9,14 @@
   if (!DATA) return;
 
   var MAX_MONTHS = 300; // 25 岁
-  var STORE_AGE = 'catguide:age';
-  var STORE_CHECKS = 'catguide:checks';
+  var STORE_AGE = 'catguide:age';       // 单猫旧版遗留，仅用于首次迁移
+  var STORE_CHECKS = 'catguide:checks'; // 单猫旧版遗留，仅用于首次迁移
+  var STORE_PROFILES = 'catguide:profiles';
+  var STORE_ACTIVE = 'catguide:active';
   var STORE_THEME = 'catguide:theme';
   var STORE_VET = 'catguide:vet';
+
+  var AVATAR_COLORS = ['#E07A2E', '#558B6B', '#4C7FA3', '#BF6577', '#8668B0', '#9A7647'];
 
   var TABS = [
     { id: 'home', label: '首页', icon: 'home' },
@@ -48,7 +52,9 @@
     moon: '<path d="M20.4 14.6A8.4 8.4 0 1 1 9.4 3.6a6.7 6.7 0 0 0 11 11Z"/>',
     check: '<path d="m5 12.6 4.4 4.4L19 7.4"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
-    reset: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.8v4.6h-4.6"/>'
+    reset: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.8v4.6h-4.6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    edit: '<path d="M4 20h4l10-10-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>'
   };
 
   /* ---------- 小工具 ---------- */
@@ -141,7 +147,7 @@
     return { id: catId, name: catId, icon: 'book' };
   }
 
-  /* ---------- 状态 ---------- */
+  /* ---------- 多猫档案数据 ---------- */
   function normalizeChecks(obj) {
     var out = {};
     if (obj && typeof obj === 'object') {
@@ -150,9 +156,57 @@
     return out;
   }
 
+  function makeId() {
+    return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function normalizeProfile(raw) {
+    if (!raw || typeof raw !== 'object' || typeof raw.id !== 'string' || !raw.id) return null;
+    var name = typeof raw.name === 'string' && raw.name.trim()
+      ? raw.name.trim().slice(0, 16)
+      : '我的猫';
+    return {
+      id: raw.id,
+      name: name,
+      months: clampAge(raw.months),
+      checks: normalizeChecks(raw.checks),
+      createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now()
+    };
+  }
+
+  // 读取全部档案；若从单猫版本升级，则把旧的年龄与待办迁移成第一只猫
+  function loadProfiles() {
+    var stored = store.get(STORE_PROFILES, null);
+    var list = [];
+    if (Array.isArray(stored)) {
+      stored.forEach(function (raw) {
+        var p = normalizeProfile(raw);
+        if (p) list.push(p);
+      });
+    }
+    var seen = {};
+    list = list.filter(function (p) {
+      if (seen[p.id]) return false;
+      seen[p.id] = true;
+      return true;
+    });
+    if (!list.length) {
+      list.push({
+        id: makeId(),
+        name: '我的猫',
+        months: clampAge(store.get(STORE_AGE, 3)),
+        checks: normalizeChecks(store.get(STORE_CHECKS, {})),
+        createdAt: Date.now()
+      });
+    }
+    return list;
+  }
+
   var state = {
-    months: clampAge(store.get(STORE_AGE, 3)),
-    checks: normalizeChecks(store.get(STORE_CHECKS, {})),
+    profiles: [],
+    activeId: '',
+    months: 3,
+    checks: {},
     wikiCat: 'all',
     wikiQuery: '',
     toxicCat: 'all',
@@ -160,6 +214,49 @@
     view: 'home',
     vetTimer: null
   };
+
+  var catUi = { editingId: null, deleteArmedId: null, deleteTimer: null };
+
+  function activeProfile() {
+    for (var i = 0; i < state.profiles.length; i++) {
+      if (state.profiles[i].id === state.activeId) return state.profiles[i];
+    }
+    return state.profiles[0] || null;
+  }
+
+  function profileById(id) {
+    for (var i = 0; i < state.profiles.length; i++) {
+      if (state.profiles[i].id === id) return state.profiles[i];
+    }
+    return null;
+  }
+
+  function saveProfiles() {
+    store.set(STORE_PROFILES, state.profiles);
+    store.set(STORE_ACTIVE, state.activeId);
+  }
+
+  function applyActiveProfile(profile, persist) {
+    state.activeId = profile.id;
+    state.months = profile.months;
+    state.checks = profile.checks;
+    if (persist !== false) saveProfiles();
+  }
+
+  function initProfiles() {
+    state.profiles = loadProfiles();
+    var wanted = store.get(STORE_ACTIVE, null);
+    var chosen = null;
+    for (var i = 0; i < state.profiles.length; i++) {
+      if (state.profiles[i].id === wanted) { chosen = state.profiles[i]; break; }
+    }
+    applyActiveProfile(chosen || state.profiles[0], false);
+  }
+
+  function readNum(input) {
+    var v = parseInt(input.value, 10);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
 
   /* ---------- 导航 ---------- */
   function renderNavs() {
@@ -223,7 +320,10 @@
   function syncAgeUI(months, source) {
     months = clampAge(months);
     state.months = months;
-    store.set(STORE_AGE, months);
+
+    var active = activeProfile();
+    if (active) active.months = months;
+    saveProfiles();
 
     var yearsInput = $('#ageYears');
     var monthsInput = $('#ageMonths');
@@ -240,6 +340,7 @@
     renderAgeResult();
     renderCurrentStage();
     ensureStageOpen();
+    renderCatChips();
   }
 
   function renderAgeResult() {
@@ -316,6 +417,11 @@
     var current = stageFor(state.months);
     ensureStageOpen();
 
+    var active = activeProfile();
+    $('#stagesWho').textContent = active
+      ? '正在查看「' + active.name + '」的待办清单，可在首页切换猫咪'
+      : '';
+
     $('#stagesList').innerHTML = DATA.stages.map(function (stage, idx) {
       var open = !!state.openStages[stage.id];
       var isCurrent = stage.id === current.id;
@@ -364,7 +470,7 @@
     var stage = stageById(stageId);
     if (!stage) return;
     stage.checklist.forEach(function (it) { delete state.checks[it.id]; });
-    store.set(STORE_CHECKS, state.checks);
+    saveProfiles();
     $$('input[data-stage="' + stageId + '"]').forEach(function (cb) { cb.checked = false; });
     updateProgress(stageId);
   }
@@ -497,6 +603,215 @@
     state.vetTimer = window.setTimeout(function () { saved.textContent = ''; }, 1800);
   }
 
+  /* ---------- 多猫档案：切换条与弹窗 ---------- */
+  function avatarColor(profile) {
+    var text = profile.id + profile.name;
+    var hash = 0;
+    for (var i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+    return AVATAR_COLORS[hash % AVATAR_COLORS.length];
+  }
+
+  function avatarText(name) {
+    var text = (name || '猫').trim();
+    return text ? text.charAt(0).toUpperCase() : '猫';
+  }
+
+  function renderCatChips() {
+    var box = $('#catChips');
+    if (!box) return;
+
+    var html = state.profiles.map(function (p) {
+      var active = p.id === state.activeId;
+      return '<button class="cat-chip' + (active ? ' is-active' : '') + '" type="button" data-cat-id="' + escapeHtml(p.id) +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+        '<span class="cat-avatar" style="--avi:' + avatarColor(p) + '" aria-hidden="true">' + escapeHtml(avatarText(p.name)) + '</span>' +
+        '<span class="cat-chip-text"><strong>' + escapeHtml(p.name) + '</strong><small>' + escapeHtml(formatCatAge(p.months)) + '</small></span>' +
+      '</button>';
+    }).join('');
+
+    html += '<button class="cat-chip cat-chip-add" type="button" id="catAddChip">' +
+      icon('plus', 15) + '<span>添加</span></button>';
+
+    box.innerHTML = html;
+  }
+
+  function switchCat(id) {
+    if (id === state.activeId) return;
+    var profile = profileById(id);
+    if (!profile) return;
+    applyActiveProfile(profile, true);
+    state.openStages = {};
+    syncAgeUI(profile.months);
+  }
+
+  function renderCatManageList() {
+    var list = $('#catManageList');
+    if (!list) return;
+    var canDelete = state.profiles.length > 1;
+
+    list.innerHTML = state.profiles.map(function (p) {
+      var active = p.id === state.activeId;
+      var armed = catUi.deleteArmedId === p.id;
+      return '<li class="cat-manage-item' + (active ? ' is-active' : '') + '">' +
+        '<span class="cat-avatar" style="--avi:' + avatarColor(p) + '" aria-hidden="true">' + escapeHtml(avatarText(p.name)) + '</span>' +
+        '<span class="cat-manage-info">' +
+          '<strong>' + escapeHtml(p.name) + (active ? '<span class="cat-badge">当前</span>' : '') + '</strong>' +
+          '<small>' + escapeHtml(formatCatAge(p.months)) + ' · 已完成 ' + Object.keys(p.checks).length + ' 项待办</small>' +
+        '</span>' +
+        '<span class="cat-manage-actions">' +
+          '<button class="mini-btn" type="button" data-cat-edit="' + escapeHtml(p.id) + '">编辑</button>' +
+          '<button class="mini-btn' + (armed ? ' danger' : '') + '" type="button" data-cat-delete="' + escapeHtml(p.id) + '"' +
+            (canDelete ? '' : ' disabled title="至少保留一只猫"') + '>' + (armed ? '确认删除' : '删除') + '</button>' +
+        '</span>' +
+      '</li>';
+    }).join('');
+  }
+
+  function showFormError(message) {
+    var el = $('#catFormError');
+    if (!el) return;
+    el.textContent = message;
+    el.hidden = !message;
+  }
+
+  function resetCatForm() {
+    catUi.editingId = null;
+    var form = $('#catForm');
+    if (form) form.reset();
+    var title = $('#catFormTitle');
+    if (title) title.textContent = '添加一只猫';
+    var cancel = $('#catFormCancel');
+    if (cancel) cancel.hidden = true;
+    var submit = $('#catFormSubmit');
+    if (submit) submit.textContent = '添加';
+    showFormError('');
+  }
+
+  function openCatDialog(mode) {
+    catUi.deleteArmedId = null;
+    clearTimeout(catUi.deleteTimer);
+    resetCatForm();
+    renderCatManageList();
+
+    var dlg = $('#catDialog');
+    if (dlg.showModal) {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+
+    if (mode === 'add') $('#catNameInput').focus();
+  }
+
+  function closeCatDialog() {
+    var dlg = $('#catDialog');
+    if (dlg.close) {
+      if (dlg.open) dlg.close();
+    } else {
+      dlg.removeAttribute('open');
+    }
+  }
+
+  function startEditCat(id) {
+    var profile = profileById(id);
+    if (!profile) return;
+
+    catUi.editingId = id;
+    catUi.deleteArmedId = null;
+    clearTimeout(catUi.deleteTimer);
+
+    $('#catNameInput').value = profile.name;
+    $('#catFormYears').value = Math.floor(profile.months / 12);
+    $('#catFormMonths').value = profile.months % 12;
+    $('#catFormTitle').textContent = '编辑「' + profile.name + '」';
+    $('#catFormCancel').hidden = false;
+    $('#catFormSubmit').textContent = '保存修改';
+    showFormError('');
+    renderCatManageList();
+
+    var nameInput = $('#catNameInput');
+    nameInput.focus();
+    if (nameInput.select) nameInput.select();
+    if ($('#catForm').scrollIntoView) $('#catForm').scrollIntoView({ block: 'nearest' });
+  }
+
+  function submitCatForm(e) {
+    if (e) e.preventDefault();
+
+    var nameInput = $('#catNameInput');
+    var name = nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 16);
+    if (!name) {
+      showFormError('先给猫咪起个名字吧');
+      nameInput.focus();
+      return;
+    }
+
+    var months = clampAge(readNum($('#catFormYears')) * 12 + readNum($('#catFormMonths')));
+
+    if (catUi.editingId) {
+      var editing = profileById(catUi.editingId);
+      if (editing) {
+        editing.name = name;
+        editing.months = months;
+      }
+      saveProfiles();
+      resetCatForm();
+      closeCatDialog();
+      if (editing && editing.id === state.activeId) {
+        state.openStages = {};
+        syncAgeUI(months);
+      } else {
+        renderCatChips();
+      }
+      return;
+    }
+
+    var profile = { id: makeId(), name: name, months: months, checks: {}, createdAt: Date.now() };
+    state.profiles.push(profile);
+    applyActiveProfile(profile, true);
+    saveProfiles();
+    resetCatForm();
+    closeCatDialog();
+    state.openStages = {};
+    syncAgeUI(months);
+  }
+
+  function handleCatDelete(id) {
+    if (state.profiles.length <= 1) return;
+
+    // 第一次点击进入“确认”状态，3 秒内再次点击才真正删除
+    if (catUi.deleteArmedId !== id) {
+      catUi.deleteArmedId = id;
+      renderCatManageList();
+      clearTimeout(catUi.deleteTimer);
+      catUi.deleteTimer = window.setTimeout(function () {
+        if (catUi.deleteArmedId === id) {
+          catUi.deleteArmedId = null;
+          renderCatManageList();
+        }
+      }, 3200);
+      return;
+    }
+
+    clearTimeout(catUi.deleteTimer);
+    catUi.deleteArmedId = null;
+    var wasActive = id === state.activeId;
+    state.profiles = state.profiles.filter(function (p) { return p.id !== id; });
+    if (catUi.editingId === id) resetCatForm();
+
+    if (wasActive) {
+      var next = state.profiles[0];
+      applyActiveProfile(next, true);
+      saveProfiles();
+      state.openStages = {};
+      syncAgeUI(next.months);
+    } else {
+      saveProfiles();
+      renderCatChips();
+    }
+    renderCatManageList();
+  }
+
   /* ---------- 主题 ---------- */
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
@@ -560,6 +875,48 @@
         return;
       }
 
+      el = e.target.closest('#catChips .cat-chip[data-cat-id]');
+      if (el) {
+        switchCat(el.dataset.catId);
+        return;
+      }
+
+      el = e.target.closest('#catAddChip');
+      if (el) {
+        openCatDialog('add');
+        return;
+      }
+
+      el = e.target.closest('#catManageBtn');
+      if (el) {
+        openCatDialog('manage');
+        return;
+      }
+
+      el = e.target.closest('#catDialogClose');
+      if (el) {
+        closeCatDialog();
+        return;
+      }
+
+      el = e.target.closest('#catFormCancel');
+      if (el) {
+        resetCatForm();
+        return;
+      }
+
+      el = e.target.closest('[data-cat-edit]');
+      if (el) {
+        startEditCat(el.dataset.catEdit);
+        return;
+      }
+
+      el = e.target.closest('[data-cat-delete]');
+      if (el) {
+        handleCatDelete(el.dataset.catDelete);
+        return;
+      }
+
       el = e.target.closest('[data-reset-stage]');
       if (el) {
         resetStage(el.dataset.resetStage);
@@ -573,10 +930,6 @@
     });
 
     // 岁 / 个月输入
-    function readNum(input) {
-      var v = parseInt(input.value, 10);
-      return isFinite(v) && v > 0 ? v : 0;
-    }
     function onAgeFieldInput(e) {
       var total = readNum($('#ageYears')) * 12 + readNum($('#ageMonths'));
       syncAgeUI(total, e.target);
@@ -596,7 +949,7 @@
         var id = t.dataset.checkId;
         if (t.checked) state.checks[id] = true;
         else delete state.checks[id];
-        store.set(STORE_CHECKS, state.checks);
+        saveProfiles();
         $$('input[data-check-id="' + id + '"]').forEach(function (cb) { cb.checked = t.checked; });
         updateProgress(t.dataset.stage);
       }
@@ -637,6 +990,17 @@
       applyTheme(next);
     });
 
+    // 多猫档案弹窗
+    $('#catDialog').addEventListener('click', function (e) {
+      if (e.target === this) closeCatDialog();
+    });
+    $('#catDialog').addEventListener('close', function () {
+      resetCatForm();
+      catUi.deleteArmedId = null;
+      clearTimeout(catUi.deleteTimer);
+    });
+    $('#catForm').addEventListener('submit', submitCatForm);
+
     // 浏览器前进/后退
     window.addEventListener('hashchange', function () {
       var id = (window.location.hash || '').replace(/^#/, '');
@@ -657,6 +1021,7 @@
 
   /* ---------- 启动 ---------- */
   function init() {
+    initProfiles();
     renderNavs();
     renderAgeChips();
     renderWikiChips();

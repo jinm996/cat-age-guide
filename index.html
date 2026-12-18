@@ -59,6 +59,13 @@
       </div>
 
       <div class="card age-card">
+        <div class="cat-bar">
+          <div class="cat-bar-head">
+            <span class="cat-bar-label">我的猫</span>
+            <button class="link-btn cat-manage-btn" id="catManageBtn" type="button">管理档案</button>
+          </div>
+          <div class="cat-chips" id="catChips" role="group" aria-label="切换猫咪"></div>
+        </div>
         <div class="card-head">
           <h2>你家猫现在多大？</h2>
           <span class="hint">拖动滑块，或直接输入</span>
@@ -98,6 +105,7 @@
         <p class="eyebrow">LIFE STAGES</p>
         <h1>七个成长阶段</h1>
         <p class="hero-sub">从奶猫到老年猫，每个阶段该做什么，一次看完。</p>
+        <p class="stages-who" id="stagesWho"></p>
       </div>
       <div id="stagesList" class="stages-list"></div>
     </section>
@@ -197,6 +205,45 @@
   </footer>
 
   <nav class="bottomnav" id="bottomNav" aria-label="底部导航"></nav>
+
+  <dialog id="catDialog" class="cat-dialog" aria-labelledby="catDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="catDialogTitle">猫咪档案</h2>
+          <p class="dialog-sub">每只猫有独立的年龄与待办进度，只保存在本机</p>
+        </div>
+        <button class="dialog-close" id="catDialogClose" type="button" aria-label="关闭档案管理">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <ul class="cat-manage-list" id="catManageList"></ul>
+        <form id="catForm" class="cat-form" novalidate>
+          <h3 id="catFormTitle">添加一只猫</h3>
+          <div class="cat-form-row">
+            <label class="field wide">
+              <span>名字</span>
+              <input id="catNameInput" type="text" maxlength="16" placeholder="例如：橘座、年糕" autocomplete="off">
+            </label>
+            <div class="cat-form-age">
+              <label class="field">
+                <span>岁</span>
+                <input id="catFormYears" type="number" min="0" max="25" step="1" inputmode="numeric" value="0">
+              </label>
+              <label class="field">
+                <span>个月</span>
+                <input id="catFormMonths" type="number" min="0" max="11" step="1" inputmode="numeric" value="3">
+              </label>
+            </div>
+          </div>
+          <p class="form-error" id="catFormError" role="alert" hidden></p>
+          <div class="cat-form-actions">
+            <button class="btn ghost" id="catFormCancel" type="button" hidden>取消编辑</button>
+            <button class="btn primary" id="catFormSubmit" type="submit">添加</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
 
   <noscript>
     <p class="noscript">猫生指南需要启用 JavaScript 才能使用。</p>
