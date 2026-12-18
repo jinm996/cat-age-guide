@@ -132,24 +132,6 @@ window.CAT_DATA = {
       url: 'https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/t20250630_6475269.htm'
     },
     {
-      id: 'r-aspca',
-      label: 'ASPCA 动物中毒控制中心',
-      detail: 'ASPCA Animal Poison Control：对猫有毒的食物、植物与家庭用品清单及急救建议.',
-      url: 'https://www.aspca.org/pet-care/animal-poison-control'
-    },
-    {
-      id: 'r-merck',
-      label: 'Merck Veterinary Manual（默沙东兽医手册）',
-      detail: 'Merck Veterinary Manual：猫常见疾病的病因、症状、诊断与治疗综述.',
-      url: 'https://www.merckvetmanual.com'
-    },
-    {
-      id: 'r-cornell',
-      label: 'Cornell Feline Health Center（康奈尔猫科健康中心）',
-      detail: 'Cornell University College of Veterinary Medicine, Cornell Feline Health Center：面向兽医与养猫者的猫科健康专题资料.',
-      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center'
-    },
-    {
       id: 'r-aaha-bcs',
       label: '2021 AAHA 犬猫 BCS 与体重关系表（Table 2）',
       detail:
@@ -211,6 +193,623 @@ window.CAT_DATA = {
       detail:
         'Sartore S, Landoni E, Maione S, et al. Polymorphism Analysis of Ch1 and Ch2 Genes in the Siberian Cat. Vet Sci. 2017;4(4):63. doi:10.3390/vetsci4040063（西伯利亚猫被部分繁育者认为致敏性较低；该研究分析其 Fel d 1 基因多态性，指出是否与更低致敏性相关仍需进一步研究）.',
       url: 'https://doi.org/10.3390/vetsci4040063'
+    },
+    /* ---------- 具体文章页：Merck 猫主人专栏 / Cornell 猫科健康专题 ---------- */
+    {
+      id: 'r-m-vomiting',
+      label: 'Merck 猫呕吐',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Vomiting in Cats（猫呕吐：短期与长期呕吐的处理、毛球）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/vomiting-in-cats'
+    },
+    {
+      id: 'r-m-stomach',
+      label: 'Merck 猫胃肠疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Disorders of the Stomach and Intestines in Cats（猫胃肠疾病：呕吐、腹泻、便秘等）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/disorders-of-the-stomach-and-intestines-in-cats'
+    },
+    {
+      id: 'r-m-esophagus',
+      label: 'Merck 猫食管疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Disorders of the Esophagus in Cats（猫食管疾病：反流与呕吐的区别）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/disorders-of-the-esophagus-in-cats'
+    },
+    {
+      id: 'r-m-urinary-emerg',
+      label: 'Merck 猫泌尿急症',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Urinary Emergencies in Cats（猫泌尿急症：尿闭等）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-emergencies-in-cats'
+    },
+    {
+      id: 'r-m-urination',
+      label: 'Merck 猫排尿问题',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Urination Problems in Cats（猫排尿问题：频尿、血尿、乱尿）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urination-problems-in-cats'
+    },
+    {
+      id: 'r-m-cystitis',
+      label: 'Merck 猫无菌性膀胱炎',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Sterile Cystitis in Cats（猫无菌性/自发性膀胱炎）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/sterile-cystitis-in-cats'
+    },
+    {
+      id: 'r-m-ckd',
+      label: 'Merck 猫慢性肾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Chronic Kidney Disease in Cats（猫慢性肾病）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/chronic-kidney-disease-in-cats'
+    },
+    {
+      id: 'r-m-thyroid',
+      label: 'Merck 猫甲状腺疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Disorders of the Thyroid Gland in Cats（猫甲状腺疾病：甲亢）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/hormonal-disorders-of-cats/disorders-of-the-thyroid-gland-in-cats'
+    },
+    {
+      id: 'r-m-pancreas',
+      label: 'Merck 猫胰腺疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Disorders of the Pancreas in Cats（猫胰腺疾病，含糖尿病）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/hormonal-disorders-of-cats/disorders-of-the-pancreas-in-cats'
+    },
+    {
+      id: 'r-m-resp-complex',
+      label: 'Merck 猫呼吸道疾病综合征',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Feline Respiratory Disease Complex（猫疱疹/杯状病毒性鼻气管炎）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/lung-and-airway-disorders-of-cats/feline-respiratory-disease-complex-feline-viral-rhinotracheitis-feline-calicivirus'
+    },
+    {
+      id: 'r-m-rhinitis',
+      label: 'Merck 猫鼻炎与鼻窦炎',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Rhinitis and Sinusitis in Cats（猫鼻炎与鼻窦炎）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/lung-and-airway-disorders-of-cats/rhinitis-and-sinusitis-in-cats'
+    },
+    {
+      id: 'r-m-conjunctiva',
+      label: 'Merck 猫结膜疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Disorders of the Conjunctiva in Cats（猫结膜疾病：结膜炎、眼分泌物）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/eye-disorders-of-cats/disorders-of-the-conjunctiva-in-cats'
+    },
+    {
+      id: 'r-m-chlamydia',
+      label: 'Merck 猫衣原体结膜炎',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Chlamydial Conjunctivitis in Cats（猫衣原体结膜炎）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/eye-disorders-of-cats/chlamydial-conjunctivitis-in-cats-feline-pneumonitis'
+    },
+    {
+      id: 'r-m-ringworm',
+      label: 'Merck 猫皮肤癣菌病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Ringworm (Dermatophytosis) in Cats（猫癣：诊断与治疗）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/ringworm-dermatophytosis-in-cats'
+    },
+    {
+      id: 'r-m-alopecia',
+      label: 'Merck 猫脱毛',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Hair Loss (Alopecia) in Cats（猫脱毛的原因与评估）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/hair-loss-alopecia-in-cats'
+    },
+    {
+      id: 'r-m-pruritus',
+      label: 'Merck 猫瘙痒',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Itching (Pruritus) in Cats（猫瘙痒：原因与检查）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/itching-pruritus-in-cats'
+    },
+    {
+      id: 'r-m-allergies',
+      label: 'Merck 猫过敏',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Allergies of Cats（猫过敏：跳蚤、食物与环境过敏）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/allergies-of-cats'
+    },
+    {
+      id: 'r-m-eosinophilic',
+      label: 'Merck 猫嗜酸性肉芽肿',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Eosinophilic Granuloma Complex in Cats（猫嗜酸性粒细胞肉芽肿复合体）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/eosinophilic-granuloma-complex-in-cats'
+    },
+    {
+      id: 'r-m-fleas',
+      label: 'Merck 猫跳蚤',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Fleas of Cats（猫跳蚤感染与控制）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/fleas-of-cats'
+    },
+    {
+      id: 'r-m-mites',
+      label: 'Merck 猫螨虫感染',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Mite Infestation (Mange, Acariasis, Scabies) of Cats（猫螨虫感染，含耳螨）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/skin-disorders-of-cats/mite-infestation-mange-acariasis-scabies-of-cats'
+    },
+    {
+      id: 'r-m-otitis',
+      label: 'Merck 猫外耳炎',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Otitis Externa (External Ear Infection) in Cats（猫外耳炎）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/ear-disorders-of-cats/otitis-externa-external-ear-infection-in-cats'
+    },
+    {
+      id: 'r-m-outer-ear',
+      label: 'Merck 猫外耳疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Disorders of the Outer Ear in Cats（猫外耳疾病）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/ear-disorders-of-cats/disorders-of-the-outer-ear-in-cats'
+    },
+    {
+      id: 'r-m-pyoderma',
+      label: 'Merck 猫脓皮病与黑下巴',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Pyoderma in Dogs and Cats（猫脓皮病；文中指出猫下巴痤疮是常见诱因）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/integumentary-system/pyoderma/pyoderma-in-dogs-and-cats'
+    },
+    {
+      id: 'r-m-dental',
+      label: 'Merck 猫牙科疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Dental Disorders of Cats（猫牙科疾病：牙周病、牙结石、口臭）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/dental-disorders-of-cats'
+    },
+    {
+      id: 'r-m-mouth',
+      label: 'Merck 猫口腔疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Disorders of the Mouth in Cats（猫口腔疾病：口炎、口腔疼痛）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/disorders-of-the-mouth-in-cats'
+    },
+    {
+      id: 'r-m-behavior',
+      label: 'Merck 猫行为问题',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Behavior Problems in Cats（猫行为问题：乱尿、攻击、异食、过度理毛等）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/behavior-of-cats/behavior-problems-in-cats'
+    },
+    {
+      id: 'r-m-social',
+      label: 'Merck 猫社交行为',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Normal Social Behavior in Cats（猫的正常社交行为）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/behavior-of-cats/normal-social-behavior-in-cats'
+    },
+    {
+      id: 'r-m-behavior-treat',
+      label: 'Merck 行为问题治疗',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Treatment of Behavior Problems in Cats（行为问题治疗：环境丰容、行为矫正）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/behavior-of-cats/treatment-of-behavior-problems-in-cats'
+    },
+    {
+      id: 'r-m-home',
+      label: 'Merck 猫的居家环境',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Providing a Home for a Cat（为猫提供居家环境与丰富化）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/selecting-and-providing-a-home-for-a-cat/providing-a-home-for-a-cat'
+    },
+    {
+      id: 'r-m-litter',
+      label: 'Merck 猫砂盆设置',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Providing a Litter Box for a Cat（猫砂盆的数量、位置与清洁）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/selecting-and-providing-a-home-for-a-cat/providing-a-litter-box-for-a-cat'
+    },
+    {
+      id: 'r-m-nutrition',
+      label: 'Merck 猫营养与喂养',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Proper Nutrition for Cats（猫的营养与喂养）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/selecting-and-providing-a-home-for-a-cat/proper-nutrition-for-cats'
+    },
+    {
+      id: 'r-m-routine',
+      label: 'Merck 猫日常保健',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Routine Health Care of Cats（猫的日常保健：疫苗、驱虫、体检）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/caring-for-cats/routine-health-care-of-cats'
+    },
+    {
+      id: 'r-m-kitten',
+      label: 'Merck 幼猫照护',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Kitten Care（幼猫照护）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/caring-for-cats/kitten-care'
+    },
+    {
+      id: 'r-m-parasites',
+      label: 'Merck 猫寄生虫',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Parasites in Cats（猫寄生虫与驱虫）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/caring-for-cats/parasites-in-cats'
+    },
+    {
+      id: 'r-m-gi-parasites',
+      label: 'Merck 猫胃肠道寄生虫',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Gastrointestinal Parasites of Cats（猫胃肠道寄生虫）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/gastrointestinal-parasites-of-cats'
+    },
+    {
+      id: 'r-m-neuro',
+      label: 'Merck 猫神经系统疾病',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Nervous System Disorders and Effects of Injuries in Cats（猫神经系统疾病与外伤，含抽搐）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/brain-spinal-cord-and-nerve-disorders-of-cats/nervous-system-disorders-and-effects-of-injuries-in-cats'
+    },
+    {
+      id: 'r-m-neuro-treat',
+      label: 'Merck 猫神经系统治疗',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Principles of Therapy of the Nervous System in Cats（猫神经系统疾病治疗原则）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/brain-spinal-cord-and-nerve-disorders-of-cats/principles-of-therapy-of-the-nervous-system-in-cats'
+    },
+    {
+      id: 'r-m-medicine',
+      label: 'Merck 给猫喂药',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Giving Medicine to a Cat（给猫喂药的正确方法）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/cat-owners/caring-for-cats/giving-medicine-to-a-cat'
+    },
+    {
+      id: 'r-m-gi-obstruction',
+      label: 'Merck 猫胃肠梗阻与线性异物',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Gastrointestinal Obstruction in Small Animals（猫线性异物：不可从口腔拉拽）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/digestive-system/surgical-problems-of-the-gastrointestinal-tract-in-small-animals/gastrointestinal-obstruction-in-small-animals'
+    },
+    {
+      id: 'r-m-poisoning',
+      label: 'Merck 中毒的一般处理',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: General Treatment of Poisoning（中毒的一般处理与催吐禁忌）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/special-pet-topics/poisoning/general-treatment-of-poisoning'
+    },
+    {
+      id: 'r-m-summer',
+      label: 'Merck 夏季宠物防暑',
+      detail:
+        'Merck Veterinary Manual（默沙东兽医手册）· Cat Owners: Protecting Pets During Hot Summer Months（中暑识别、安全降温、不可冰水浸泡）. Merck & Co., Inc. 在线版，2026-12 核对可访问。',
+      url: 'https://www.merckvetmanual.com/news/editorial/2025/05/28/17/27/protecting-pets-during-hot-summer-months'
+    },
+    {
+      id: 'r-c-vomiting',
+      label: 'Cornell 猫呕吐',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Vomiting（猫呕吐）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/vomiting'
+    },
+    {
+      id: 'r-c-diarrhea',
+      label: 'Cornell 猫腹泻',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Diarrhea（猫腹泻）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/diarrhea'
+    },
+    {
+      id: 'r-c-constipation',
+      label: 'Cornell 猫便秘',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Constipation（猫便秘）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/constipation'
+    },
+    {
+      id: 'r-c-anorexia',
+      label: 'Cornell 猫厌食',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Anorexia（猫厌食/食欲丧失）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/anorexia'
+    },
+    {
+      id: 'r-c-hairballs',
+      label: 'Cornell 猫毛球',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: The Danger of Hairballs（毛球的危害）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/danger-hairballs'
+    },
+    {
+      id: 'r-c-flutd',
+      label: 'Cornell 猫下泌尿道疾病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Lower Urinary Tract Disease（猫下泌尿道疾病 FLUTD）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease'
+    },
+    {
+      id: 'r-c-stones',
+      label: 'Cornell 猫泌尿结石',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Bladder and Kidney Stones（猫膀胱与肾结石）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/bladder-and-kidney-stones'
+    },
+    {
+      id: 'r-c-ckd',
+      label: 'Cornell 猫慢性肾病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Chronic Kidney Disease（猫慢性肾病）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/chronic-kidney-disease'
+    },
+    {
+      id: 'r-c-hypertension',
+      label: 'Cornell 猫高血压',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Hypertension（猫高血压）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hypertension'
+    },
+    {
+      id: 'r-c-house-soiling',
+      label: 'Cornell 猫随地排泄',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Behavior Problems: House Soiling（猫乱尿/随地排泄）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-behavior-problems-house-soiling'
+    },
+    {
+      id: 'r-c-aggression',
+      label: 'Cornell 猫攻击行为',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Behavior Problems: Aggression（猫攻击行为）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-behavior-problems-aggression'
+    },
+    {
+      id: 'r-c-destructive',
+      label: 'Cornell 猫破坏性行为',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Behavior Problems: Destructive Behavior（抓挠、啃咬织物等破坏性行为）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-behavior-problems-destructive-behavior'
+    },
+    {
+      id: 'r-c-licking',
+      label: 'Cornell 猫过度舔毛',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Cats that Lick Too Much（过度舔毛）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/cats-lick-too-much'
+    },
+    {
+      id: 'r-c-fleas',
+      label: 'Cornell 猫跳蚤',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Fleas（猫跳蚤）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/fleas'
+    },
+    {
+      id: 'r-c-flea-allergy',
+      label: 'Cornell 猫跳蚤过敏',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Flea Allergy（跳蚤过敏性皮炎）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/flea-allergy'
+    },
+    {
+      id: 'r-c-dental',
+      label: 'Cornell 猫牙科疾病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Dental Disease（猫牙科疾病）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-dental-disease'
+    },
+    {
+      id: 'r-c-bad-breath',
+      label: 'Cornell 猫口臭',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Bad Breath: Sign of Illness?（口臭：疾病的信号）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/bad-breath-sign-illness'
+    },
+    {
+      id: 'r-c-gingivostomatitis',
+      label: 'Cornell 猫口炎',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Gingivostomatitis（猫牙龈口炎）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/gingivostomatitis'
+    },
+    {
+      id: 'r-c-feeding',
+      label: 'Cornell 如何喂猫',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feeding Your Cat（猫的喂养基础）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feeding-your-cat'
+    },
+    {
+      id: 'r-c-feeding-freq',
+      label: 'Cornell 喂食频率',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: How Often Should You Feed Your Cat?（喂食频率）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/how-often-should-you-feed-your-cat'
+    },
+    {
+      id: 'r-c-obesity',
+      label: 'Cornell 猫肥胖',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Obesity（猫肥胖）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/obesity'
+    },
+    {
+      id: 'r-c-obese-care',
+      label: 'Cornell 肥胖猫照护',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Ask Elizabeth: Care of Obese Cats（肥胖猫的照护与减重）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/ask-elizabeth-care-obese-cats'
+    },
+    {
+      id: 'r-c-vaccines',
+      label: 'Cornell 猫疫苗',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Vaccines: Benefits and Risks（猫疫苗的获益与风险）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-vaccines-benefits-and-risks'
+    },
+    {
+      id: 'r-c-spay-neuter',
+      label: 'Cornell 绝育',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Spaying and Neutering（猫绝育）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/spaying-and-neutering'
+    },
+    {
+      id: 'r-c-ear-mites',
+      label: 'Cornell 猫耳螨',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Ear Mites: Tiny Critters Can Pose Major Threat（猫耳螨）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/ear-mites-tiny-critters-can-pose-major-threat'
+    },
+    {
+      id: 'r-c-ear-disorders',
+      label: 'Cornell 猫耳部疾病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Ear Disorders（猫耳部疾病）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-ear-disorders'
+    },
+    {
+      id: 'r-c-hazards',
+      label: 'Cornell 常见居家危险',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Common Cat Hazards（猫的常见居家危险）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/common-cat-hazards'
+    },
+    {
+      id: 'r-c-poisons',
+      label: 'Cornell 猫中毒',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Poisons（猫中毒）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/poisons'
+    },
+    {
+      id: 'r-c-new-cat',
+      label: 'Cornell 新猫照护',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Choosing and Caring for Your New Cat（选猫与新猫照护）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/choosing-and-caring-your-new-cat'
+    },
+    {
+      id: 'r-c-cognitive',
+      label: 'Cornell 认知功能障碍',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Cognitive Dysfunction（猫认知功能障碍）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/cognitive-dysfunction'
+    },
+    {
+      id: 'r-c-senior',
+      label: 'Cornell 老年猫特殊需求',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: The Special Needs of the Senior Cat（老年猫的特殊需求）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/special-needs-senior-cat'
+    },
+    {
+      id: 'r-c-slowing',
+      label: 'Cornell 猫变老信号',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Is Your Cat Slowing Down?（猫变老的信号）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/your-cat-slowing-down'
+    },
+    {
+      id: 'r-c-neuro',
+      label: 'Cornell 猫神经系统疾病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Neurological Disorders（猫神经系统疾病，含抽搐）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/neurological-disorders'
+    },
+    {
+      id: 'r-c-gi-parasites',
+      label: 'Cornell 猫胃肠道寄生虫',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Gastrointestinal Parasites of Cats（猫胃肠道寄生虫）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/gastrointestinal-parasites-cats'
+    },
+    {
+      id: 'r-c-hcm',
+      label: 'Cornell 猫肥厚型心肌病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Hypertrophic Cardiomyopathy（猫肥厚型心肌病）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hypertrophic-cardiomyopathy'
+    },
+    {
+      id: 'r-c-diabetes',
+      label: 'Cornell 猫糖尿病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Diabetes（猫糖尿病）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-diabetes'
+    },
+    {
+      id: 'r-c-hyperthyroid',
+      label: 'Cornell 猫甲亢',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Hyperthyroidism in Cats（猫甲状腺功能亢进）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hyperthyroidism-cats'
+    },
+    {
+      id: 'r-c-conjunctivitis',
+      label: 'Cornell 猫结膜炎',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Conjunctivitis（猫结膜炎）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/conjunctivitis'
+    },
+    {
+      id: 'r-c-skin',
+      label: 'Cornell 猫皮肤疾病',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Skin Diseases（猫皮肤疾病，含黑下巴/猫痤疮）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-skin-diseases'
+    },
+    {
+      id: 'r-c-ringworm',
+      label: 'Cornell 猫癣',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Ringworm: A Serious but Readily Treatable Affliction（猫癣）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/ringworm-serious-readily-treatable-affliction'
+    },
+    {
+      id: 'r-c-respiratory',
+      label: 'Cornell 猫呼吸道感染',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Respiratory Infections（猫呼吸道感染）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/respiratory-infections'
+    },
+    {
+      id: 'r-c-heat',
+      label: 'Cornell 猫热安全',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Feline Heat Safety（猫的中暑预防与热安全）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-heat-safety'
+    },
+    {
+      id: 'r-c-hydration',
+      label: 'Cornell 猫饮水与补水',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Hydration（猫的饮水与补水）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hydration'
+    },
+    {
+      id: 'r-c-disaster',
+      label: 'Cornell 灾害与应急预案',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Disaster Preparedness（猫的灾害应急预案）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/disaster-preparedness'
+    },
+    {
+      id: 'r-c-toys',
+      label: 'Cornell 安全玩具',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Safe Toys and Gifts（猫的安全玩具）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/safe-toys-and-gifts'
+    },
+    {
+      id: 'r-c-hepatic-lipidosis',
+      label: 'Cornell 猫肝脂肪沉积',
+      detail:
+        'Cornell Feline Health Center（康奈尔猫科健康中心）· Feline Health Topics: Hepatic Lipidosis（猫脂肪肝：长时间不进食的风险）. Cornell University College of Veterinary Medicine. 在线版，2026-12 核对可访问。',
+      url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hepatic-lipidosis'
+    },
+    {
+      id: 'r-vnuk-2004',
+      label: '猫高层坠落综合征 119 例（2004）',
+      detail:
+        'Vnuk D, Pirkić B, Matičić D, et al. Feline high-rise syndrome: 119 cases (1998–2001). J Feline Med Surg. 2004;6(5):305–312. doi:10.1016/j.jfms.2003.07.001（猫从高处坠落的损伤类型与预后）.',
+      url: 'https://doi.org/10.1016/j.jfms.2003.07.001'
     }
   ],
 
@@ -681,7 +1280,7 @@ window.CAT_DATA = {
       prevent: [
         '少食多餐，用慢食盆缓解“狼吞虎咽后吐粮”；每天梳毛减少毛球；收好线绳和异物。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-m-vomiting', 'r-c-vomiting', 'r-m-esophagus', 'r-c-hepatic-lipidosis']
     },
     {
       id: 'diarrhea',
@@ -704,7 +1303,7 @@ window.CAT_DATA = {
       prevent: [
         '按时驱虫和接种疫苗；不喂生肉生水、勤洗水碗；换粮过渡；多猫家庭发现腹泻先隔离。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-c-diarrhea', 'r-m-gi-parasites', 'r-m-stomach', 'r-c-gi-parasites']
     },
     {
       id: 'constipation',
@@ -727,7 +1326,7 @@ window.CAT_DATA = {
       prevent: [
         '保证饮水与湿粮；每天梳毛；砂盆每天铲；肥胖和老年猫注意活动量与如厕便利。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-c-constipation', 'r-m-stomach', 'r-m-litter']
     },
     {
       id: 'not-eating',
@@ -750,7 +1349,7 @@ window.CAT_DATA = {
       prevent: [
         '规律喂食、固定食盆位置；每天观察进食量，每周称重；定期口腔检查和体检。'
       ],
-      refs: ['r-cornell', 'r-merck', 'r-life-2021']
+      refs: ['r-c-anorexia', 'r-c-hepatic-lipidosis', 'r-m-dental']
     },
     {
       id: 'hairball',
@@ -772,7 +1371,7 @@ window.CAT_DATA = {
       prevent: [
         '勤梳毛、增加饮水、定期驱虫与体检；长毛猫每天梳理。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-c-hairballs', 'r-m-vomiting']
     },
 
     /* ---------- 泌尿与排泄 ---------- */
@@ -798,7 +1397,7 @@ window.CAT_DATA = {
       prevent: [
         '湿粮为主、多放水碗或饮水机；减少应激（环境丰容、多猫资源分散）；保持猫砂盆清洁；控制体重。'
       ],
-      refs: ['r-uo-2022', 'r-env-2013', 'r-merck']
+      refs: ['r-m-urinary-emerg', 'r-c-flutd', 'r-c-stones', 'r-uo-2022']
     },
     {
       id: 'flutd',
@@ -821,7 +1420,7 @@ window.CAT_DATA = {
       prevent: [
         '湿粮加多饮水；环境丰容与减压（遵循五项环境需求）；保持理想体重；定期体检与尿检。'
       ],
-      refs: ['r-env-2013', 'r-cornell', 'r-merck']
+      refs: ['r-m-cystitis', 'r-c-flutd', 'r-m-urination', 'r-env-2013']
     },
     {
       id: 'polydipsia',
@@ -843,7 +1442,7 @@ window.CAT_DATA = {
       prevent: [
         '7 岁后每年体检（老年猫每半年）；每周称重；关注饮水量与尿团的日常变化。'
       ],
-      refs: ['r-ckd-2016', 'r-senior-2021', 'r-iris']
+      refs: ['r-c-ckd', 'r-c-diabetes', 'r-c-hyperthyroid', 'r-m-thyroid', 'r-ckd-2016', 'r-iris', 'r-m-pancreas', 'r-c-hypertension']
     },
     {
       id: 'inappropriate-urination',
@@ -865,7 +1464,7 @@ window.CAT_DATA = {
       prevent: [
         '环境丰容与稳定作息；适龄绝育；提供足够砂盆和抓板；多猫家庭注意资源分散。'
       ],
-      refs: ['r-env-2013', 'r-intercat-2024', 'r-merck']
+      refs: ['r-c-house-soiling', 'r-m-litter', 'r-m-urination', 'r-intercat-2024']
     },
 
     /* ---------- 呼吸与五官 ---------- */
@@ -889,7 +1488,7 @@ window.CAT_DATA = {
       prevent: [
         '核心疫苗（猫三联）按程序接种，能减轻症状；减少应激与拥挤；新猫入家先隔离观察；勤洗水碗、保持通风。'
       ],
-      refs: ['r-vax-2020', 'r-cornell', 'r-merck']
+      refs: ['r-m-resp-complex', 'r-c-respiratory', 'r-m-rhinitis', 'r-vax-2020']
     },
     {
       id: 'eye-discharge',
@@ -910,7 +1509,7 @@ window.CAT_DATA = {
       prevent: [
         '减少粉尘与烟雾刺激；定期接种核心疫苗；新猫隔离；剪短指甲减少抓伤。'
       ],
-      refs: ['r-cornell', 'r-merck', 'r-vax-2020']
+      refs: ['r-m-conjunctiva', 'r-c-conjunctivitis', 'r-m-chlamydia']
     },
 
     /* ---------- 皮肤与毛发 ---------- */
@@ -934,7 +1533,7 @@ window.CAT_DATA = {
       prevent: [
         '新猫入家先隔离体检；保持环境干燥、定期吸尘和清洗卧具；营养均衡、减少应激以维持免疫力。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-m-ringworm', 'r-c-ringworm', 'r-c-skin']
     },
     {
       id: 'black-chin',
@@ -955,7 +1554,7 @@ window.CAT_DATA = {
       prevent: [
         '每日洗碗、保持食盆清洁；选择浅口宽碗减少下巴摩擦；维持健康体重与低压力环境。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-m-pyoderma', 'r-c-skin']
     },
     {
       id: 'ear-mites',
@@ -976,7 +1575,7 @@ window.CAT_DATA = {
       prevent: [
         '按程序做体外驱虫；保持耳朵干燥（洗澡后擦干耳周）；新猫入家检查耳道。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-m-mites', 'r-m-otitis', 'r-c-ear-mites', 'r-c-ear-disorders', 'r-m-outer-ear']
     },
     {
       id: 'over-grooming',
@@ -998,7 +1597,7 @@ window.CAT_DATA = {
       prevent: [
         '按时驱虫；环境稳定与丰容；多猫家庭分散资源；定期梳毛时检查皮肤。'
       ],
-      refs: ['r-env-2013', 'r-behavior-2015', 'r-merck']
+      refs: ['r-c-licking', 'r-m-alopecia', 'r-m-pruritus', 'r-m-allergies', 'r-m-eosinophilic']
     },
     {
       id: 'flea',
@@ -1020,7 +1619,7 @@ window.CAT_DATA = {
       prevent: [
         '全年按月体外驱虫，室内猫也要；新猫入家先检查；减少接触流浪动物。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-m-fleas', 'r-c-fleas', 'r-c-flea-allergy', 'r-m-allergies']
     },
 
     /* ---------- 口腔与牙齿 ---------- */
@@ -1043,7 +1642,7 @@ window.CAT_DATA = {
       prevent: [
         '从小养成刷牙习惯；定期口腔检查；老年猫和扁脸品种更需关注。'
       ],
-      refs: ['r-dental-2020', 'r-life-2021', 'r-cornell']
+      refs: ['r-m-dental', 'r-c-dental', 'r-c-bad-breath', 'r-dental-2020']
     },
     {
       id: 'stomatitis',
@@ -1064,7 +1663,7 @@ window.CAT_DATA = {
       prevent: [
         '按时接种核心疫苗（杯状病毒）；尽早养成刷牙习惯；定期口腔检查。'
       ],
-      refs: ['r-dental-2020', 'r-cornell', 'r-vax-2020']
+      refs: ['r-m-mouth', 'r-c-gingivostomatitis', 'r-vax-2020']
     },
 
     /* ---------- 行为与情绪 ---------- */
@@ -1088,7 +1687,7 @@ window.CAT_DATA = {
       prevent: [
         '环境稳定与可预测：安全区、多套资源、游戏狩猎、正向互动、尊重感官（五项环境需求）。'
       ],
-      refs: ['r-env-2013', 'r-behavior-2015', 'r-intercat-2024']
+      refs: ['r-env-2013', 'r-m-behavior', 'r-m-behavior-treat', 'r-m-home']
     },
     {
       id: 'intercat',
@@ -1110,7 +1709,7 @@ window.CAT_DATA = {
       prevent: [
         '资源充足分散、规范的引入程序、环境丰容、适龄绝育；多猫家庭也要每天分别陪玩。'
       ],
-      refs: ['r-intercat-2024', 'r-env-2013', 'r-behavior-2015']
+      refs: ['r-intercat-2024', 'r-m-social', 'r-c-aggression', 'r-m-behavior']
     },
     {
       id: 'biting-hands',
@@ -1132,7 +1731,7 @@ window.CAT_DATA = {
       prevent: [
         '幼猫期不养成咬手习惯；丰富环境；多猫或多宠家庭避免让猫处于“逃跑无门”的位置。'
       ],
-      refs: ['r-behavior-2015', 'r-env-2013']
+      refs: ['r-c-aggression', 'r-m-behavior', 'r-m-behavior-treat', 'r-env-2013']
     },
     {
       id: 'night-activity',
@@ -1154,7 +1753,7 @@ window.CAT_DATA = {
       prevent: [
         '规律作息与狩猎式陪玩；7 岁后定期体检；白天玩具轮换。'
       ],
-      refs: ['r-env-2013', 'r-senior-2021', 'r-behavior-2015']
+      refs: ['r-c-cognitive', 'r-c-senior', 'r-c-slowing', 'r-m-behavior']
     },
     {
       id: 'pica',
@@ -1176,7 +1775,7 @@ window.CAT_DATA = {
       prevent: [
         '环境收纳（尤其幼猫）；单独房间收好线绳；增加丰容与陪玩；多猫家庭注意小物件。'
       ],
-      refs: ['r-behavior-2015', 'r-merck', 'r-cornell']
+      refs: ['r-c-destructive', 'r-m-behavior', 'r-m-gi-obstruction', 'r-m-behavior-treat']
     },
     {
       id: 'care-scratch',
@@ -1192,7 +1791,7 @@ window.CAT_DATA = {
         '在它抓对地方时立刻奖励；抓沙发时用响声转移注意，再抱到抓板处。',
         '每 2 周剪一次前爪，减少破坏力，也保护家人不被抓伤。'
       ],
-      refs: ['r-env-2013']
+      refs: ['r-c-destructive', 'r-m-home', 'r-m-behavior-treat']
     },
     {
       id: 'care-play',
@@ -1209,7 +1808,7 @@ window.CAT_DATA = {
         '玩具轮换：每周只留 3–4 个在外面，其余收起来轮换。',
         '老年猫和关节不好的猫改玩低强度地面游戏，不要强迫跳高。'
       ],
-      refs: ['r-env-2013', 'r-behavior-2015']
+      refs: ['r-env-2013', 'r-m-behavior-treat', 'r-m-home', 'r-c-toys']
     },
     {
       id: 'care-body',
@@ -1226,7 +1825,7 @@ window.CAT_DATA = {
         '慢眨眼是“信任信号”，可以回以慢眨眼；翻肚皮表示信任，但不一定邀请你摸肚子。',
         '被抱时蹬腿、尾巴乱甩、耳朵变平，是“放下我”的明确信号，尊重它。'
       ],
-      refs: ['r-env-2013', 'r-behavior-2015', 'r-handling-2011']
+      refs: ['r-handling-2011', 'r-m-social', 'r-env-2013', 'r-c-aggression']
     },
 
     /* ---------- 日常与照护 ---------- */
@@ -1243,7 +1842,7 @@ window.CAT_DATA = {
         '流动饮水机、宽口浅碗都能提高饮水量；在湿粮里加 1–2 勺温水是简单有效的办法。',
         '观察尿团大小和数量：尿团突然变大变多（多饮多尿）或变少，都要留意。'
       ],
-      refs: ['r-cornell', 'r-life-2021']
+      refs: ['r-c-hydration', 'r-merck-water', 'r-c-ckd']
     },
     {
       id: 'care-amount',
@@ -1254,13 +1853,13 @@ window.CAT_DATA = {
       tags: ['热量', '体重', '体况评分', '零食', '绝育', '喂食量'],
       summary: '按体重、体况和是否绝育来定喂量，包装上的建议量只是起点；每周称重，用体况评分微调。',
       steps: [
-        '成猫按体重和体况调整，绝育后比未绝育少约 20–30%；包装建议量只是起点，不是标准。',
+        '成猫按体重和体况调整；绝育后能量需求低于未绝育猫，喂量要相应下调。包装建议量只是起点，不是标准。',
         '体况评分（BCS 9 分制）：理想为 4–5 分，俯视有腰线、侧面有腹褶，肋骨轻摸能感觉到但不明显。',
         '幼猫按包装建议量喂，每天 3–4 顿；6 月龄后逐渐过渡到成猫喂量。',
         '零食不超过每日总热量的 10%，所有零食、猫条、喂药用的食物都要计入。',
         '每周固定时间称重，连续两周上升或下降超过 2% 就调整。'
       ],
-      refs: ['r-wsava-nutrition', 'r-aafco', 'r-life-2021', 'r-treats-2025']
+      refs: ['r-c-feeding', 'r-c-feeding-freq', 'r-m-nutrition', 'r-c-obesity', 'r-treats-2025', 'r-aaha-bcs']
     },
     {
       id: 'care-vaccine',
@@ -1277,7 +1876,7 @@ window.CAT_DATA = {
         '接种后 24–48 小时观察：嗜睡、食欲下降常见；脸肿、呕吐、呼吸急促属于急性过敏，需立即就医。',
         '可向兽医咨询无佐剂疫苗，有助于降低注射部位肉瘤（FISS）风险。'
       ],
-      refs: ['r-vax-2020', 'r-life-2021']
+      refs: ['r-vax-2020', 'r-c-vaccines', 'r-m-routine']
     },
     {
       id: 'care-deworm',
@@ -1294,7 +1893,7 @@ window.CAT_DATA = {
         '猫和狗的驱虫药不能混用，部分成分对猫有毒；用药前确认体重和适用月龄。',
         '每月固定一天给药，记在日历上或待办里，避免遗忘。'
       ],
-      refs: ['r-life-2021', 'r-cornell']
+      refs: ['r-m-gi-parasites', 'r-c-gi-parasites', 'r-m-parasites', 'r-m-routine']
     },
     {
       id: 'care-neuter',
@@ -1310,7 +1909,7 @@ window.CAT_DATA = {
         '术前需禁食禁水（时长遵医嘱），术后戴伊丽莎白圈、减少跳高、观察伤口。',
         '绝育后代谢会下降，食量要相应减少并增加活动，否则容易发胖。'
       ],
-      refs: ['r-life-2021', 'r-cornell']
+      refs: ['r-c-spay-neuter', 'r-m-routine', 'r-life-2021']
     },
     {
       id: 'care-ckd',
@@ -1326,7 +1925,7 @@ window.CAT_DATA = {
         '居家信号：多饮多尿、体重下降、食欲下降、口臭（尿味）、毛发粗糙、呕吐。',
         '早期通过处方粮、磷控制、补水和血压管理，可以明显延长高质量生存期；不要自行喂低蛋白或保健品。'
       ],
-      refs: ['r-ckd-2016', 'r-iris', 'r-senior-2021']
+      refs: ['r-c-ckd', 'r-m-ckd', 'r-ckd-2016', 'r-iris']
     },
     {
       id: 'care-dental',
@@ -1337,12 +1936,12 @@ window.CAT_DATA = {
       tags: ['刷牙', '牙结石', '口臭', '洗牙', '牙周病', '口腔'],
       summary: '牙周病是猫最常见的疾病之一，3 岁以上猫中约七成存在不同程度的牙龈炎或牙结石；每天刷牙是最有效的预防。',
       steps: [
-        '牙周病是猫最常见的疾病之一，3 岁以上猫中约七成存在不同程度的牙龈炎或牙结石。',
+        '牙周病是猫最常见的疾病之一，多数 3 岁以上猫存在不同程度的牙龈炎或牙结石。',
         '细菌入血可影响心脏、肾脏和肝脏，牙痛还会导致拒食和体重下降。',
         '每天刷牙最有效；先用纱布或指套让猫适应，再用猫牙刷和宠物酶牙膏（人用牙膏含氟，不能用）。',
         '口臭、流涎、只吃软粮、单侧脸肿要检查口腔；洗牙需要麻醉，术前要做血液检查。'
       ],
-      refs: ['r-dental-2020', 'r-life-2021']
+      refs: ['r-c-dental', 'r-m-dental', 'r-dental-2020']
     },
     {
       id: 'care-weight',
@@ -1355,10 +1954,10 @@ window.CAT_DATA = {
       steps: [
         '评估用体况评分（BCS 1–9）：理想 4–5 分，俯视可见腰线，侧面有腹褶，肋骨能摸到但看不见。',
         '肥胖与糖尿病、关节炎、脂肪肝和寿命缩短相关；过瘦则要排查甲亢、肾病、口腔疾病。',
-        '每周固定时间称重（如周日早上），记录在手机备忘录里；1 个月内体重变化超过 5% 要重视。',
+        '每周固定时间称重（如周日早上），记录在手机备忘录里；短期内（如 1 个月内）体重明显下降或上升要重视。',
         '绝育后、7 岁后是两个容易发胖的节点，要主动调整喂量并增加互动。'
       ],
-      refs: ['r-wsava-nutrition', 'r-life-2021']
+      refs: ['r-c-obesity', 'r-c-obese-care', 'r-wsava-bcs', 'r-aaha-bcs']
     },
     {
       id: 'care-newcat',
@@ -1374,7 +1973,7 @@ window.CAT_DATA = {
         '到家先给一个小房间和躲藏处，不要强行抱出来；不吃不喝超过 24 小时要联系兽医。',
         '向原主人或救助人索取疫苗和驱虫记录；不清楚就按兽医建议重新制定计划。'
       ],
-      refs: ['r-intercat-2024', 'r-vax-2020']
+      refs: ['r-c-new-cat', 'r-intercat-2024', 'r-m-routine', 'r-c-hazards', 'r-m-kitten']
     },
     {
       id: 'care-window',
@@ -1390,7 +1989,7 @@ window.CAT_DATA = {
         '窗边不要放猫爬架、凳子、桌子和晾衣架等可以借力的物品。',
         '不建议散养：车祸、中毒、打架和传染病风险都高，平均寿命明显更短。'
       ],
-      refs: ['r-env-2013', 'r-cornell']
+      refs: ['r-c-hazards', 'r-vnuk-2004', 'r-m-home']
     },
     {
       id: 'care-hazards',
@@ -1407,7 +2006,7 @@ window.CAT_DATA = {
         '电器：洗衣机、烘干机启动前先检查里面有没有猫；取暖器、电热毯要防低温烫伤。',
         '厨房：灶台、热汤、油锅；开门时注意猫溜出去。'
       ],
-      refs: ['r-aspca', 'r-env-2013']
+      refs: ['r-c-hazards', 'r-c-poisons', 'r-aspca-foods', 'r-aspca-plants', 'r-aspca-oils']
     },
     {
       id: 'care-vetvisit',
@@ -1424,7 +2023,7 @@ window.CAT_DATA = {
         '就诊时告诉医生：食欲、饮水、排尿、排便、体重变化和精神状态。',
         '回家后观察应激表现，提供安静环境和熟悉气味的物品。'
       ],
-      refs: ['r-catfriendly-2022', 'r-handling-2011']
+      refs: ['r-catfriendly-2022', 'r-handling-2011', 'r-m-medicine']
     },
     {
       id: 'care-alone',
@@ -1440,7 +2039,7 @@ window.CAT_DATA = {
         '3 天以上：寄养或请人上门喂养，留好兽医电话、疫苗本和用药说明，不要托付给没有养猫经验的人散养。',
         '任何时候都要保证猫在室内、门窗锁好、电源安全；回家后先观察食欲、饮水和排泄是否正常。'
       ],
-      refs: ['r-life-2021', 'r-env-2013']
+      refs: ['r-c-disaster', 'r-m-home', 'r-env-2013']
     },
     {
       id: 'care-bath',
@@ -1451,12 +2050,12 @@ window.CAT_DATA = {
       tags: ['洗澡', '清洁', '幼猫', '香波', '吹干'],
       summary: '室内健康的短毛猫通常 3–6 个月洗一次就够；疫苗未完成、刚到家、生病、术后和幼猫不建议洗澡。',
       steps: [
-        '猫每天花大量时间理毛，室内健康的短毛猫通常 3–6 个月洗一次就够，甚至一年不洗也没问题。',
+        '猫每天花大量时间理毛，室内健康的短毛猫通常不需要频繁洗澡，数月一次或更久即可。',
         '必须洗时：室内保暖、用宠物香波、快速洗快速干、彻底吹干（尤其腹部和腋下），避免受凉。',
         '疫苗未完成、刚到家、生病、术后、老年猫和幼猫不建议洗澡，脏了局部清洁即可。',
         '跳蚤、打翻油污、沾染排泄物等特殊情况才需要重点清洗；人用洗发水和沐浴露不适合猫。'
       ],
-      refs: ['r-cornell']
+      refs: ['r-c-skin', 'r-c-licking', 'r-m-routine']
     },
     {
       id: 'care-nailfur',
@@ -1473,7 +2072,7 @@ window.CAT_DATA = {
         '频繁吐毛球（每月超过 1–2 次）要重视，可考虑化毛膏、猫草或毛球管理粮，并排查其他原因。',
         '每天梳毛时顺便检查皮肤、耳朵、眼睛和有无肿块。'
       ],
-      refs: ['r-cornell']
+      refs: ['r-c-destructive', 'r-c-skin', 'r-c-hairballs']
     },
     {
       id: 'care-litter',
@@ -1489,7 +2088,7 @@ window.CAT_DATA = {
         '砂深 5–8 厘米，方便掩埋；粉尘大的砂料对猫和人的呼吸道都可能造成不适。',
         '砂盆不要放在洗衣机旁、过道或紧挨食盆；突然换砂料会引发乱尿，最好新旧混合过渡。'
       ],
-      refs: ['r-env-2013', 'r-intercat-2024']
+      refs: ['r-c-house-soiling', 'r-m-litter', 'r-intercat-2024']
     },
 
     /* ---------- 急症与外伤 ---------- */
@@ -1514,7 +2113,7 @@ window.CAT_DATA = {
       prevent: [
         '食物与药品放入猫打不开的柜子；百合等有毒植物不进门；清洁剂、防冻液不放在猫能接触处；查看「急救」页的完整禁忌清单。'
       ],
-      refs: ['r-aspca', 'r-merck']
+      refs: ['r-m-poisoning', 'r-aspca-foods', 'r-aspca-plants', 'r-c-poisons']
     },
     {
       id: 'heatstroke',
@@ -1537,7 +2136,7 @@ window.CAT_DATA = {
       prevent: [
         '绝不要把猫留在停放的车内；封闭阳台和朝南房间注意通风遮阳；夏天备足饮水与凉垫。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-c-heat', 'r-m-summer', 'r-c-hazards']
     },
     {
       id: 'fall',
@@ -1560,7 +2159,7 @@ window.CAT_DATA = {
       prevent: [
         '金刚网纱窗或限位器、阳台封闭；窗边移走猫爬架、桌椅等借力物；开窗时也保持纱窗关好。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-vnuk-2004', 'r-c-hazards', 'r-m-home']
     },
     {
       id: 'seizure',
@@ -1583,7 +2182,7 @@ window.CAT_DATA = {
       prevent: [
         '收好毒物与人类药物；按医嘱给癫痫猫用药并复查；定期血检。'
       ],
-      refs: ['r-merck', 'r-cornell']
+      refs: ['r-m-neuro', 'r-m-neuro-treat', 'r-c-neuro']
     }
   ],
 
@@ -1594,56 +2193,56 @@ window.CAT_DATA = {
     { id: 'other', name: '药物与其他' }
   ],
   toxics: [
-    { group: 'food', name: '洋葱、大葱、韭菜、大蒜（含汤汁）', level: 'high', note: '破坏红细胞，可致溶血性贫血；猫比犬更敏感，熟食汤汁和调味料里的也算。', refs: ['r-aspca-foods', 'r-merck'] },
-    { group: 'food', name: '巧克力、可可粉、咖啡、浓茶、能量饮料', level: 'high', note: '可可碱与咖啡因会引起心律异常、抽搐；黑巧克力毒性最高。', refs: ['r-aspca-foods', 'r-merck'] },
-    { group: 'food', name: '葡萄、葡萄干', level: 'high', note: '在犬可致急性肾损伤，机制可能与酒石酸有关；猫的病例资料有限，但同样建议完全避免。', refs: ['r-aspca-foods', 'r-merck'] },
-    { group: 'food', name: '木糖醇（无糖口香糖、糖果、部分烘焙食品）', level: 'high', note: '在犬可致明显低血糖与肝损伤；猫的敏感性资料有限，但仍应避免含木糖醇的食品。', refs: ['r-aspca-foods', 'r-merck'] },
+    { group: 'food', name: '洋葱、大葱、韭菜、大蒜（含汤汁）', level: 'high', note: '破坏红细胞，可致溶血性贫血；猫比犬更敏感，熟食汤汁和调味料里的也算。', refs: ['r-aspca-foods', 'r-c-poisons'] },
+    { group: 'food', name: '巧克力、可可粉、咖啡、浓茶、能量饮料', level: 'high', note: '可可碱与咖啡因会引起心律异常、抽搐；黑巧克力毒性最高。', refs: ['r-aspca-foods', 'r-c-poisons'] },
+    { group: 'food', name: '葡萄、葡萄干', level: 'high', note: '在犬可致急性肾损伤，机制可能与酒石酸有关；猫的病例资料有限，但同样建议完全避免。', refs: ['r-aspca-foods', 'r-c-poisons'] },
+    { group: 'food', name: '木糖醇（无糖口香糖、糖果、部分烘焙食品）', level: 'high', note: '在犬可致明显低血糖与肝损伤；猫的敏感性资料有限，但仍应避免含木糖醇的食品。', refs: ['r-aspca-foods', 'r-c-poisons'] },
     { group: 'food', name: '酒精、含酒精饮料', level: 'high', note: '乙醇中毒导致低血糖、体温下降、中枢抑制，一滴都别给。', refs: ['r-aspca-foods'] },
     { group: 'food', name: '生面团', level: 'high', note: '在胃里发酵产气导致胃扩张，同时产生酒精。', refs: ['r-aspca-foods'] },
     { group: 'food', name: '澳洲坚果（夏威夷果）', level: 'mid', note: '主要见于犬：呕吐、虚弱、体温升高；猫的资料有限，仍应避免。', refs: ['r-aspca-foods'] },
     { group: 'food', name: '生肉、生蛋、未经巴氏消毒的奶', level: 'mid', note: '沙门氏菌、大肠杆菌风险；长期生蛋清还会导致生物素缺乏。', refs: ['r-aspca-foods'] },
     { group: 'food', name: '牛奶及含奶制品', level: 'watch', note: '多数猫乳糖不耐，易腹泻；不是中毒，但应避免。', refs: ['r-aspca-foods'] },
-    { group: 'food', name: '大量动物肝脏、长期只喂金枪鱼罐头', level: 'watch', note: '维生素 A 中毒；长期单一鱼罐头可能维生素 E 缺乏。', refs: ['r-merck', 'r-cornell'] },
+    { group: 'food', name: '大量动物肝脏、长期只喂金枪鱼罐头', level: 'watch', note: '维生素 A 中毒；长期单一鱼罐头可能维生素 E 缺乏。', refs: ['r-m-nutrition', 'r-c-feeding'] },
     { group: 'food', name: '人类饭菜、高盐零食', level: 'watch', note: '盐、油和调味料负担大，咸食过量会钠中毒。', refs: ['r-aspca-foods'] },
     { group: 'food', name: '狗粮', level: 'watch', note: '猫需要牛磺酸，长期吃狗粮会缺乏；狗粮的维生素 A 也可能过量。', refs: ['r-wsava-nutrition', 'r-aafco'] },
-    { group: 'plant', name: '百合（所有品种，含花粉和花瓶水）', level: 'high', note: '全株剧毒，可致急性肾衰，致死剂量极低，家里不要养。', refs: ['r-aspca-plants', 'r-merck'] },
-    { group: 'plant', name: '杜鹃花、夹竹桃、水仙、郁金香', level: 'high', note: '含强心苷或石蒜碱等，可引起心律失常、呕吐、腹泻。', refs: ['r-aspca-plants', 'r-merck'] },
-    { group: 'plant', name: '绿萝、万年青、龟背竹、滴水观音', level: 'mid', note: '草酸钙针晶刺激口腔，导致口腔灼痛、流涎、吞咽困难。', refs: ['r-aspca-plants', 'r-merck'] },
-    { group: 'plant', name: '常春藤、芦荟、发财树', level: 'mid', note: '误食可致呕吐、腹泻等胃肠不适。', refs: ['r-aspca-plants', 'r-merck'] },
-    { group: 'other', name: '人用药物（对乙酰氨基酚、布洛芬、阿司匹林、感冒药）', level: 'high', note: '对乙酰氨基酚极小剂量即可致猫急性肝损伤和溶血，任何人类药物都不要自行喂。', refs: ['r-aspca', 'r-merck'] },
-    { group: 'other', name: '防冻液（乙二醇）', level: 'high', note: '少量即可致急性肾衰；有甜味，猫可能会舔食。', refs: ['r-aspca', 'r-merck'] },
-    { group: 'other', name: '杀虫剂、老鼠药、蟑螂药', level: 'high', note: '抗凝血类鼠药可致内出血，症状可能延迟数天；家中尽量不用。', refs: ['r-aspca', 'r-merck'] },
-    { group: 'other', name: '精油、香薰、茶树精油', level: 'high', note: '猫肝脏代谢某些精油成分的能力有限，茶树、桉树、薄荷、柑橘类等精油及香薰应避免接触与舔食；涂了精油的手不要让它舔。', refs: ['r-aspca-oils', 'r-merck'] },
-    { group: 'other', name: '尼古丁（香烟、电子烟液、烟头）', level: 'high', note: '误食可致抽搐、心律失常；烟草和烟灰都不要让猫接触。', refs: ['r-aspca', 'r-merck'] },
-    { group: 'other', name: '纽扣电池、干电池', level: 'high', note: '腐蚀消化道，纽扣电池是急症，误吞立刻就医。', refs: ['r-aspca', 'r-merck'] },
-    { group: 'other', name: '清洁剂、漂白水、消毒液、洗衣凝珠', level: 'mid', note: '腐蚀或刺激消化道；地面消毒后要干透、冲洗干净再让猫活动。', refs: ['r-aspca', 'r-merck'] }
+    { group: 'plant', name: '百合（所有品种，含花粉和花瓶水）', level: 'high', note: '全株剧毒，可致急性肾衰，致死剂量极低，家里不要养。', refs: ['r-aspca-plants', 'r-c-poisons'] },
+    { group: 'plant', name: '杜鹃花、夹竹桃、水仙、郁金香', level: 'high', note: '含强心苷或石蒜碱等，可引起心律失常、呕吐、腹泻。', refs: ['r-aspca-plants', 'r-c-poisons'] },
+    { group: 'plant', name: '绿萝、万年青、龟背竹、滴水观音', level: 'mid', note: '草酸钙针晶刺激口腔，导致口腔灼痛、流涎、吞咽困难。', refs: ['r-aspca-plants', 'r-c-poisons'] },
+    { group: 'plant', name: '常春藤、芦荟、发财树', level: 'mid', note: '误食可致呕吐、腹泻等胃肠不适。', refs: ['r-aspca-plants', 'r-c-poisons'] },
+    { group: 'other', name: '人用药物（对乙酰氨基酚、布洛芬、阿司匹林、感冒药）', level: 'high', note: '对乙酰氨基酚极小剂量即可致猫急性肝损伤和溶血，任何人类药物都不要自行喂。', refs: ['r-m-poisoning', 'r-c-poisons'] },
+    { group: 'other', name: '防冻液（乙二醇）', level: 'high', note: '少量即可致急性肾衰；有甜味，猫可能会舔食。', refs: ['r-m-poisoning', 'r-c-poisons'] },
+    { group: 'other', name: '杀虫剂、老鼠药、蟑螂药', level: 'high', note: '抗凝血类鼠药可致内出血，症状可能延迟数天；家中尽量不用。', refs: ['r-m-poisoning', 'r-c-poisons'] },
+    { group: 'other', name: '精油、香薰、茶树精油', level: 'high', note: '猫肝脏代谢某些精油成分的能力有限，茶树、桉树、薄荷、柑橘类等精油及香薰应避免接触与舔食；涂了精油的手不要让它舔。', refs: ['r-aspca-oils', 'r-m-poisoning'] },
+    { group: 'other', name: '尼古丁（香烟、电子烟液、烟头）', level: 'high', note: '误食可致抽搐、心律失常；烟草和烟灰都不要让猫接触。', refs: ['r-m-poisoning', 'r-c-poisons'] },
+    { group: 'other', name: '纽扣电池、干电池', level: 'high', note: '腐蚀消化道，纽扣电池是急症，误吞立刻就医。', refs: ['r-m-poisoning', 'r-c-poisons'] },
+    { group: 'other', name: '清洁剂、漂白水、消毒液、洗衣凝珠', level: 'mid', note: '腐蚀或刺激消化道；地面消毒后要干透、冲洗干净再让猫活动。', refs: ['r-m-poisoning', 'r-c-poisons'] }
   ],
 
   /* ============ 必须立刻就医的信号 ============ */
   redFlags: [
-    { title: '公猫蹲猫砂盆却尿不出', desc: '频繁进出、只滴出几滴甚至血尿、嚎叫：尿闭 24 小时可致命，立刻急诊。', refs: ['r-uo-2022', 'r-merck', 'r-cornell'] },
-    { title: '误食毒物', desc: '洋葱、葡萄、巧克力、木糖醇、百合、人用药物、清洁剂等，带上包装立刻就医。', refs: ['r-aspca', 'r-aspca-foods', 'r-aspca-plants'] },
-    { title: '呼吸困难', desc: '张口呼吸、呼吸急促、牙龈发紫或发白、无法趴卧，可能是心衰、肺水肿或胸腔问题。', refs: ['r-hcm-2020', 'r-merck', 'r-cornell'] },
-    { title: '抽搐或突然倒地', desc: '抽搐、意识丧失、步态不稳撞墙，保持安静防止摔伤，立即送医。', refs: ['r-merck', 'r-cornell'] },
-    { title: '高处坠落或外伤', desc: '从窗台、柜顶或楼上掉落，被门夹、车祸、出血，即使表面没事也要检查内伤。', refs: ['r-merck', 'r-cornell'] },
-    { title: '反复呕吐或腹泻', desc: '持续超过 24 小时（幼猫 12 小时），或呕吐物带血、呈黄绿色胆汁。', refs: ['r-merck', 'r-cornell'] },
-    { title: '超过 24 小时不吃不喝', desc: '幼猫 12 小时；伴随躲藏、精神沉郁，可能很快脱水，甚至引发脂肪肝。', refs: ['r-cornell', 'r-merck'] },
-    { title: '腹部急剧胀大、碰腹抗拒', desc: '可能见于胃扩张、胰腺炎、腹水，常伴干呕、休克。', refs: ['r-merck', 'r-cornell'] },
-    { title: '误吞线绳或异物', desc: '干呕、流涎、拒食、拉不出。不要拉线头，立刻就医。', refs: ['r-merck', 'r-cornell'] },
-    { title: '急性过敏', desc: '脸肿、眼睑肿、荨麻疹、呕吐，常见于疫苗或昆虫叮咬后，立即回医院。', refs: ['r-vax-2020', 'r-merck'] },
-    { title: '体温异常', desc: '肛温高于 40℃ 或低于 37.5℃，耳爪冰凉、发抖或张口喘气。', refs: ['r-merck', 'r-cornell'] },
-    { title: '幼猫眼鼻脓性分泌物', desc: '打喷嚏、眼鼻有脓性分泌物、不吃不动，警惕猫鼻支或肺炎。', refs: ['r-vax-2020', 'r-merck', 'r-cornell'] }
+    { title: '公猫蹲猫砂盆却尿不出', desc: '频繁进出、只滴出几滴甚至血尿、嚎叫：尿闭 24 小时可致命，立刻急诊。', refs: ['r-m-urinary-emerg', 'r-uo-2022', 'r-c-flutd'] },
+    { title: '误食毒物', desc: '洋葱、葡萄、巧克力、木糖醇、百合、人用药物、清洁剂等，带上包装立刻就医。', refs: ['r-aspca-foods', 'r-aspca-plants', 'r-c-poisons', 'r-m-poisoning'] },
+    { title: '呼吸困难', desc: '张口呼吸、呼吸急促、牙龈发紫或发白、无法趴卧，可能是心衰、肺水肿或胸腔问题。', refs: ['r-c-hcm', 'r-hcm-2020', 'r-c-respiratory'] },
+    { title: '抽搐或突然倒地', desc: '抽搐、意识丧失、步态不稳撞墙，保持安静防止摔伤，立即送医。', refs: ['r-m-neuro', 'r-c-neuro'] },
+    { title: '高处坠落或外伤', desc: '从窗台、柜顶或楼上掉落，被门夹、车祸、出血，即使表面没事也要检查内伤。', refs: ['r-vnuk-2004', 'r-c-hazards', 'r-m-neuro'] },
+    { title: '反复呕吐或腹泻', desc: '持续超过 24 小时（幼猫 12 小时），或呕吐物带血、呈黄绿色胆汁。', refs: ['r-c-vomiting', 'r-c-diarrhea', 'r-m-vomiting'] },
+    { title: '超过 24 小时不吃不喝', desc: '幼猫 12 小时；伴随躲藏、精神沉郁，可能很快脱水，甚至引发脂肪肝。', refs: ['r-c-anorexia', 'r-c-hepatic-lipidosis'] },
+    { title: '腹部急剧胀大、碰腹抗拒', desc: '可能见于胃扩张、胰腺炎、腹水，常伴干呕、休克。', refs: ['r-m-stomach', 'r-m-pancreas'] },
+    { title: '误吞线绳或异物', desc: '干呕、流涎、拒食、拉不出。不要拉线头，立刻就医。', refs: ['r-m-gi-obstruction', 'r-c-destructive'] },
+    { title: '急性过敏', desc: '脸肿、眼睑肿、荨麻疹、呕吐，常见于疫苗或昆虫叮咬后，立即回医院。', refs: ['r-vax-2020', 'r-c-vaccines', 'r-m-allergies'] },
+    { title: '体温异常', desc: '肛温高于 40℃ 或低于 37.5℃，耳爪冰凉、发抖或张口喘气。', refs: ['r-c-heat', 'r-m-summer'] },
+    { title: '幼猫眼鼻脓性分泌物', desc: '打喷嚏、眼鼻有脓性分泌物、不吃不动，警惕猫鼻支或肺炎。', refs: ['r-m-resp-complex', 'r-c-respiratory', 'r-vax-2020'] }
   ],
   emergencySteps: [
-    { title: '保持冷静，先移开危险源', text: '把猫与毒物、电线、高处边缘隔开；受惊的猫可能抓咬，用毛巾包裹或直接放进航空箱。', refs: ['r-handling-2011', 'r-merck'] },
-    { title: '不要自行催吐或解毒', text: '不要喂牛奶、食用油、盐水，也不要按网上偏方喂药；是否催吐、如何解毒必须由兽医决定，部分毒物催吐反而造成二次伤害。', refs: ['r-aspca', 'r-merck'] },
-    { title: '记下关键信息', text: '误食物名称、数量、时间，保留包装；拍下呕吐物、排泄物或伤口照片；记下猫的体重和出现症状的时间。', refs: ['r-aspca', 'r-merck'] },
-    { title: '立刻联系最近的 24 小时宠物医院', text: '打电话说明情况，按对方指示处理；路途中保持航空箱通风、安静、保暖。', refs: ['r-merck', 'r-aspca'] },
-    { title: '带上这些去医院', text: '疫苗本、既往病历、正在用的药物、误食物包装，以及押金或支付方式。', refs: ['r-merck', 'r-cornell'] },
-    { title: '误食越早处理越好', text: '很多中毒有 1–3 天潜伏期（如肾损伤、洋葱溶血），没有立即症状也要就医，不要“再观察一晚”。', refs: ['r-aspca', 'r-merck'] }
+    { title: '保持冷静，先移开危险源', text: '把猫与毒物、电线、高处边缘隔开；受惊的猫可能抓咬，用毛巾包裹或直接放进航空箱。', refs: ['r-handling-2011', 'r-catfriendly-2022'] },
+    { title: '不要自行催吐或解毒', text: '不要喂牛奶、食用油、盐水，也不要按网上偏方喂药；是否催吐、如何解毒必须由兽医决定，部分毒物催吐反而造成二次伤害。', refs: ['r-m-poisoning', 'r-aspca-foods', 'r-aspca-plants'] },
+    { title: '记下关键信息', text: '误食物名称、数量、时间，保留包装；拍下呕吐物、排泄物或伤口照片；记下猫的体重和出现症状的时间。', refs: ['r-m-poisoning', 'r-c-poisons'] },
+    { title: '立刻联系最近的 24 小时宠物医院', text: '打电话说明情况，按对方指示处理；路途中保持航空箱通风、安静、保暖。', refs: ['r-catfriendly-2022', 'r-m-poisoning'] },
+    { title: '带上这些去医院', text: '疫苗本、既往病历、正在用的药物、误食物包装，以及押金或支付方式。', refs: ['r-catfriendly-2022', 'r-m-routine'] },
+    { title: '误食越早处理越好', text: '很多中毒有 1–3 天潜伏期（如肾损伤、洋葱溶血），没有立即症状也要就医，不要“再观察一晚”。', refs: ['r-m-poisoning', 'r-aspca-foods', 'r-aspca-plants'] }
   ],
   emergencyNote:
     '如出现任一红旗信号，请立刻前往有急诊的宠物医院，不要等到第二天。途中保持猫安静、保温，不要自行喂药或催吐。',
-  emergencyRefs: ['r-aspca', 'r-merck', 'r-cornell']
+  emergencyRefs: ['r-aspca-foods', 'r-aspca-plants', 'r-m-poisoning', 'r-handling-2011', 'r-c-poisons']
 
 };

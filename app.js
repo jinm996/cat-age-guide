@@ -625,7 +625,7 @@
       ['零食上限', a.treats || '零食不超过每日热量 10%。', ['r-wsava-treats', 'r-treats-2025']],
       ['营养底线', '干物质基础：幼猫粗蛋白 ≥30%、成猫 ≥26%；粗脂肪 ≥9%；牛磺酸干粮 ≥0.10%、罐头 ≥0.20%（AAFCO 猫粮营养轮廓；国内全价猫粮见 GB/T 31217-2014）。', ['r-aafco', 'r-gb-2014']],
       ['奶猫温度与喂奶', '出生后 7–10 天窝温 29–32℃，随后 4–6 周逐渐降至室温；0–2 周约每 2 小时喂一次（含夜间），3 周每 3 小时，4 周起引入湿软幼猫粮，6–7 周完成断奶。具体按奶粉包装说明与兽医建议执行。', ['r-merck-neonatal', 'r-pdsa-kittens']],
-      ['症状、毒物与急救', '症状与急救建议综合 Merck Veterinary Manual、Cornell Feline Health Center 与 ASPCA 中毒控制资料；毒物清单依据 ASPCA 有害食物、有毒植物与精油资料。葡萄、木糖醇、夏威夷果等主要依据犬资料的条目已在正文注明物种差异。', ['r-aspca-foods', 'r-aspca-plants', 'r-aspca-oils', 'r-merck', 'r-cornell']]
+      ['症状、毒物与急救', '症状与急救建议综合 Merck 猫主人专栏与 Cornell Feline Health Center 的具体文章页，以及 ASPCA 中毒控制资料；毒物清单依据 ASPCA 有害食物、有毒植物与精油专题资料。葡萄、木糖醇、夏威夷果等主要依据犬资料的条目已在正文注明物种差异。', ['r-aspca-foods', 'r-aspca-plants', 'r-aspca-oils', 'r-m-poisoning', 'r-c-poisons']]
     ];
     var html = '<div class="method-intro">' +
       '<p>本工具把「指南或论文明确给出的规则」与「为了换算克数而设定的工具假设」分开标注。凡属工具估算的数值都会在卡片中写明，不冒充指南推荐；所有临床判断均需以执业兽医面诊为准。</p>' +

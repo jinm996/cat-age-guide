@@ -5,7 +5,7 @@
 - **搜索优先，品种直达**：首页搜索框同时检索 30 个猫咪品种与全部养护内容；支持品种名、常用别名（英短/蓝猫、加菲、无毛猫…）、特征词（长毛、爱叫、易胖）与中文近似匹配，按类型筛选、关键词高亮、记录最近搜索。
 - **按年龄 + 体重 + BCS 生成喂养方案**：选择「奶猫 0–2 月 / 幼猫 2–4 月 / 幼猫 4–6 月 / 少年 6–12 月 / 成猫 1–7 岁 / 成熟 7–10 岁 / 老年 10 岁+」，填写当前体重（kg）并点选 **BCS 体况评分（1–9 分）**；每个品种会按「品种 × 年龄 × 体况」生成每日热量（kcal）、干粮克数、湿粮克数、总饮水量、每日餐次、零食上限 6 项定量数据，以及该年龄的喂养/健康/行为养育重点，并自动推荐**维持 / 增重 / 减重**方案（超重时给出目标体重、减重热量与安全提醒）。
 - **可维护的品种信息库**：`data-breeds.js` 独立存放 30 个品种，每个品种固定包含「喂养方式 / 梳毛与清洁 / 健康重点 / 性格与居家」四个独立分节与「这些情况要留意」，并带结构化体重区间 `weightKg` 与参考来源；结构与引用由脚本校验。
-- **内容有出处**：内置 **41 条参考来源**（AAHA/AAFP、ISFM、WSAVA、ACVIM 指南，AAFCO 与国标，2025 年零食研究，品种遗传病与易感专著，ASPCA 中毒控制、Merck Veterinary Manual、Cornell Feline Health Center、PDSA 幼猫护理指南等）。**每一种内容单元**——7 个成长阶段、46 条知识库、5 篇购物攻略与 6 条选购总原则、30 个品种、7 个年龄方案、9 档 BCS、23 项毒物、12 条红旗、6 步急救——都逐条附参考来源并可点击查看原文。
+- **内容有出处**：内置 **126 条参考来源**（AAHA/AAFP、ISFM、WSAVA、ACVIM 指南，AAFCO 与国标，2025 年零食研究，品种遗传病与易感专著，ASPCA 中毒控制专题页，以及 41 篇 Merck 猫主人专栏、46 篇 Cornell 猫科健康专题文章与 1 篇学术论文等）。**每一种内容单元**——7 个成长阶段、46 条知识库、5 篇购物攻略与 6 条选购总原则、30 个品种、7 个年龄方案、9 档 BCS、23 项毒物、12 条红旗、6 步急救——都逐条附参考来源并可点击查看原文；46 条状况与养育条目**全部指向具体文章页**（如猫呕吐 → Merck《Vomiting in Cats》、Cornell《Vomiting》），不再以机构首页充数。
 - **不胡编、不混用依据**：页脚新增「数据与计算说明」弹窗，逐项列出每个数字的出处，并明确区分「指南/论文规则」与「工具估算假设」（如干粮/湿粮热量密度、偏瘦增重系数）。无法从指南直接推出的数值不冒充指南推荐；物种差异（如葡萄、木糖醇、夏威夷果主要依据犬资料）在正文中明确标注。
 - **手机、电脑都能用**：响应式 Web 应用，支持安装到主屏幕（PWA），装好后没网也能看。
 - **零依赖、零构建**：纯 HTML + CSS + 原生 JS，改完刷新即可生效，适合长期维护和社区补充内容。
@@ -24,10 +24,10 @@
 | ![手机端搜索结果](docs/screenshots/mobile-search.png) | ![手机端品种搜索](docs/screenshots/mobile-breed-search.png) |
 | **搜索结果（桌面）** | **选购攻略（桌面）** |
 | ![桌面端搜索结果](docs/screenshots/desktop-search.png) | ![桌面端选购攻略](docs/screenshots/desktop-shopping.png) |
-| **数据与计算说明弹窗（桌面）** | **急救页逐条附来源（桌面）** |
-| ![桌面端数据与计算说明](docs/screenshots/desktop-method.png) | ![桌面端急救页](docs/screenshots/desktop-emergency.png) |
-| **阶段页每阶段附来源（桌面）** | |
-| ![桌面端阶段页](docs/screenshots/desktop-stages.png) | |
+| **数据与计算说明弹窗（桌面）** | **症状条目的具体来源（桌面）** |
+| ![桌面端数据与计算说明](docs/screenshots/desktop-method.png) | ![症状条目的具体来源](docs/screenshots/desktop-sources.png) |
+| **急救页逐条附来源（桌面）** | **阶段页每阶段附来源（桌面）** |
+| ![桌面端急救页](docs/screenshots/desktop-emergency.png) | ![桌面端阶段页](docs/screenshots/desktop-stages.png) |
 
 ## 功能
 
@@ -55,7 +55,8 @@
      - 干粮按 3600–4200 kcal/kg、湿粮按 80–100 kcal/100g 估算；实际喂量按包装代谢能（ME）换算，饮水为含食物水分的总需水量（50–60 ml/kg·日）。所选年龄、体重与 BCS 保存在本机，刷新后保持，并同步影响主搜索中的品种结果卡。
 3. **状况与养育知识库（状况页）**
    - 27 条常见状况处理 + 19 条养育方法，共 46 条，覆盖 8 个分类：消化与饮食、泌尿与排泄、呼吸与五官、皮肤与毛发、口腔与牙齿、行为与情绪、日常与照护、急症与外伤。
-   - 每条状况按「先做什么 → 这些情况请就医 → 预防与长期养护」组织；养育条目按「要点」组织；均附参考来源链接。
+   - 每条状况按「先做什么 → 这些情况请就医 → 预防与长期养护」组织；养育条目按「要点」组织。
+   - **每条都给出 2–6 个具体文章页来源**：如「猫呕吐」指向 Merck 猫主人专栏《Vomiting in Cats》与 Cornell《Vomiting》、「尿闭」指向 Merck《Urinary Emergencies in Cats》与 Cornell《FLUTD / Bladder and Kidney Stones》、「黑下巴」指向 Merck《Pyoderma in Dogs and Cats》与 Cornell《Feline Skin Diseases》，可点击直接打开原文。
    - 支持分类筛选与「状况处理 / 养育方法」类型筛选。
 4. **选购攻略（购物页）**
    - 先讲 6 条选购总原则（认身份、查合规、读配料表、读保证值、按阶段与健康状况选、先试吃再囤货）。
@@ -69,7 +70,7 @@
    - 12 条必须立刻就医的「红旗信号」、6 步突发情况处理流程、23 项有毒食物/植物/用品清单（按风险等级标注）。
    - 可填写常去的宠物医院与电话，自动保存在本机。
 7. **参考来源透明可查**
-   - 页脚「查看全部参考来源」弹窗列出全部 41 条文献：指南、论文、法规标准、权威机构与品种专著，带 DOI 或官方链接。
+   - 页脚「查看全部参考来源」弹窗列出全部 126 条文献：指南、论文、法规标准、品种专著，以及 Merck 猫主人专栏 / Cornell 猫科健康专题的具体文章页，带 DOI 或官方链接；不再保留机构首页作来源。
    - 页脚「数据与计算说明」弹窗逐项说明：RER/MER 公式与年龄系数、BCS 超出比例、减重/增重规则、干粮/湿粮克数假设、饮水量、零食上限、营养底线、奶猫温度与喂奶频次分别来自哪条来源，以及哪些属于工具估算与内容局限。
    - 各模块逐条展示来源：成长阶段卡片、年龄方案、毒物清单、红旗信号、急救步骤、选购总原则、搜索结果卡均带可点击的来源链接。
 8. **体验细节**
@@ -120,7 +121,7 @@ cat-age-guide/
 ├── index.html              页面骨架（搜索 / 品种 / 状况 / 购物 / 阶段 / 急救 六个标签页 + 两个弹窗）
 ├── styles.css              全部样式（含深浅色主题与响应式）
 ├── app.js                  交互逻辑：搜索索引与匹配、品种与卡片渲染、筛选、阶段与档案、主题、PWA 注册
-├── data.js                 核心数据：31 条参考来源、7 个阶段、8 个分类、46 条知识库、毒物/红旗/急救
+├── data.js                 核心数据：116 条参考来源、7 个阶段、8 个分类、46 条知识库、毒物/红旗/急救
 ├── data-shop.js            购物攻略数据：6 条总原则 + 5 篇攻略
 ├── data-breeds.js          品种养护数据：10 条品种专题来源 + 30 个品种的独立养护说明 + 定量喂养基底 + 7 档年龄方案 + BCS 9 分制
 ├── manifest.webmanifest    PWA 清单
@@ -170,7 +171,7 @@ node --check data.js && node --check data-shop.js && node --check data-breeds.js
 node scripts/make-icons.js
 ```
 
-> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v7`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
+> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v8`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
 
 ### 本地存储结构
 
@@ -190,7 +191,7 @@ node scripts/make-icons.js
 
 ## 内容来源与免责声明
 
-内置的 **41 条**参考来源（完整列表见应用页脚「查看全部参考来源」；核对日期 2026-12-18）。
+内置的 **126 条**参考来源（完整列表见应用页脚「查看全部参考来源」；核对日期 2026-12-18）。其中 88 条是 2026-12-18 为 46 条症状/养育条目逐条补入的**具体文章页**：Merck Veterinary Manual 猫主人专栏 41 篇、Cornell Feline Health Center「Feline Health Topics」46 篇、高层坠落综合征论文 1 篇，全部逐条以 HTTP 请求核对可访问；原本作为通用兜底的 3 个机构首页来源已删除，毒物、红旗与急救步骤也全部改为具体文章页。
 
 **通用养护与疾病管理（22 条）**
 
@@ -199,7 +200,13 @@ node scripts/make-icons.js
 - **疾病管理**：ISFM Consensus Guidelines on CKD (2016)；IRIS CKD 分期与治疗建议；Sampaio 等猫尿道梗阻临床研究（2022）；WSAVA Global Dental Guidelines (2020)。
 - **营养与选购**：WSAVA Global Nutrition Guidelines；WSAVA「Feeding treats to your cat」宠物主指南；Príncipe 等 10% 零食建议的营养学研究（Vet Sci, 2025）；AAFCO 猫粮营养轮廓；GB/T 31217-2014《全价宠物食品 猫粮》；农业农村部《宠物饲料标签规定》（2018）。
 - **行为学小知识**：Todd 猫薄荷反应遗传学研究（J Hered, 1962）。
-- **权威机构参考**：ASPCA Animal Poison Control；Merck Veterinary Manual；Cornell Feline Health Center。
+- **权威机构专题页**：ASPCA《People Foods to Avoid Feeding Your Pets》《Toxic and Non-Toxic Plants》《The Essentials of Essential Oils Around Pets》；Merck 与 Cornell 的来源均为具体文章页（见下）。
+
+**具体文章页（88 条，用于 46 条症状与养育条目、12 条红旗、6 步急救）**
+
+- **Merck Veterinary Manual · Cat Owners（41 篇）**：如 Vomiting in Cats、Disorders of the Esophagus in Cats、Urinary Emergencies in Cats、Sterile Cystitis in Cats、Chronic Kidney Disease in Cats、Feline Respiratory Disease Complex、Ringworm (Dermatophytosis) in Cats、Mite Infestation of Cats、Otitis Externa in Cats、Pyoderma in Dogs and Cats、Behavior Problems in Cats、Treatment of Behavior Problems in Cats、Providing a Litter Box for a Cat、Gastrointestinal Obstruction in Small Animals、General Treatment of Poisoning 等。
+- **Cornell Feline Health Center · Feline Health Topics（46 篇）**：如 Vomiting、Diarrhea、Constipation、Anorexia、The Danger of Hairballs、FLUTD、Bladder and Kidney Stones、House Soiling、Aggression、Destructive Behavior、Cats that Lick Too Much、Feline Dental Disease、Gingivostomatitis、Feeding Your Cat、Obesity、Feline Vaccines、Spaying and Neutering、Common Cat Hazards、Poisons、Cognitive Dysfunction、Hepatic Lipidosis、Feline Heat Safety 等。
+- **学术论文**：Vnuk 等 Feline high-rise syndrome: 119 cases (1998–2001)（J Feline Med Surg, 2004，doi:10.1016/j.jfms.2003.07.001）。
 
 **品种专题、定量喂养与安全资料（19 条）**
 
