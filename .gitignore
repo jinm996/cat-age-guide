@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Node (only used for local checks)
+node_modules/
+npm-debug.log*
+
+# Python (local preview server convenience)
+__pycache__/
+*.pyc
+.venv/
+
+# Local scratch
+*.local

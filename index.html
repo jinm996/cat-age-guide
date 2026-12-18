@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>猫生指南 · 按猫龄养猫</title>
+  <meta name="description" content="按猫龄查找养猫注意事项：从奶猫到老年猫的喂养、疫苗、护理、禁忌食物与急救指南。手机和电脑都能用。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF6EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="猫生指南 · 按猫龄养猫">
+  <meta property="og:description" content="从奶猫到老年猫：按年龄查看喂养、疫苗、护理要点，还有禁忌食物与急救指引。">
+  <meta property="og:type" content="website">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="猫生指南">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" data-tab="home" aria-label="猫生指南 · 首页">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#E07A2E"/>
+          <path d="M13.6 20.5 12 9.4l9 6.3Z" fill="#FFF"/>
+          <path d="M34.4 20.5 36 9.4l-9 6.3Z" fill="#FFF"/>
+          <circle cx="24" cy="26.2" r="13.2" fill="#FFF"/>
+          <circle cx="18.8" cy="25" r="1.9" fill="#3B2A1E"/>
+          <circle cx="29.2" cy="25" r="1.9" fill="#3B2A1E"/>
+          <path d="M22.5 29.1h3L24 31.2Z" fill="#E07A2E"/>
+          <path d="M24 31.2c0 1.4-1.1 2.1-2.2 2.1M24 31.2c0 1.4 1.1 2.1 2.2 2.1" stroke="#3B2A1E" stroke-width="1.15" fill="none" stroke-linecap="round"/>
+          <path d="M13.2 27.4h-4M13.5 30.4l-3.6 1.2M34.8 27.4h4M34.5 30.4l3.6 1.2" stroke="#E07A2E" stroke-width="1.15" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <strong>猫生指南</strong>
+          <small>按猫龄养猫</small>
+        </span>
+      </a>
+
+      <nav class="topnav" id="topNav" aria-label="主导航"></nav>
+
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深浅色"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- ============ 首页 ============ -->
+    <section id="tab-home" class="tab-panel">
+      <div class="hero">
+        <p class="eyebrow">CAT AGE GUIDE</p>
+        <h1>按猫龄养猫，<br>每一步都有数。</h1>
+        <p class="hero-sub">从奶猫到老年猫，选一个年龄，看这一阶段该做什么、该注意什么。</p>
+      </div>
+
+      <div class="card age-card">
+        <div class="card-head">
+          <h2>你家猫现在多大？</h2>
+          <span class="hint">拖动滑块，或直接输入</span>
+        </div>
+        <div class="chips age-chips" id="ageChips" role="group" aria-label="快捷年龄"></div>
+        <div class="age-inputs">
+          <label class="field">
+            <span>岁</span>
+            <input id="ageYears" type="number" min="0" max="25" step="1" inputmode="numeric" value="0" aria-label="年龄（岁）">
+          </label>
+          <label class="field">
+            <span>个月</span>
+            <input id="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" value="3" aria-label="年龄（月）">
+          </label>
+          <div class="age-readout" aria-live="polite">猫咪年龄：<strong id="catAgeText">3 个月</strong></div>
+        </div>
+        <input id="ageRange" class="range" type="range" min="0" max="300" step="1" value="3" aria-label="用滑块选择月龄">
+        <div class="range-scale" aria-hidden="true"><span>出生</span><span>25 岁</span></div>
+      </div>
+
+      <div id="ageResult" class="result" aria-live="polite"></div>
+
+      <section class="block" aria-labelledby="stageDetailTitle">
+        <div class="block-head">
+          <h2 id="stageDetailTitle">这个阶段要做的事</h2>
+          <span id="stageDetailMeta" class="muted"></span>
+        </div>
+        <div id="currentStage"></div>
+      </section>
+
+      <p class="footnote">内容仅供一般养护参考，不能替代执业兽医的诊断和治疗。紧急情况请查看「急救」页。</p>
+    </section>
+
+    <!-- ============ 阶段 ============ -->
+    <section id="tab-stages" class="tab-panel" hidden>
+      <div class="page-head">
+        <p class="eyebrow">LIFE STAGES</p>
+        <h1>七个成长阶段</h1>
+        <p class="hero-sub">从奶猫到老年猫，每个阶段该做什么，一次看完。</p>
+      </div>
+      <div id="stagesList" class="stages-list"></div>
+    </section>
+
+    <!-- ============ 百科 ============ -->
+    <section id="tab-wiki" class="tab-panel" hidden>
+      <div class="page-head">
+        <p class="eyebrow">CARE NOTES</p>
+        <h1>养猫注意事项</h1>
+        <p class="hero-sub">喂养、医疗、行为、居家安全、清洁打理，遇到问题先搜一搜。</p>
+      </div>
+      <div class="search-wrap">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.6"/>
+          <path d="m19.8 19.8-3.7-3.7"/>
+        </svg>
+        <input id="wikiSearch" type="search" placeholder="搜索：驱虫、尿闭、洗澡、乱尿…" aria-label="搜索注意事项" autocomplete="off">
+        <button id="wikiClear" class="search-clear" type="button" aria-label="清空搜索" hidden>&times;</button>
+      </div>
+      <div id="wikiCats" class="chips" role="group" aria-label="分类筛选"></div>
+      <p id="wikiCount" class="muted wiki-count" aria-live="polite"></p>
+      <div id="wikiList" class="note-list"></div>
+    </section>
+
+    <!-- ============ 急救 ============ -->
+    <section id="tab-emergency" class="tab-panel" hidden>
+      <div class="page-head">
+        <p class="eyebrow">EMERGENCY</p>
+        <h1>急救与禁忌</h1>
+        <p class="hero-sub">先记住哪些情况必须马上就医，再记住哪些东西不能喂、不能碰。</p>
+      </div>
+
+      <div class="alert-card" role="note">
+        <div class="alert-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.6 2.9 19.3h18.2Z"/>
+            <path d="M12 9.8v4.6"/>
+            <circle cx="12" cy="16.9" r=".8" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <strong>这些情况别等，立刻去医院。</strong>
+          <p id="emergencyNote"></p>
+        </div>
+      </div>
+
+      <section class="block" aria-labelledby="redFlagsTitle">
+        <div class="block-head">
+          <h2 id="redFlagsTitle">就医红旗信号</h2>
+          <span class="muted">出现任一，即刻就医</span>
+        </div>
+        <div id="redFlags" class="flag-grid"></div>
+      </section>
+
+      <section class="block" aria-labelledby="stepsTitle">
+        <div class="block-head">
+          <h2 id="stepsTitle">突发情况怎么处理</h2>
+          <span class="muted">先做对，再送医</span>
+        </div>
+        <ol id="emergencySteps" class="steps"></ol>
+      </section>
+
+      <section class="block" aria-labelledby="toxicsTitle">
+        <div class="block-head">
+          <h2 id="toxicsTitle">禁忌清单</h2>
+          <span class="muted">有毒食物、植物与用品</span>
+        </div>
+        <div id="toxicCats" class="chips" role="group" aria-label="毒物分类"></div>
+        <div id="toxicList" class="toxic-list"></div>
+      </section>
+
+      <section class="block" aria-labelledby="vetCardTitle">
+        <div class="card vet-card">
+          <div class="card-head">
+            <h2 id="vetCardTitle">紧急联系卡</h2>
+            <span class="hint">只保存在本机浏览器</span>
+          </div>
+          <div class="vet-fields">
+            <label class="field wide">
+              <span>常去的宠物医院 / 24 小时急诊</span>
+              <input id="vetName" type="text" maxlength="60" placeholder="示例：XX 宠物医院（24 小时）" autocomplete="off">
+            </label>
+            <label class="field wide">
+              <span>电话</span>
+              <input id="vetPhone" type="tel" maxlength="30" placeholder="示例：021-0000 0000" autocomplete="off">
+            </label>
+          </div>
+          <p class="vet-saved" id="vetSaved" role="status"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>猫生指南</strong> · MIT License · 欢迎提交 PR 补充内容</p>
+    <p class="footer-sub">所有数据只保存在你的浏览器本地，不会上传。内容仅供养护参考，不替代兽医诊疗。</p>
+  </footer>
+
+  <nav class="bottomnav" id="bottomNav" aria-label="底部导航"></nav>
+
+  <noscript>
+    <p class="noscript">猫生指南需要启用 JavaScript 才能使用。</p>
+  </noscript>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
