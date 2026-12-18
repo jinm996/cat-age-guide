@@ -1,9 +1,10 @@
 # 猫生指南 · 搜一搜，猫的事都有答案
 
-一款**以搜索为核心的猫咪养护查询工具**：猫吐黄水、软便、尿闭、黑下巴……输入症状或问题，立刻从「状况处理、养育方法、选购攻略、急救禁忌、成长阶段」里一起找答案。每条内容都附指南与学术参考来源，手机和电脑都能用。
+一款**以搜索为核心的猫咪养护查询工具**：输入「英短」「布偶」「猫吐黄水」「黑下巴」「猫粮怎么选」……立刻从「品种养护、状况处理、养育方法、选购攻略、急救禁忌、成长阶段」里一起找答案。每个品种有独立的养护说明，每条内容都附指南与学术参考来源，手机和电脑都能用。
 
-- **搜索优先**：首页就是一个搜索框，支持精确匹配与中文近似匹配，按类型筛选、关键词高亮、记录最近搜索。
-- **内容有出处**：内置 22 条参考来源（AAHA/AAFP、ISFM、WSAVA 指南，AAFCO 与国标，2025 年零食研究等），每条内容都可追溯到具体文献或权威机构。
+- **搜索优先，品种直达**：首页搜索框同时检索 30 个猫咪品种与全部养护内容；支持品种名、常用别名（英短/蓝猫、加菲、无毛猫…）、特征词（长毛、爱叫、易胖）与中文近似匹配，按类型筛选、关键词高亮、记录最近搜索。
+- **可维护的品种信息库**：`data-breeds.js` 独立存放 30 个品种，每个品种固定包含「喂养方式 / 梳毛与清洁 / 健康重点 / 性格与居家」四个独立分节与「这些情况要留意」，附参考来源，并有脚本校验结构完整性。
+- **内容有出处**：内置 30 条参考来源（AAHA/AAFP、ISFM、WSAVA、ACVIM 指南，AAFCO 与国标，2025 年零食研究，品种遗传病与易感专著等），每条内容都可追溯到具体文献或权威机构。
 - **手机、电脑都能用**：响应式 Web 应用，支持安装到主屏幕（PWA），装好后没网也能看。
 - **零依赖、零构建**：纯 HTML + CSS + 原生 JS，改完刷新即可生效，适合长期维护和社区补充内容。
 - **数据只存在本地**：档案、待办、主题、最近搜索、紧急联系人只写入浏览器 `localStorage`，不上传任何数据。
@@ -11,6 +12,10 @@
 | 搜索首页（桌面） | 搜索首页（手机） |
 | --- | --- |
 | ![桌面端搜索首页](docs/screenshots/desktop-home.png) | ![手机端搜索首页](docs/screenshots/mobile-home.png) |
+| **搜索品种「英短」（桌面）** | **品种页搜索「布偶」（手机）** |
+| ![桌面端品种搜索结果](docs/screenshots/desktop-search-breed.png) | ![手机端品种搜索](docs/screenshots/mobile-breed-search.png) |
+| **品种养护库（桌面）** | **品种养护库（手机）** |
+| ![桌面端品种养护库](docs/screenshots/desktop-breeds.png) | ![手机端品种养护库](docs/screenshots/mobile-breeds.png) |
 | **搜索结果（桌面）** | **选购攻略（桌面）** |
 | ![桌面端搜索结果](docs/screenshots/desktop-search.png) | ![桌面端选购攻略](docs/screenshots/desktop-shopping.png) |
 | **搜索结果（手机）** | |
@@ -19,32 +24,38 @@
 ## 功能
 
 1. **统一搜索（首页）**
-   - 一个搜索框同时检索：状况处理、养育方法、购物攻略、禁忌清单、就医红旗、急救步骤、成长阶段。
-   - 多关键词用空格分隔（AND 匹配）；精确匹配为 0 时自动降级为中文二元组近似匹配，长句如「我家猫一直吐怎么办」也能找到对应条目。
-   - 结果按相关度排序，前 3 条自动展开，其余折叠；可按「状况 / 养育 / 购物 / 急救 / 阶段」筛选并显示数量。
+   - 一个搜索框同时检索：品种养护、状况处理、养育方法、购物攻略、禁忌清单、就医红旗、急救步骤、成长阶段。
+   - 多关键词用空格分隔（AND 匹配）；精确匹配为 0 时自动降级为中文二元组近似匹配，长句如「我家猫一直吐怎么办」「英短怎么养」也能找到对应条目。
+   - 结果按相关度排序，前 3 条自动展开；可按「品种 / 状况 / 养育 / 购物 / 急救 / 阶段」筛选并显示数量。
    - 关键词高亮；热门搜索与最近搜索（保存在本机，最多 8 条）。
-   - 搜索结果可直接跳转：点「查看完整攻略」打开对应购物攻略并定位；点「查看该阶段照护要点」打开对应阶段。
-2. **状况与养育知识库（状况页）**
+   - 搜索结果可直接跳转：品种卡点「在品种养护库中查看」直达并展开对应品种；购物结果打开对应攻略；阶段结果打开对应阶段。
+   - 别名精确加权：搜「蓝猫」优先命中英国短毛猫，搜「加菲」命中异国短毛猫，搜「橘猫」命中中华田园猫。
+2. **品种养护库（品种页）**
+   - 30 个常见品种：中华田园猫、英短、美短、布偶、暹罗、缅因、波斯、异国短毛（加菲）、苏格兰折耳、曼基康矮脚、斯芬克斯无毛、德文卷毛、柯尼斯卷毛、孟加拉豹猫、俄罗斯蓝猫、挪威森林、西伯利亚森林、阿比西尼亚、索马里、巴厘、喜马拉雅、金吉拉、伯曼、土耳其安哥拉、土耳其梵猫、马恩岛、日本短尾、美国卷耳、新加坡、缅甸。
+   - 每个品种独立成卡，固定包含：基本信息（英文名、原产地、平均寿命、体重范围、被毛/体型、性格关键词）+ **喂养方式、梳毛与清洁、健康重点、性格与居家** 四个分节（每节 3 条，共 360 条要点）+ **这些情况要留意** + 参考来源。
+   - 品种页内可再搜索（品种名、别名、被毛、性格特征如「爱叫」「易胖」），也可按被毛（短毛/长毛/卷毛/无毛）与体型（小型/中型/中大型/大型）筛选。
+   - 品种易感疾病只作概率提示：如折耳与骨软骨发育不良、波斯/异短与多囊肾及短头问题、布偶/缅因/英短等与 HCM、德文与遗传性肌病等，均附对应来源。
+3. **状况与养育知识库（状况页）**
    - 27 条常见状况处理 + 19 条养育方法，共 46 条，覆盖 8 个分类：消化与饮食、泌尿与排泄、呼吸与五官、皮肤与毛发、口腔与牙齿、行为与情绪、日常与照护、急症与外伤。
    - 每条状况按「先做什么 → 这些情况请就医 → 预防与长期养护」组织；养育条目按「要点」组织；均附参考来源链接。
    - 支持分类筛选与「状况处理 / 养育方法」类型筛选。
-3. **选购攻略（购物页）**
+4. **选购攻略（购物页）**
    - 先讲 6 条选购总原则（认身份、查合规、读配料表、读保证值、按阶段与健康状况选、先试吃再囤货）。
    - 5 篇可操作攻略：**猫粮、猫罐头、猫条、猫零食、猫玩具**。
    - 每篇包含：一句话结论、分节判断标准、下单前快检清单、常见宣传话术与避坑、参考来源。
-4. **按月龄养猫（阶段页）**
+5. **按月龄养猫（阶段页）**
    - 七个阶段：奶猫期（0–2 月）、免疫期（2–4 月）、换牙期（4–6 月）、青春期（6–12 月）、青年成猫（1–7 岁）、成熟期（7–10 岁）、老年期（10 岁以上），年龄边界对齐 2021 AAHA/AAFP 指南。
    - 输入年龄或拖动滑块，换算人类年龄（15-9-4 规则），给出对应照护要点与可勾选的「本阶段待办」。
    - 多猫档案作为次要功能保留在此页：每只猫独立的年龄与待办进度，支持添加、编辑与删除（二次确认）。
-5. **急救与禁忌（急救页）**
+6. **急救与禁忌（急救页）**
    - 12 条必须立刻就医的「红旗信号」、6 步突发情况处理流程、23 项有毒食物/植物/用品清单（按风险等级标注）。
    - 可填写常去的宠物医院与电话，自动保存在本机。
-6. **参考来源透明可查**
-   - 页脚「查看全部参考来源」弹窗列出全部 22 条文献：指南、论文、法规标准、权威机构，带 DOI 或官方链接。
-7. **体验细节**
-   - 自动跟随系统深浅色，也可手动切换；手机端五标签底栏导航、桌面端顶部导航。
+7. **参考来源透明可查**
+   - 页脚「查看全部参考来源」弹窗列出全部 30 条文献：指南、论文、法规标准、权威机构与品种专著，带 DOI 或官方链接。
+8. **体验细节**
+   - 自动跟随系统深浅色，也可手动切换；手机端六标签底栏导航、桌面端顶部导航。
    - 键盘可操作、有焦点样式、支持 `prefers-reduced-motion`。
-   - Service Worker 预缓存全部应用外壳（含 `data-shop.js`），离线可用（仅在 HTTPS 或 localhost 下注册）。
+   - Service Worker 预缓存全部应用外壳（含 `data-shop.js`、`data-breeds.js`），离线可用（仅在 HTTPS 或 localhost 下注册）。
 
 ## 快速开始
 
@@ -86,16 +97,18 @@ npx serve .
 
 ```
 cat-age-guide/
-├── index.html              页面骨架（搜索 / 状况 / 购物 / 阶段 / 急救 五个标签页 + 两个弹窗）
+├── index.html              页面骨架（搜索 / 品种 / 状况 / 购物 / 阶段 / 急救 六个标签页 + 两个弹窗）
 ├── styles.css              全部样式（含深浅色主题与响应式）
-├── app.js                  交互逻辑：搜索索引与匹配、卡片渲染、筛选、阶段与档案、主题、PWA 注册
+├── app.js                  交互逻辑：搜索索引与匹配、品种与卡片渲染、筛选、阶段与档案、主题、PWA 注册
 ├── data.js                 核心数据：22 条参考来源、7 个阶段、8 个分类、46 条知识库、毒物/急救
 ├── data-shop.js            购物攻略数据：6 条总原则 + 5 篇攻略
+├── data-breeds.js          品种养护数据：8 条品种专题来源 + 30 个品种的独立养护说明
 ├── manifest.webmanifest    PWA 清单
 ├── sw.js                   Service Worker 离线缓存
 ├── icons/                  PWA 与主屏幕图标
 ├── scripts/
-│   └── make-icons.js       零依赖图标生成脚本（Node 内置模块）
+│   ├── make-icons.js       零依赖图标生成脚本（Node 内置模块）
+│   └── validate-data.js    数据完整性校验脚本（结构、字段、来源引用）
 ├── docs/screenshots/       README 配图
 ├── LICENSE                 MIT
 └── README.md
@@ -103,21 +116,29 @@ cat-age-guide/
 
 ## 补充或修正内容
 
-所有文案都在 `data.js` 与 `data-shop.js` 里，不需要改逻辑代码：
+所有文案都在 `data.js`、`data-shop.js` 与 `data-breeds.js` 里，不需要改逻辑代码：
 
-- **新增参考来源**：在 `data.js` 的 `references` 里追加 `{ id, label, detail, url }`，`label` 尽量短（会作为来源 chip 显示），`detail` 写完整引用信息。
+- **新增参考来源**：在 `data.js` 或 `data-breeds.js` 的 `references` 里追加 `{ id, label, detail, url }`，`label` 尽量短（会作为来源 chip 显示），`detail` 写完整引用信息。
 - **新增状况 / 养育条目**：在 `data.js` 的 `library` 里追加对象：
   `{ id, kind: 'symptom' | 'care', cat, title, aliases, tags, summary, steps, vet, prevent, refs }`。
   `id` 唯一；`cat` 取 `digestive / urinary / respiratory / skin / oral / behavior / daily / emergency`；`aliases` 决定用户用口语搜索时能否命中（如「猫吐了」「吐黄水」），尽量多写；`refs` 填参考来源 id。
+- **新增品种**：在 `data-breeds.js` 的 `breeds` 里追加对象，结构固定：
+  `{ id, name, en, aliases, coat, size, origin, lifespan, weight, temperament, summary, sections, watch, refs }`。
+  - `coat` 只能取 `短毛 / 长毛 / 卷毛 / 无毛`，`size` 只能取 `小型 / 中型 / 中大型 / 大型`；
+  - `sections` 必须按顺序写全四节：`feeding`（喂养方式）、`grooming`（梳毛与清洁）、`health`（健康重点）、`behavior`（性格与居家），每节至少 2 条要点；
+  - `aliases` 写品种简称、别名、常见花色/品系称呼（如「英短」「蓝猫」「金渐层」），这是搜索能否命中的关键；
+  - `temperament` 写性格关键词（如「安静」「爱叫」「黏人」），会参与特征搜索；
+  - `watch` 写需要留意的异常信号；`refs` 引用来源 id，至少 2 条。
 - **新增毒物 / 红旗 / 急救步骤**：分别在 `toxics`、`redFlags`、`emergencySteps` 中追加。
 - **修改阶段边界**：同时修改相邻阶段的 `min`、`max`（单位：月龄），保持首尾相接。
 - **修改 / 新增购物攻略**：编辑 `data-shop.js` 的 `guides`（`id` 与 `categories` 对应），包含 `verdict`、`sections`、`checklist`、`pitfalls`、`aliases`、`refs`。
-- **搜索规则**：标题命中权重最高，其次别名、标签、正文；多关键词需全部命中；精确匹配为 0 时启用近似匹配，因此新条目写好 `aliases` 是提升可搜性的关键。
+- **搜索规则**：标题命中权重最高，其次别名、标签、正文；查询词与别名完全一致时额外加权；多关键词需全部命中；精确匹配为 0 时启用近似匹配。因此新条目写好 `aliases` 是提升可搜性的关键。
 
-改完后建议核对：
+改完后运行校验与语法检查：
 
 ```bash
-node --check data.js && node --check data-shop.js && node --check app.js && node --check sw.js
+node scripts/validate-data.js
+node --check data.js && node --check data-shop.js && node --check data-breeds.js && node --check app.js && node --check sw.js
 ```
 
 如果改了图标，重新生成（仅用 Node 内置模块）：
@@ -126,7 +147,7 @@ node --check data.js && node --check data-shop.js && node --check app.js && node
 node scripts/make-icons.js
 ```
 
-> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v3`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
+> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v4`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
 
 ### 本地存储结构
 
@@ -143,7 +164,9 @@ node scripts/make-icons.js
 
 ## 内容来源与免责声明
 
-内置的 22 条参考来源（完整列表见应用页脚「查看全部参考来源」）：
+内置的 30 条参考来源（完整列表见应用页脚「查看全部参考来源」）。
+
+**通用养护与疾病管理（22 条）**
 
 - **生命周期与疫苗**：2021 AAHA/AAFP Feline Life Stage Guidelines；2020 AAHA/AAFP Feline Vaccination Guidelines；2021 AAFP Feline Senior Care Guidelines。
 - **环境、行为与就诊**：AAFP/ISFM Feline Environmental Needs Guidelines (2013)；2015 AAHA Canine and Feline Behavior Management Guidelines；2024 AAFP Intercat Tension Guidelines；2022 ISFM/AAFP Cat Friendly Veterinary Environment Guidelines；AAFP/ISFM Feline-Friendly Handling Guidelines (2011)。
@@ -152,4 +175,14 @@ node scripts/make-icons.js
 - **行为学小知识**：Todd 猫薄荷反应遗传学研究（J Hered, 1962）。
 - **权威机构参考**：ASPCA Animal Poison Control；Merck Veterinary Manual；Cornell Feline Health Center。
 
-**免责声明**：本项目内容仅供一般养护与选购参考，不能替代执业兽医的诊断与治疗。文中的营养数值（如 AAFCO 最低线）与选购标准用于帮助理解标签，不是给每只猫的处方；患病猫咪的饮食、用药与治疗请以执业兽医面诊意见为准。链接指向 DOI 或官方页面，部分文献需通过机构数据库访问。
+**品种专题（8 条）**
+
+- **心肌病**：ACVIM 猫心肌病分类、诊断与管理共识（J Vet Intern Med, 2020，doi:10.1111/jvim.15745）。
+- **品种遗传筛查**：Lyons LA. Genetic testing: practical dos and don'ts for cats（J Feline Med Surg, 2024，doi:10.1177/1098612X241303603）。
+- **多囊肾**：Schirrer 等 Feline Polycystic Kidney Disease: An Update（Vet Sci, 2021，doi:10.3390/vetsci8110269）。
+- **苏格兰折耳**：Malik 等 Osteochondrodysplasia in Scottish Fold cats（Aust Vet J, 1999）与 Velie 等澳大利亚折耳猫骨软骨发育不良患病率研究（BMC Vet Res, 2023）。
+- **短头品种面部结构**：Anagrius 等 Facial conformation characteristics in Persian and Exotic Shorthair cats（J Feline Med Surg, 2021）。
+- **品种疾病易感**：Gough、Thomas、O'Neill《Breed Predispositions to Disease in Dogs and Cats》第 3 版（Wiley-Blackwell, 2018）。
+- **品种特征资料**：CFA Recognized Breeds 品种名录。
+
+**免责声明**：本项目内容仅供一般养护与选购参考，不能替代执业兽医的诊断与治疗。品种易感疾病只是概率提示，不代表每只猫都会发病；文中的营养数值（如 AAFCO 最低线）与选购标准用于帮助理解标签，不是给每只猫的处方；患病猫咪的饮食、用药与治疗请以执业兽医面诊意见为准。链接指向 DOI 或官方页面，部分文献需通过机构数据库访问。

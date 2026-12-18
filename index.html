@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>猫生指南 · 搜一搜，猫的事都有答案</title>
-  <meta name="description" content="以搜索为核心的猫咪养护查询工具：猫呕吐、软便、尿闭、黑下巴怎么办？按猫龄养育、猫粮猫罐头猫条猫零食猫玩具选购攻略，附指南与学术参考来源。">
+  <meta name="description" content="以搜索为核心的猫咪养护查询工具：按品种查英短、布偶、缅因等 30 个品种的喂养与照护；猫呕吐、软便、尿闭、黑下巴怎么办？按猫龄养育、猫粮猫罐头猫条猫零食猫玩具选购攻略，附指南与学术参考来源。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBF6EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="猫生指南 · 搜一搜，猫的事都有答案">
-  <meta property="og:description" content="猫咪状况处理、养育方法、选购攻略、急救禁忌与成长阶段，一个搜索框全部查到，附指南与学术参考来源。">
+  <meta property="og:description" content="猫咪品种养护、状况处理、养育方法、选购攻略、急救禁忌与成长阶段，一个搜索框全部查到，附指南与学术参考来源。">
   <meta property="og:type" content="website">
 
   <link rel="manifest" href="./manifest.webmanifest">
@@ -55,13 +55,13 @@
       <div class="search-hero">
         <p class="eyebrow">SEARCH FIRST · 猫咪养护查询</p>
         <h1>猫怎么了？<br>搜一下。</h1>
-        <p class="hero-sub">输入症状、状况或选购问题，从状况处理、养育方法、选购攻略、急救与成长阶段里一起找答案。</p>
+        <p class="hero-sub">输入症状、品种或选购问题，从品种养护、状况处理、养育方法、选购攻略、急救与成长阶段里一起找答案。</p>
         <div class="search-box">
           <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="6.6"/>
             <path d="m19.8 19.8-3.7-3.7"/>
           </svg>
-          <input id="mainSearch" type="search" placeholder="试试：猫吐黄水、黑下巴、猫粮怎么选、猫条…" aria-label="搜索猫咪养护内容" autocomplete="off" enterkeyhint="search">
+          <input id="mainSearch" type="search" placeholder="试试：猫吐黄水、黑下巴、英短怎么养、猫粮怎么选…" aria-label="搜索猫咪养护内容" autocomplete="off" enterkeyhint="search">
           <button id="mainSearchClear" class="search-clear" type="button" aria-label="清空搜索" hidden>&times;</button>
         </div>
       </div>
@@ -101,6 +101,43 @@
         </div>
         <div id="searchList" class="result-list"></div>
       </div>
+    </section>
+
+    <!-- ============ 品种养护库 ============ -->
+    <section id="tab-breeds" class="tab-panel" hidden>
+      <div class="page-head">
+        <p class="eyebrow">BREED CARE LIBRARY</p>
+        <h1>品种养护库</h1>
+        <p class="hero-sub">常见品种逐个整理：每个品种都有独立的喂养方式、梳毛与清洁、健康重点、性格与居家说明。按名字、别名或特征搜索，例如“英短”“长毛”“爱叫”“易胖”。</p>
+      </div>
+
+      <div class="search-box breed-search-box">
+        <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.6"/>
+          <path d="m19.8 19.8-3.7-3.7"/>
+        </svg>
+        <input id="breedSearch" type="search" placeholder="搜品种或特征：英短、布偶、长毛、爱叫、易胖…" aria-label="搜索猫咪品种或养护特征" autocomplete="off" enterkeyhint="search">
+        <button id="breedSearchClear" class="search-clear" type="button" aria-label="清空品种搜索" hidden>&times;</button>
+      </div>
+
+      <div class="breed-filters">
+        <div class="breed-filter-row">
+          <span class="filter-label">被毛</span>
+          <div id="breedCoats" class="chips" role="group" aria-label="按被毛类型筛选"></div>
+        </div>
+        <div class="breed-filter-row">
+          <span class="filter-label">体型</span>
+          <div id="breedSizes" class="chips" role="group" aria-label="按体型筛选"></div>
+        </div>
+      </div>
+
+      <div class="lib-toolbar breed-toolbar">
+        <p id="breedCount" class="muted lib-count" aria-live="polite"></p>
+        <span class="muted breed-tip">点开品种卡片查看完整养护说明</span>
+      </div>
+      <div id="breedList" class="result-list breed-list"></div>
+
+      <p class="footnote">品种易感疾病只是概率提示，不代表每只猫都会发病；具体诊疗请以执业兽医意见为准。混血猫可参考「中华田园猫」与通用养护内容。</p>
     </section>
 
     <!-- ============ 状况（知识库） ============ -->
@@ -340,6 +377,7 @@
 
   <script src="./data.js"></script>
   <script src="./data-shop.js"></script>
+  <script src="./data-breeds.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

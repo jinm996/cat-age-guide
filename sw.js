@@ -3,7 +3,7 @@
  * 策略：应用外壳预缓存 + 缓存优先；同源 GET 请求命中缓存直接返回，未命中再走网络并回填。
  * 发布新版本时，修改 CACHE 版本号即可让旧缓存失效。
  */
-var CACHE = 'cat-age-guide-v3';
+var CACHE = 'cat-age-guide-v4';
 
 var ASSETS = [
   './',
@@ -12,6 +12,7 @@ var ASSETS = [
   './app.js',
   './data.js',
   './data-shop.js',
+  './data-breeds.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

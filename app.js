@@ -1,12 +1,15 @@
 /*
- * 猫生指南 · 交互逻辑（v2.0 · 搜索优先）
- * 零依赖原生 JS：数据来自 data.js（window.CAT_DATA）与 data-shop.js（window.CAT_SHOPPING）。
+ * 猫生指南 · 交互逻辑（v3.0 · 搜索优先 + 品种养护库）
+ * 零依赖原生 JS：数据来自 data.js（window.CAT_DATA）、data-shop.js（window.CAT_SHOPPING）
+ * 与 data-breeds.js（window.CAT_BREEDS）。
  */
 (function () {
   'use strict';
 
   var DATA = window.CAT_DATA;
   var SHOP = window.CAT_SHOPPING || { principles: null, categories: [], guides: [] };
+  var BREEDS = window.CAT_BREEDS || { meta: {}, references: [], coatTypes: [], sizeTypes: [], breeds: [] };
+  var BREED_LIST = BREEDS.breeds || [];
   if (!DATA) return;
 
   var MAX_MONTHS = 300; // 25 岁
@@ -23,6 +26,7 @@
 
   var TABS = [
     { id: 'search', label: '搜索', icon: 'search' },
+    { id: 'breeds', label: '品种', icon: 'cat' },
     { id: 'library', label: '状况', icon: 'book' },
     { id: 'shopping', label: '购物', icon: 'bag' },
     { id: 'stages', label: '阶段', icon: 'paw' },
@@ -41,14 +45,15 @@
     { label: '15 岁', m: 180 }
   ];
 
-  var HOT_SEARCHES = ['猫吐黄水', '软便', '尿闭', '黑下巴', '打喷嚏', '应激', '驱虫', '猫粮怎么选', '猫罐头', '猫条', '猫玩具', '猫零食'];
+  var HOT_SEARCHES = ['猫吐黄水', '软便', '尿闭', '黑下巴', '英短', '布偶猫', '橘猫', '缅因猫', '折耳猫', '猫粮怎么选', '猫罐头', '猫条', '猫玩具', '应激', '驱虫'];
 
   var LEVEL_TEXT = { high: '高危', mid: '危险', watch: '留意' };
 
-  var TYPE_LABEL = { symptom: '状况', care: '养育', shop: '购物', toxic: '禁忌', flag: '急救', step: '急救', stage: '阶段' };
+  var TYPE_LABEL = { breed: '品种', symptom: '状况', care: '养育', shop: '购物', toxic: '禁忌', flag: '急救', step: '急救', stage: '阶段' };
 
   var FILTER_GROUPS = [
     { id: 'all', label: '全部' },
+    { id: 'breed', label: '品种' },
     { id: 'symptom', label: '状况' },
     { id: 'care', label: '养育' },
     { id: 'shop', label: '购物' },
@@ -58,6 +63,7 @@
 
   var ICONS = {
     search: '<circle cx="11" cy="11" r="6.6"/><path d="m19.8 19.8-3.7-3.7"/>',
+    cat: '<path d="M4.6 10.2 5.2 4.2l4 2.7a8.3 8.3 0 0 1 5.6 0l4-2.7.6 6a7.4 7.4 0 1 1-14.8 0Z"/><circle cx="9.4" cy="12.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12.4" r=".9" fill="currentColor" stroke="none"/><path d="M10.6 15.2h2.8L12 16.5Z"/>',
     home: '<path d="M3 10.8 12 3l9 7.8"/><path d="M5.5 9.3V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.3"/><path d="M9.5 20.5v-5.8h5v5.8"/>',
     paw: '<g fill="currentColor" stroke="none"><ellipse cx="12" cy="15.4" rx="4.3" ry="3.5"/><ellipse cx="6.1" cy="10.9" rx="1.9" ry="2.5" transform="rotate(-18 6.1 10.9)"/><ellipse cx="9.9" cy="7.1" rx="1.9" ry="2.6" transform="rotate(-6 9.9 7.1)"/><ellipse cx="14.1" cy="7.1" rx="1.9" ry="2.6" transform="rotate(6 14.1 7.1)"/><ellipse cx="17.9" cy="10.9" rx="1.9" ry="2.5" transform="rotate(18 17.9 10.9)"/></g>',
     book: '<path d="M2.5 5.2h6.3A3.2 3.2 0 0 1 12 8.4v12.1a2.7 2.7 0 0 0-2.7-2.5H2.5Z"/><path d="M21.5 5.2h-6.3A3.2 3.2 0 0 0 12 8.4v12.1a2.7 2.7 0 0 1 2.7-2.5h6.8Z"/>',
@@ -157,14 +163,20 @@
   }
 
   /* ---------- 数据查找 ---------- */
+  var ALL_REFS = DATA.references.concat(BREEDS.references || []);
   var REF_MAP = {};
-  DATA.references.forEach(function (r) { REF_MAP[r.id] = r; });
+  ALL_REFS.forEach(function (r) { REF_MAP[r.id] = r; });
 
   var GUIDE_MAP = {};
   (SHOP.guides || []).forEach(function (g) { GUIDE_MAP[g.id] = g; });
 
   var ENTRY_MAP = {};
   DATA.library.forEach(function (e) { ENTRY_MAP[e.id] = e; });
+
+  var BREED_MAP = {};
+  BREED_LIST.forEach(function (b) { BREED_MAP[b.id] = b; });
+
+  var BREED_SECTION_ICON = { feeding: 'bowl', grooming: 'sparkles', health: 'medical', behavior: 'heart' };
 
   function stageFor(m) {
     for (var i = 0; i < DATA.stages.length; i++) {
@@ -256,6 +268,9 @@
     months: 3,
     checks: {},
     openStages: {},
+    breedQuery: '',
+    breedCoat: 'all',
+    breedSize: 'all',
     vetTimer: null
   };
 
@@ -308,11 +323,12 @@
   var INDEX = [];
 
   function makeIndexEntry(type, id, title, aliases, tags, body, raw) {
+    var aliasList = (aliases || []).map(function (a) { return String(a).toLowerCase(); });
     return {
       type: type, id: id, title: title || '',
-      aliases: aliases || [], tags: tags || [], body: body || '', raw: raw,
+      aliases: aliases || [], aliasList: aliasList, tags: tags || [], body: body || '', raw: raw,
       _title: (title || '').toLowerCase(),
-      _aliases: (aliases || []).join(' ').toLowerCase(),
+      _aliases: aliasList.join(' '),
       _tags: (tags || []).join(' ').toLowerCase(),
       _body: (body || '').toLowerCase()
     };
@@ -367,6 +383,20 @@
       ));
     });
 
+    BREED_LIST.forEach(function (b) {
+      var body = [b.summary, b.origin, b.lifespan, b.weight, b.coat, b.size, b.en]
+        .concat(b.temperament || [])
+        .concat((b.sections || []).reduce(function (arr, sec) { return arr.concat(sec.title, sec.items); }, []))
+        .concat(b.watch || [])
+        .join(' ');
+      idx.push(makeIndexEntry(
+        'breed', b.id, b.name,
+        (b.aliases || []).concat([b.name, b.en, '品种', '猫品种', b.coat, b.size, b.origin]),
+        (b.temperament || []).concat(['品种', '猫品种', b.coat, b.size]),
+        body, b
+      ));
+    });
+
     return idx;
   }
 
@@ -384,7 +414,7 @@
     return norm.split(/[\s、；;:：""''（）()]+/).filter(Boolean).map(function (part) {
       var alts = [part];
       var cleaned = part
-        .replace(/(怎么办|怎么回事|怎么处理|如何|为什么|能不能|可以吗|可以|吗|呢|呀|啊|吧)/g, '')
+        .replace(/(怎么样|怎么养|如何养|怎么照顾|如何照顾|怎么喂养|如何喂养|怎么喂|好养吗|好养|性格怎么样|怎么办|怎么回事|怎么处理|如何|为什么|能不能|可以吗|可以|吗|呢|呀|啊|吧)/g, '')
         .replace(/[了的]/g, '')
         .trim();
       if (cleaned && cleaned !== part) alts.push(cleaned);
@@ -413,7 +443,9 @@
       if (entry._title.indexOf(norm) !== -1) score += 6;
       else if (entry._aliases.indexOf(norm) !== -1) score += 4;
     }
-    if (entry.type === 'symptom' || entry.type === 'shop') score += 0.5;
+    // 查询词与某个别名完全一致时加权：如“蓝猫”优先命中“英短”而不是“俄罗斯蓝猫”
+    if (norm.length >= 1 && entry.aliasList && entry.aliasList.indexOf(norm) !== -1) score += 5;
+    if (entry.type === 'symptom' || entry.type === 'shop' || entry.type === 'breed') score += 0.5;
     return score;
   }
 
@@ -518,6 +550,7 @@
   }
 
   function filterGroupOf(type) {
+    if (type === 'breed') return 'breed';
     if (type === 'symptom') return 'symptom';
     if (type === 'care') return 'care';
     if (type === 'shop') return 'shop';
@@ -543,7 +576,7 @@
   }
 
   function openRefsDialog() {
-    $('#refsList').innerHTML = DATA.references.map(function (r) {
+    $('#refsList').innerHTML = ALL_REFS.map(function (r) {
       var title = r.url
         ? '<a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(r.label) + '</a>'
         : escapeHtml(r.label);
@@ -605,6 +638,7 @@
     }
 
     if (id === 'stages') renderStages();
+    if (id === 'breeds') renderBreeds();
     if (id === 'search' && state.searchQuery.trim()) renderSearchResults();
 
     window.scrollTo(0, 0);
@@ -659,6 +693,7 @@
     var symptomCount = DATA.library.filter(function (e) { return e.kind === 'symptom'; }).length;
     var careCount = DATA.library.length - symptomCount;
     var cards = [
+      { tab: 'breeds', icon: 'cat', title: '品种养护库', desc: BREED_LIST.length + ' 个品种：喂养、梳护、健康、性格各自独立成文', extra: '支持按名字/别名/特征搜索' },
       { tab: 'library', icon: 'book', title: '状况处理', desc: symptomCount + ' 条常见状况：先做什么、何时就医', extra: '另含养育方法 ' + careCount + ' 条' },
       { tab: 'shopping', icon: 'bag', title: '选购攻略', desc: (SHOP.guides || []).length + ' 篇：猫粮、猫罐头、猫条、猫零食、猫玩具', extra: '判断标准与避坑' },
       { tab: 'stages', icon: 'paw', title: '成长阶段', desc: '7 个阶段：0–2 月到 10 岁以上，含年龄换算', extra: '多猫档案在此管理' },
@@ -757,9 +792,9 @@
     renderSearchFilters(counts);
 
     if (!res.total) {
-      var tryList = ['呕吐', '软便', '应激', '猫粮怎么选', '猫条', '驱虫'];
+      var tryList = ['呕吐', '软便', '应激', '英短', '布偶猫', '猫粮怎么选', '猫条'];
       $('#searchList').innerHTML = '<div class="empty"><strong>换个说法试试</strong>' +
-        '试试更短的关键词，比如“呕吐”“猫条”；或者从下面的常见问题开始：' +
+        '试试更短的关键词，比如“呕吐”“英短”“猫条”；或者从下面的常见问题开始：' +
         '<div class="chips empty-chips">' + tryList.map(function (t) {
           return '<button class="chip" type="button" data-search="' + t + '">' + t + '</button>';
         }).join('') + '</div></div>';
@@ -769,6 +804,7 @@
     var html = filtered.map(function (h, idx) {
       var open = idx < 3;
       var e = h.entry;
+      if (e.type === 'breed') return breedCardHtml(e.raw, { open: open, terms: res.terms, showLink: true });
       if (e.type === 'symptom' || e.type === 'care') return entryCardHtml(e.raw, { open: open, terms: res.terms });
       if (e.type === 'shop') return shopResultCardHtml(e.raw, { open: open, terms: res.terms });
       if (e.type === 'toxic') return toxicResultCardHtml(e.raw.toxic, open, res.terms);
@@ -919,6 +955,150 @@
         '<div class="result-actions"><button class="btn ghost small" type="button" data-open-stage="' + s.id + '">查看该阶段照护要点与待办' + icon('chevron', 14) + '</button></div>' +
       '</div>' +
     '</details>';
+  }
+
+  function breedCardHtml(b, opts) {
+    opts = opts || {};
+    var terms = opts.terms || [];
+    var hl = function (t) { return highlight(t, terms); };
+    var sections = b.sections || [];
+
+    var pills =
+      '<span class="kind-pill kind-breed">品种</span>' +
+      '<span class="cat-pill">' + icon('cat', 12) + escapeHtml(b.coat) + '</span>' +
+      '<span class="cat-pill">' + escapeHtml(b.size) + '</span>' +
+      (b.origin ? '<span class="cat-pill">' + escapeHtml(b.origin) + '</span>' : '');
+
+    var facts = [
+      { k: '英文名', v: b.en },
+      { k: '平均寿命', v: b.lifespan },
+      { k: '体重范围', v: b.weight },
+      { k: '被毛 / 体型', v: b.coat + ' · ' + b.size },
+      { k: '性格关键词', v: (b.temperament || []).join('、') }
+    ].filter(function (f) { return f.v; });
+
+    var body = '<p class="entry-lead">' + hl(b.summary) + '</p>' +
+      '<dl class="breed-facts">' + facts.map(function (f) {
+        return '<div><dt>' + f.k + '</dt><dd>' + hl(f.v) + '</dd></div>';
+      }).join('') + '</dl>';
+
+    body += sections.map(function (sec) {
+      return '<section class="entry-section breed-section" data-breed-section="' + escapeHtml(sec.key || '') + '">' +
+        '<h4>' + icon(sec.icon || BREED_SECTION_ICON[sec.key] || 'paw', 15) + escapeHtml(sec.title) + '</h4>' +
+        '<ul class="bullets">' + (sec.items || []).map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul>' +
+      '</section>';
+    }).join('');
+
+    if (b.watch && b.watch.length) {
+      body += '<div class="entry-section breed-watch"><h4>' + icon('alert', 15) + '这些情况要留意</h4>' +
+        '<ul class="bullets">' + b.watch.map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+
+    body += refsHtml(b.refs);
+
+    if (opts.showLink) {
+      body += '<div class="result-actions"><button class="btn ghost small" type="button" data-open-breed="' + escapeHtml(b.id) + '">' +
+        '在品种养护库中查看「' + escapeHtml(b.name) + '」' + icon('chevron', 14) + '</button></div>';
+    }
+
+    return '<details class="card entry-card breed-card" data-breed-id="' + escapeHtml(b.id) + '"' + (opts.open ? ' open' : '') + '>' +
+      '<summary class="entry-summary">' +
+        '<span class="entry-summary-main">' +
+          '<span class="entry-pills">' + pills + '</span>' +
+          '<span class="entry-title">' + hl(b.name) + ' <span class="breed-en">' + hl(b.en || '') + '</span></span>' +
+          '<span class="entry-preview">' + hl(b.summary || '') + '</span>' +
+        '</span>' +
+        '<span class="chev" aria-hidden="true">' + icon('chevron', 18) + '</span>' +
+      '</summary>' +
+      '<div class="entry-body">' + body + '</div>' +
+    '</details>';
+  }
+
+  /* ============================================================
+   * 品种养护库
+   * ============================================================ */
+  var BREED_HAY = {};
+  function breedHaystack(b) {
+    if (BREED_HAY[b.id]) return BREED_HAY[b.id];
+    var parts = [b.name, b.en, b.origin, b.lifespan, b.weight, b.coat, b.size, b.summary]
+      .concat(b.aliases || [], b.temperament || [], b.watch || []);
+    (b.sections || []).forEach(function (sec) { parts = parts.concat(sec.title, sec.items || []); });
+    BREED_HAY[b.id] = parts.join(' ').toLowerCase();
+    return BREED_HAY[b.id];
+  }
+
+  function breedTerms(q) {
+    var norm = normalizeQuery(q);
+    return norm.split(/[\s,，、]+/).filter(Boolean);
+  }
+
+  function breedMatches(b, terms) {
+    if (!terms.length) return true;
+    var hay = breedHaystack(b);
+    return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+  }
+
+  function renderBreedFilters() {
+    var coats = [{ id: 'all', label: '全部' }].concat((BREEDS.coatTypes || []).map(function (c) { return { id: c, label: c }; }));
+    var sizes = [{ id: 'all', label: '全部' }].concat((BREEDS.sizeTypes || []).map(function (s) { return { id: s, label: s }; }));
+    $('#breedCoats').innerHTML = coats.map(function (c) {
+      var active = state.breedCoat === c.id;
+      return '<button class="chip chip-sm' + (active ? ' is-active' : '') + '" type="button" data-breed-coat="' + escapeHtml(c.id) +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + escapeHtml(c.label) + '</button>';
+    }).join('');
+    $('#breedSizes').innerHTML = sizes.map(function (s) {
+      var active = state.breedSize === s.id;
+      return '<button class="chip chip-sm' + (active ? ' is-active' : '') + '" type="button" data-breed-size="' + escapeHtml(s.id) +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + escapeHtml(s.label) + '</button>';
+    }).join('');
+  }
+
+  function renderBreeds() {
+    if (!$('#breedList')) return;
+    renderBreedFilters();
+    var terms = breedTerms(state.breedQuery);
+    var list = BREED_LIST.filter(function (b) {
+      if (state.breedCoat !== 'all' && b.coat !== state.breedCoat) return false;
+      if (state.breedSize !== 'all' && b.size !== state.breedSize) return false;
+      return breedMatches(b, terms);
+    });
+
+    var countText = '共 ' + list.length + ' / ' + BREED_LIST.length + ' 个品种';
+    if (state.breedQuery.trim()) countText += ' · 关键词“' + state.breedQuery.trim() + '”';
+    $('#breedCount').textContent = countText;
+
+    if (!list.length) {
+      $('#breedList').innerHTML = '<div class="empty"><strong>没有符合条件的品种</strong>' +
+        '试试更短的关键词（如“英短”“长毛”“安静”），或把被毛/体型筛选切回“全部”。</div>';
+      return;
+    }
+
+    var pristine = !state.breedQuery.trim() && state.breedCoat === 'all' && state.breedSize === 'all';
+    $('#breedList').innerHTML = list.map(function (b, idx) {
+      return breedCardHtml(b, { open: pristine && idx === 0, terms: terms });
+    }).join('');
+  }
+
+  function openBreed(id) {
+    if (!BREED_MAP[id]) return;
+    state.breedQuery = '';
+    state.breedCoat = 'all';
+    state.breedSize = 'all';
+    var input = $('#breedSearch');
+    if (input) input.value = '';
+    var clearBtn = $('#breedSearchClear');
+    if (clearBtn) clearBtn.hidden = true;
+    if (state.view !== 'breeds') switchTab('breeds');
+    else renderBreeds();
+    window.setTimeout(function () {
+      var card = $('.breed-card[data-breed-id="' + id + '"]');
+      if (!card) return;
+      card.open = true;
+      var top = card.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      card.classList.add('flash');
+      window.setTimeout(function () { card.classList.remove('flash'); }, 1400);
+    }, 60);
   }
 
   /* ============================================================
@@ -1601,6 +1781,26 @@
         return;
       }
 
+      el = e.target.closest('[data-open-breed]');
+      if (el) {
+        openBreed(el.dataset.openBreed);
+        return;
+      }
+
+      el = e.target.closest('[data-breed-coat]');
+      if (el) {
+        state.breedCoat = el.dataset.breedCoat;
+        renderBreeds();
+        return;
+      }
+
+      el = e.target.closest('[data-breed-size]');
+      if (el) {
+        state.breedSize = el.dataset.breedSize;
+        renderBreeds();
+        return;
+      }
+
       el = e.target.closest('[data-lib-cat]');
       if (el) {
         state.libCat = el.dataset.libCat;
@@ -1717,6 +1917,30 @@
       $('#mainSearch').focus();
     });
 
+    // 品种养护库内的搜索与筛选
+    var breedSearch = $('#breedSearch');
+    if (breedSearch) {
+      breedSearch.addEventListener('input', function (e) {
+        state.breedQuery = e.target.value;
+        $('#breedSearchClear').hidden = !e.target.value;
+        renderBreeds();
+      });
+      breedSearch.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.keyCode === 13) {
+          e.preventDefault();
+          renderBreeds();
+          e.target.blur();
+        }
+      });
+      $('#breedSearchClear').addEventListener('click', function () {
+        state.breedQuery = '';
+        breedSearch.value = '';
+        $('#breedSearchClear').hidden = true;
+        renderBreeds();
+        breedSearch.focus();
+      });
+    }
+
     // 年龄滑块
     $('#ageRange').addEventListener('input', function (e) {
       syncAgeUI(Number(e.target.value), e.target);
@@ -1818,10 +2042,11 @@
     renderEmergency();
     renderShopping();
     renderLibrary();
+    renderBreeds();
     bindEvents();
     initTheme();
     syncAgeUI(state.months);
-    $('#refCount').textContent = String(DATA.references.length);
+    $('#refCount').textContent = String(ALL_REFS.length);
 
     var initial = (window.location.hash || '').replace(/^#/, '');
     switchTab(initial || 'search', true);
