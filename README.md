@@ -126,9 +126,10 @@ cat-age-guide/
 ├── data-breeds.js          品种养护数据：10 条品种专题来源 + 30 个品种的独立养护说明 + 定量喂养基底 + 7 档年龄方案 + BCS 9 分制
 ├── manifest.webmanifest    PWA 清单
 ├── sw.js                   Service Worker 离线缓存
-├── icons/                  PWA 与主屏幕图标
+├── icons/                  PWA 与主屏幕图标（含 Windows 快捷方式用的 app.ico）
 ├── scripts/
 │   ├── make-icons.js       零依赖图标生成脚本（Node 内置模块）
+│   ├── make-ico.js         由 icon-192.png 生成 app.ico 的脚本
 │   └── validate-data.js    数据完整性校验脚本（结构、字段、来源引用）
 ├── docs/screenshots/       README 配图
 ├── LICENSE                 MIT
