@@ -9,6 +9,7 @@ window.CAT_SHOPPING = {
   principles: {
     title: '选购总原则',
     subtitle: '不管买什么，先过这 6 关',
+    refs: ['r-wsava-nutrition', 'r-moa-2018', 'r-aafco', 'r-gb-2014', 'r-wsava-treats', 'r-treats-2025'],
     items: [
       {
         title: '认准“身份”',

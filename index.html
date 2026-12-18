@@ -70,7 +70,7 @@
         <div class="plan-card-head">
           <span class="eyebrow">AGE-BASED FEEDING</span>
           <h2 id="homePlanTitle">你家猫多大了？</h2>
-          <p class="muted">选择年龄（可再填当前体重），搜索品种时会按品种 × 年龄生成每日热量、干粮/湿粮克数、饮水量与养育重点。</p>
+          <p class="muted">选择年龄（可再填当前体重与 BCS 体况），搜索品种时会按「品种 × 年龄 × 体况」生成每日热量、干粮/湿粮克数、饮水量、养育重点与推荐方案。</p>
         </div>
         <div class="plan-controls">
           <div id="homeAgeChips" class="chips plan-age-chips" role="group" aria-label="选择猫的年龄"></div>
@@ -86,6 +86,7 @@
           </div>
           <div id="homeBcsScale" class="bcs-scale" role="group" aria-label="选择 BCS 体况评分 1 到 9 分"></div>
           <div class="bcs-legend" aria-hidden="true"><span class="zone-under">偏瘦 1–3</span><span class="zone-ideal">理想 4–5</span><span class="zone-over">超重 6–7</span><span class="zone-obese">肥胖 8–9</span></div>
+          <p class="bcs-howto">怎么自评：轻压两侧胸廓感受肋骨 → 从上方看腰后是否有腰线 → 从侧面看腹部是否上收。不确定时先按 5/9 暂估并请兽医复核。</p>
           <p id="homeBcsHint" class="bcs-hint" aria-live="polite"></p>
         </div>
         <p class="plan-summary" id="homePlanSummary" aria-live="polite"></p>
@@ -140,7 +141,7 @@
         <div class="plan-card-head">
           <span class="eyebrow">AGE-BASED FEEDING</span>
           <h2 id="breedPlanTitle">你家猫多大了？</h2>
-          <p class="muted">选定年龄（可再填当前体重），下方每个品种都会按「品种 × 年龄」生成定量喂养表与养育重点。</p>
+          <p class="muted">选定年龄（可再填当前体重与 BCS 体况），下方每个品种都会按「品种 × 年龄 × 体况」生成定量喂养表、养育重点与推荐方案。</p>
         </div>
         <div class="plan-controls">
           <div id="breedAgeChips" class="chips plan-age-chips" role="group" aria-label="选择猫的年龄"></div>
@@ -156,6 +157,7 @@
           </div>
           <div id="breedBcsScale" class="bcs-scale" role="group" aria-label="选择 BCS 体况评分 1 到 9 分"></div>
           <div class="bcs-legend" aria-hidden="true"><span class="zone-under">偏瘦 1–3</span><span class="zone-ideal">理想 4–5</span><span class="zone-over">超重 6–7</span><span class="zone-obese">肥胖 8–9</span></div>
+          <p class="bcs-howto">怎么自评：轻压两侧胸廓感受肋骨 → 从上方看腰后是否有腰线 → 从侧面看腹部是否上收。不确定时先按 5/9 暂估并请兽医复核。</p>
           <p id="breedBcsHint" class="bcs-hint" aria-live="polite"></p>
         </div>
         <p class="plan-summary" id="breedPlanSummary" aria-live="polite"></p>
@@ -304,6 +306,7 @@
         <div>
           <strong>这些情况别等，立刻去医院。</strong>
           <p id="emergencyNote"></p>
+          <div id="emergencyRefs" class="alert-refs"></div>
         </div>
       </div>
 
@@ -358,6 +361,8 @@
     <p><strong>猫生指南</strong> · MIT License · 欢迎提交 PR 补充内容与修正出处</p>
     <p class="footer-links">
       <button class="link-btn" id="refsOpenBtn" type="button">查看全部参考来源（<span id="refCount">0</span>）</button>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <button class="link-btn" id="methodOpenBtn" type="button">数据与计算说明</button>
     </p>
     <p class="footer-sub">所有个人数据只保存在你的浏览器本地，不会上传。内容仅供养护参考，不替代兽医诊疗。</p>
   </footer>
@@ -418,6 +423,20 @@
         <ol class="refs-full" id="refsList"></ol>
         <p class="refs-note">部分文献需通过机构数据库访问，链接指向 DOI 或官方页面。内容整理于 2026-12，仅供一般参考，不能替代兽医诊疗；具体诊疗请以执业兽医意见为准。</p>
       </div>
+    </div>
+  </dialog>
+
+  <!-- 数据与计算说明弹窗 -->
+  <dialog id="methodDialog" class="cat-dialog refs-dialog method-dialog" aria-labelledby="methodDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="methodDialogTitle">数据与计算说明</h2>
+          <p class="dialog-sub">每个数字从哪里来、哪些是指南规则、哪些是工具估算，以及内容局限</p>
+        </div>
+        <button class="dialog-close" id="methodDialogClose" type="button" aria-label="关闭数据与计算说明">&times;</button>
+      </div>
+      <div class="dialog-body" id="methodBody"></div>
     </div>
   </dialog>
 

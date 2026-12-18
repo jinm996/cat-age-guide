@@ -56,6 +56,7 @@ DATA.stages.forEach((s, i) => {
   if (i < DATA.stages.length - 1) ok(s.max === DATA.stages[i + 1].min, `阶段 ${s.id} 与下一阶段未首尾相接`);
   ok(Array.isArray(s.sections) && s.sections.length >= 3, `阶段 ${s.id} 内容板块不足 3 个`);
   ok(Array.isArray(s.checklist) && s.checklist.length >= 4, `阶段 ${s.id} 待办不足 4 条`);
+  useRefs(s.refs, '阶段 ' + s.id);
   s.sections.forEach((sec) => {
     ok(Array.isArray(sec.items) && sec.items.length >= 2, `阶段 ${s.id}/${sec.title} 要点不足 2 条`);
   });
@@ -86,12 +87,17 @@ DATA.library.forEach((e) => {
 DATA.toxics.forEach((t) => {
   ok(['high', 'mid', 'watch'].includes(t.level), '毒物等级非法：' + t.name);
   ok(t.note && t.note.length > 5, '毒物缺少说明：' + t.name);
+  useRefs(t.refs, '毒物 ' + t.name);
 });
 ok(DATA.redFlags.length >= 8, '就医红旗不足 8 条');
+DATA.redFlags.forEach((f, i) => useRefs(f.refs, '红旗 #' + (i + 1) + ' ' + f.title));
 ok(DATA.emergencySteps.length >= 4, '急救步骤不足 4 步');
+DATA.emergencySteps.forEach((st, i) => useRefs(st.refs, '急救步骤 #' + (i + 1) + ' ' + st.title));
+useRefs(DATA.emergencyRefs, '急救页总提示');
 
 /* ---------- 购物攻略 ---------- */
 ok(SHOP.guides.length === 5, '购物攻略应为 5 篇，实际 ' + SHOP.guides.length);
+useRefs((SHOP.principles || {}).refs, '选购总原则');
 ok(SHOP.categories.map((c) => c.id).join(',') === SHOP.guides.map((g) => g.id).join(','), '购物分类与攻略 id/顺序不一致');
 SHOP.guides.forEach((g) => {
   ok(g.name && g.tagline && g.verdict, `攻略 ${g.id} 缺少基本字段`);
@@ -110,6 +116,8 @@ ok(Array.isArray(basis.wetKcalPer100g) && basis.wetKcalPer100g.length === 2 && b
 ok(Array.isArray(basis.waterMlPerKg) && basis.waterMlPerKg.length === 2 && basis.waterMlPerKg[0] < basis.waterMlPerKg[1], 'feedingBasis.waterMlPerKg 非法');
 ok(basis.treatRatio > 0 && basis.treatRatio <= 0.1, 'feedingBasis.treatRatio 应为不超过 10% 的正数');
 useRefs(basis.refs, 'feedingBasis');
+const basisAssumptions = basis.assumptions || {};
+['dryKcal', 'water', 'treats', 'gain', 'lossRate'].forEach((k) => ok(basisAssumptions[k] && basisAssumptions[k].length >= 15, 'feedingBasis.assumptions 缺少 ' + k + ' 说明'));
 
 const agePlans = BREEDS.agePlans || [];
 ok(agePlans.length === 7, 'agePlans 应为 7 个年龄档，实际 ' + agePlans.length);
@@ -124,6 +132,8 @@ agePlans.forEach((p, i) => {
     ok(p.factorLabel, 'agePlan ' + p.id + ' 缺少 factorLabel');
   }
   ok(Array.isArray(p.focus) && p.focus.length >= 3, 'agePlan ' + p.id + ' focus 不足 3 条');
+  ok(typeof p.intro === 'string' && p.intro.length >= 30, 'agePlan ' + p.id + ' 缺少详细说明 intro');
+  useRefs(p.refs, '年龄方案 ' + p.id);
 });
 
 /* ---------- BCS 体况评分 ---------- */
@@ -138,6 +148,7 @@ ok(Array.isArray(bcs.ideal) && bcs.ideal.join(',') === '4,5', 'bcsScale.ideal �
 ok(bcs.excessByScore && bcs.excessByScore['6'] === 0.1 && bcs.excessByScore['7'] === 0.2 && bcs.excessByScore['8'] === 0.3 && bcs.excessByScore['9'] === 0.4,
   'bcsScale.excessByScore 应按 AAHA：6→10%、7→20%、8→30%、9→40%');
 useRefs(bcs.refs, 'bcsScale');
+for (let sc = 1; sc <= 9; sc++) useRefs((bcs.refsByScore || {})[String(sc)], 'BCS ' + sc + ' 分');
 
 /* ---------- 品种养护库 ---------- */
 const breedIds = new Set();

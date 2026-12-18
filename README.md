@@ -5,7 +5,8 @@
 - **搜索优先，品种直达**：首页搜索框同时检索 30 个猫咪品种与全部养护内容；支持品种名、常用别名（英短/蓝猫、加菲、无毛猫…）、特征词（长毛、爱叫、易胖）与中文近似匹配，按类型筛选、关键词高亮、记录最近搜索。
 - **按年龄 + 体重 + BCS 生成喂养方案**：选择「奶猫 0–2 月 / 幼猫 2–4 月 / 幼猫 4–6 月 / 少年 6–12 月 / 成猫 1–7 岁 / 成熟 7–10 岁 / 老年 10 岁+」，填写当前体重（kg）并点选 **BCS 体况评分（1–9 分）**；每个品种会按「品种 × 年龄 × 体况」生成每日热量（kcal）、干粮克数、湿粮克数、总饮水量、每日餐次、零食上限 6 项定量数据，以及该年龄的喂养/健康/行为养育重点，并自动推荐**维持 / 增重 / 减重**方案（超重时给出目标体重、减重热量与安全提醒）。
 - **可维护的品种信息库**：`data-breeds.js` 独立存放 30 个品种，每个品种固定包含「喂养方式 / 梳毛与清洁 / 健康重点 / 性格与居家」四个独立分节与「这些情况要留意」，并带结构化体重区间 `weightKg` 与参考来源；结构与引用由脚本校验。
-- **内容有出处**：内置 32 条参考来源（AAHA/AAFP、ISFM、WSAVA、ACVIM 指南，AAFCO 与国标，2025 年零食研究，品种遗传病与易感专著等），每条内容都可追溯到具体文献或权威机构；喂养热量按 AAHA 2021 营养指南的 RER/MER 公式与生命阶段系数计算，BCS 采用 WSAVA 9 分制图表与 AAHA 2021 超出比例。
+- **内容有出处**：内置 **41 条参考来源**（AAHA/AAFP、ISFM、WSAVA、ACVIM 指南，AAFCO 与国标，2025 年零食研究，品种遗传病与易感专著，ASPCA 中毒控制、Merck Veterinary Manual、Cornell Feline Health Center、PDSA 幼猫护理指南等）。**每一种内容单元**——7 个成长阶段、46 条知识库、5 篇购物攻略与 6 条选购总原则、30 个品种、7 个年龄方案、9 档 BCS、23 项毒物、12 条红旗、6 步急救——都逐条附参考来源并可点击查看原文。
+- **不胡编、不混用依据**：页脚新增「数据与计算说明」弹窗，逐项列出每个数字的出处，并明确区分「指南/论文规则」与「工具估算假设」（如干粮/湿粮热量密度、偏瘦增重系数）。无法从指南直接推出的数值不冒充指南推荐；物种差异（如葡萄、木糖醇、夏威夷果主要依据犬资料）在正文中明确标注。
 - **手机、电脑都能用**：响应式 Web 应用，支持安装到主屏幕（PWA），装好后没网也能看。
 - **零依赖、零构建**：纯 HTML + CSS + 原生 JS，改完刷新即可生效，适合长期维护和社区补充内容。
 - **数据只存在本地**：档案、待办、主题、最近搜索、紧急联系人只写入浏览器 `localStorage`，不上传任何数据。
@@ -23,6 +24,10 @@
 | ![手机端搜索结果](docs/screenshots/mobile-search.png) | ![手机端品种搜索](docs/screenshots/mobile-breed-search.png) |
 | **搜索结果（桌面）** | **选购攻略（桌面）** |
 | ![桌面端搜索结果](docs/screenshots/desktop-search.png) | ![桌面端选购攻略](docs/screenshots/desktop-shopping.png) |
+| **数据与计算说明弹窗（桌面）** | **急救页逐条附来源（桌面）** |
+| ![桌面端数据与计算说明](docs/screenshots/desktop-method.png) | ![桌面端急救页](docs/screenshots/desktop-emergency.png) |
+| **阶段页每阶段附来源（桌面）** | |
+| ![桌面端阶段页](docs/screenshots/desktop-stages.png) | |
 
 ## 功能
 
@@ -64,7 +69,9 @@
    - 12 条必须立刻就医的「红旗信号」、6 步突发情况处理流程、23 项有毒食物/植物/用品清单（按风险等级标注）。
    - 可填写常去的宠物医院与电话，自动保存在本机。
 7. **参考来源透明可查**
-   - 页脚「查看全部参考来源」弹窗列出全部 32 条文献：指南、论文、法规标准、权威机构与品种专著，带 DOI 或官方链接。
+   - 页脚「查看全部参考来源」弹窗列出全部 41 条文献：指南、论文、法规标准、权威机构与品种专著，带 DOI 或官方链接。
+   - 页脚「数据与计算说明」弹窗逐项说明：RER/MER 公式与年龄系数、BCS 超出比例、减重/增重规则、干粮/湿粮克数假设、饮水量、零食上限、营养底线、奶猫温度与喂奶频次分别来自哪条来源，以及哪些属于工具估算与内容局限。
+   - 各模块逐条展示来源：成长阶段卡片、年龄方案、毒物清单、红旗信号、急救步骤、选购总原则、搜索结果卡均带可点击的来源链接。
 8. **体验细节**
    - 自动跟随系统深浅色，也可手动切换；手机端六标签底栏导航、桌面端顶部导航。
    - 键盘可操作、有焦点样式、支持 `prefers-reduced-motion`。
@@ -113,7 +120,7 @@ cat-age-guide/
 ├── index.html              页面骨架（搜索 / 品种 / 状况 / 购物 / 阶段 / 急救 六个标签页 + 两个弹窗）
 ├── styles.css              全部样式（含深浅色主题与响应式）
 ├── app.js                  交互逻辑：搜索索引与匹配、品种与卡片渲染、筛选、阶段与档案、主题、PWA 注册
-├── data.js                 核心数据：22 条参考来源、7 个阶段、8 个分类、46 条知识库、毒物/急救
+├── data.js                 核心数据：31 条参考来源、7 个阶段、8 个分类、46 条知识库、毒物/红旗/急救
 ├── data-shop.js            购物攻略数据：6 条总原则 + 5 篇攻略
 ├── data-breeds.js          品种养护数据：10 条品种专题来源 + 30 个品种的独立养护说明 + 定量喂养基底 + 7 档年龄方案 + BCS 9 分制
 ├── manifest.webmanifest    PWA 清单
@@ -131,7 +138,8 @@ cat-age-guide/
 
 所有文案都在 `data.js`、`data-shop.js` 与 `data-breeds.js` 里，不需要改逻辑代码：
 
-- **新增参考来源**：在 `data.js` 或 `data-breeds.js` 的 `references` 里追加 `{ id, label, detail, url }`，`label` 尽量短（会作为来源 chip 显示），`detail` 写完整引用信息。
+- **数据完整性硬性校验**：`scripts/validate-data.js` 要求每个阶段、每条知识库、每篇攻略、每个选购总原则、每个品种、每个年龄方案、每档 BCS、每项毒物、每条红旗、每步急救都带 `refs`，且来源 id 必须存在、所有来源必须被引用；缺引用或引用未知 id 会直接校验失败。
+- **新增参考来源**：在 `data.js` 或 `data-breeds.js` 的 `references` 里追加 `{ id, label, detail, url }`，`label` 尽量短（会作为来源 chip 显示），`detail` 写完整引用信息；请先核对 DOI/官方页面确实存在且内容支持对应表述。
 - **新增状况 / 养育条目**：在 `data.js` 的 `library` 里追加对象：
   `{ id, kind: 'symptom' | 'care', cat, title, aliases, tags, summary, steps, vet, prevent, refs }`。
   `id` 唯一；`cat` 取 `digestive / urinary / respiratory / skin / oral / behavior / daily / emergency`；`aliases` 决定用户用口语搜索时能否命中（如「猫吐了」「吐黄水」），尽量多写；`refs` 填参考来源 id。
@@ -162,7 +170,7 @@ node --check data.js && node --check data-shop.js && node --check data-breeds.js
 node scripts/make-icons.js
 ```
 
-> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v6`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
+> 发布新版本时，把 `sw.js` 顶部的 `CACHE` 版本号（当前 `cat-age-guide-v7`）加一，旧缓存会在用户下次访问时自动清理。修改了被缓存的文件（HTML/CSS/JS/数据）时也要同步加一。
 
 ### 本地存储结构
 
@@ -182,7 +190,7 @@ node scripts/make-icons.js
 
 ## 内容来源与免责声明
 
-内置的 32 条参考来源（完整列表见应用页脚「查看全部参考来源」）。
+内置的 **41 条**参考来源（完整列表见应用页脚「查看全部参考来源」；核对日期 2026-12-18）。
 
 **通用养护与疾病管理（22 条）**
 
@@ -193,10 +201,16 @@ node scripts/make-icons.js
 - **行为学小知识**：Todd 猫薄荷反应遗传学研究（J Hered, 1962）。
 - **权威机构参考**：ASPCA Animal Poison Control；Merck Veterinary Manual；Cornell Feline Health Center。
 
-**品种专题与定量喂养（10 条）**
+**品种专题、定量喂养与安全资料（19 条）**
 
-- **能量与喂量计算**：2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats（RER = 70 × 体重^0.75，MER = RER × 生命阶段系数；猫：绝育成猫 1.2–1.4、未绝育 1.4–1.6、不活跃/易胖 1.0、减重 0.8、生长 <4 月龄 3.0 / ≥4 月龄 2.0；BCS 6/7/8/9 约超出理想体重 10%/20%/30%/40%）。
+- **能量与喂量计算**：2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats（Box 1：RER = 70 × 体重^0.75，MER = RER × 生命阶段系数；猫：绝育成猫 1.2–1.4、未绝育 1.4–1.6、不活跃/易胖 1.0、减重 0.8、生长 <4 月龄 3.0 / ≥4 月龄 2.0）。
+- **BCS 与超重比例**：AAHA 2021 Table 2（9 分制 BCS 4–5 理想；BCS 6/7/8/9 分别约超出理想体重 10%/20%/30%/40%）。
 - **体况评分**：WSAVA Body Condition Score — Cat（9 分制图表：1 极度消瘦、5 理想、9 重度肥胖；肋骨触感、俯视腰线与侧视腹部上收）。
+- **减重速度与风险**：AAHA《Feline Fitness: How to Help Your Cat Lose Weight》（2024）：猫每周减重不应超过体重的 1%–2%，减重过快可诱发肝脂肪变性（hepatic lipidosis）。
+- **新生幼猫护理**：Merck Veterinary Manual《Environmental Warmth Required for Neonatal Dogs and Cats》（第 1 周 28.9–31.7℃、第 2–3 周约 26.7℃、第 4 周 20.6–23.9℃）；PDSA《Hand Rearing Kittens》（0–2 周约每 2 小时喂一次、3 周每 3 小时、4 周起引入幼猫粮、6–7 周完成断奶）。
+- **饮水**：Merck Veterinary Manual《Nutritional Requirements of Small Animals》（正常总水分摄入约 44–66 ml/kg·日，含食物水分）。
+- **毒物与急救**：ASPCA Poison Control《People Foods to Avoid Feeding Your Pets》《Toxic and Non-Toxic Plants》《The Essentials of Essential Oils Around Pets》。
+- **品种过敏原**：Sartore 等 Polymorphism Analysis of Ch1 and Ch2 Genes in the Siberian Cat（Vet Sci, 2017）。
 - **心肌病**：ACVIM 猫心肌病分类、诊断与管理共识（J Vet Intern Med, 2020，doi:10.1111/jvim.15745）。
 - **品种遗传筛查**：Lyons LA. Genetic testing: practical dos and don'ts for cats（J Feline Med Surg, 2024，doi:10.1177/1098612X241303603）。
 - **多囊肾**：Schirrer 等 Feline Polycystic Kidney Disease: An Update（Vet Sci, 2021，doi:10.3390/vetsci8110269）。
@@ -205,4 +219,6 @@ node scripts/make-icons.js
 - **品种疾病易感**：Gough、Thomas、O'Neill《Breed Predispositions to Disease in Dogs and Cats》第 3 版（Wiley-Blackwell, 2018）。
 - **品种特征资料**：CFA Recognized Breeds 品种名录。
 
-**免责声明**：本项目内容仅供一般养护与选购参考，不能替代执业兽医的诊断与治疗。品种易感疾病只是概率提示，不代表每只猫都会发病；喂养计算中的 RER/MER、克数与饮水量是基于品种体重区间或输入体重的估算起点，需按包装代谢能与体况评分（BCS 5/9）每 2–4 周校准，不是给每只猫的处方。BCS 需要实际触摸肋骨与观察腰线判断，本工具的家庭自评不能替代兽医面诊；BCS 偏离理想、肌肉流失、患病、妊娠、哺乳或减重猫的饮食、用药与治疗请以执业兽医面诊意见为准。链接指向 DOI 或官方页面，部分文献需通过机构数据库访问。
+**工具假设与指南规则的区分**：干粮 3600–4200 kcal/kg、湿粮 80–100 kcal/100g、饮水 50–60 ml/kg·日 为便于换算的示例/常用估算区间；偏瘦增重热量按标准维持热量 × 1.1–1.2 为工具保守估算，**不是 AAHA 指南系数**；以上均在「数据与计算说明」弹窗中明确标注，实际喂量必须以包装标示的代谢能（ME）与兽医建议为准。
+
+**免责声明**：本项目内容仅供一般养护与选购参考，不能替代执业兽医的诊断与治疗。品种易感疾病只是概率提示，不代表每只猫都会发病；喂养计算中的 RER/MER、克数与饮水量是基于品种体重区间或输入体重的估算起点，需按包装代谢能与体况评分（BCS 5/9）每 2–4 周校准，不是给每只猫的处方。BCS 需要实际触摸肋骨与观察腰线判断，本工具的家庭自评不能替代兽医面诊；BCS 偏离理想、肌肉流失、患病、妊娠、哺乳或减重猫的饮食、用药与治疗请以执业兽医面诊意见为准。链接指向 DOI 或官方页面，部分文献需通过机构数据库访问；如发现来源链接失效或表述与原文不符，请提 Issue 更正。

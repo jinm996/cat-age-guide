@@ -610,6 +610,64 @@
     }
   }
 
+  /* ---------- 数据与计算说明 ---------- */
+  function methodHtml() {
+    var a = FEED.assumptions || {};
+    var rows = [
+      ['年龄与能量需求', 'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（AAHA 2021：<4 月龄生长 3.0；≥4 月龄生长 2.0；绝育成猫 1.2–1.4；不活跃/易胖 1.0；未绝育 1.4–1.6；7 岁以上按 1.0–1.4 并结合体况）。', ['r-aaha-2021']],
+      ['品种体重区间', '未填当前体重时，成猫/成熟/老年使用品种成年典型体重范围估算；生长期（2–12 月龄）与 BCS 偏离理想时必须填写实际体重。品种体重范围来自品种通用资料，个体可能存在差异。', ['r-cfa', 'r-breed-book-2018']],
+      ['BCS 体况评分', '9 分制：1 极度消瘦、4–5 理想、6 略超重、7 超重、8 肥胖、9 重度肥胖。描述依据 WSAVA 猫 BCS 图表，需要触摸肋骨、俯看腰线与侧看腹部上收综合判断，不能仅凭体重或照片确定。', ['r-wsava-bcs']],
+      ['超重比例与目标体重', 'BCS 6/7/8/9 分别按超出理想体重约 10%/20%/30%/40% 计；目标体重 = 当前体重 ÷（1 + 超出比例）。该换算是基于体脂比例的群体估算，不是对个体的精确测量。', ['r-aaha-bcs']],
+      ['减重热量与速度', '减重起始热量 = 0.8 × RER(目标体重)；AAHA 建议猫每周减重不超过体重的 1%–2%，本工具提示文案保守按每周 ≤1%。减重过快可诱发肝脂肪变性，肥胖猫应在兽医指导下进行并筛查共病。', ['r-aaha-bcs', 'r-aaha-weightloss']],
+      ['增重/恢复期热量', a.gain || '偏瘦增重为工具估算。', ['r-wsava-nutrition']],
+      ['干粮/湿粮克数', a.dryKcal || '干粮与湿粮热量密度为示例范围，实际以包装标示 ME 为准。', ['r-wsava-nutrition', 'r-moa-2018']],
+      ['饮水量', a.water || '饮水为估算区间，含食物水分。', ['r-merck-water']],
+      ['零食上限', a.treats || '零食不超过每日热量 10%。', ['r-wsava-treats', 'r-treats-2025']],
+      ['营养底线', '干物质基础：幼猫粗蛋白 ≥30%、成猫 ≥26%；粗脂肪 ≥9%；牛磺酸干粮 ≥0.10%、罐头 ≥0.20%（AAFCO 猫粮营养轮廓；国内全价猫粮见 GB/T 31217-2014）。', ['r-aafco', 'r-gb-2014']],
+      ['奶猫温度与喂奶', '出生后 7–10 天窝温 29–32℃，随后 4–6 周逐渐降至室温；0–2 周约每 2 小时喂一次（含夜间），3 周每 3 小时，4 周起引入湿软幼猫粮，6–7 周完成断奶。具体按奶粉包装说明与兽医建议执行。', ['r-merck-neonatal', 'r-pdsa-kittens']],
+      ['症状、毒物与急救', '症状与急救建议综合 Merck Veterinary Manual、Cornell Feline Health Center 与 ASPCA 中毒控制资料；毒物清单依据 ASPCA 有害食物、有毒植物与精油资料。葡萄、木糖醇、夏威夷果等主要依据犬资料的条目已在正文注明物种差异。', ['r-aspca-foods', 'r-aspca-plants', 'r-aspca-oils', 'r-merck', 'r-cornell']]
+    ];
+    var html = '<div class="method-intro">' +
+      '<p>本工具把「指南或论文明确给出的规则」与「为了换算克数而设定的工具假设」分开标注。凡属工具估算的数值都会在卡片中写明，不冒充指南推荐；所有临床判断均需以执业兽医面诊为准。</p>' +
+      '<p>参考来源核对日期：2026-12-18。每条来源均给出 DOI、官方页面或机构资料链接；如果发现链接失效或内容有误，欢迎在仓库提 Issue 更正。</p>' +
+      '</div>' +
+      '<div class="method-table-wrap"><table class="method-table">' +
+      '<thead><tr><th>项目</th><th>规则或取值</th><th>依据</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td><strong>' + escapeHtml(r[0]) + '</strong></td><td>' + escapeHtml(r[1]) + '</td><td>' + refsHtml(r[2]).replace('class="refs"', 'class="refs refs-inline"') + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+      '<div class="method-limits"><h3>必须了解的局限</h3><ul class="bullets">' +
+      '<li>RER/MER、BCS 换算与克数均为健康猫的估算起点，不代表个体的精确需求；需按体况评分（BCS 5/9）、体重趋势与包装 ME 每 2–4 周校准。</li>' +
+      '<li>BCS 必须通过触摸与观察由人评估（或由兽医确认），本工具不能仅凭体重自动推断 BCS；不确定时请先按 5/9 暂估并咨询兽医。</li>' +
+      '<li>患病、妊娠、哺乳、术后、幼猫生长异常或正在减重的猫，饮食与热量必须由兽医个体化制定；请勿用本工具替代诊疗。</li>' +
+      '<li>品种易感疾病只是群体概率提示，不代表每只猫都会发病；品种资料无法替代基因检测、体检与兽医诊断。</li>' +
+      '</ul></div>';
+    return html;
+  }
+
+  function openMethodDialog() {
+    var body = $('#methodBody');
+    if (body) body.innerHTML = methodHtml();
+    var dlg = $('#methodDialog');
+    if (!dlg) return;
+    if (dlg.showModal) {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+  }
+
+  function closeMethodDialog() {
+    var dlg = $('#methodDialog');
+    if (!dlg) return;
+    if (dlg.close) {
+      if (dlg.open) dlg.close();
+    } else {
+      dlg.removeAttribute('open');
+    }
+  }
+
   /* ============================================================
    * 导航
    * ============================================================ */
@@ -914,6 +972,7 @@
       '</summary>' +
       '<div class="entry-body">' +
         '<p class="entry-lead">' + highlight(t.note, terms) + '</p>' +
+        refsHtml(t.refs) +
         '<div class="result-actions"><button class="btn ghost small" type="button" data-tab="emergency">打开急救与禁忌清单</button></div>' +
       '</div>' +
     '</details>';
@@ -930,6 +989,7 @@
       '</summary>' +
       '<div class="entry-body">' +
         '<p class="entry-lead">' + highlight(f.desc, terms) + '</p>' +
+        refsHtml(f.refs) +
         '<div class="result-actions"><button class="btn ghost small" type="button" data-tab="emergency">打开急救页 · 处理步骤与联系卡</button></div>' +
       '</div>' +
     '</details>';
@@ -946,6 +1006,7 @@
       '</summary>' +
       '<div class="entry-body">' +
         '<p class="entry-lead">' + highlight(s.text, terms) + '</p>' +
+        refsHtml(s.refs) +
         '<div class="result-actions"><button class="btn ghost small" type="button" data-tab="emergency">打开急救页</button></div>' +
       '</div>' +
     '</details>';
@@ -963,6 +1024,7 @@
       '</summary>' +
       '<div class="entry-body">' +
         '<p class="entry-lead">' + highlight(s.intro, terms) + '</p>' +
+        refsHtml(s.refs) +
         '<div class="result-actions"><button class="btn ghost small" type="button" data-open-stage="' + s.id + '">查看该阶段照护要点与待办' + icon('chevron', 14) + '</button></div>' +
       '</div>' +
     '</details>';
@@ -1041,7 +1103,7 @@
       var f = plan.factor || [1.2, 1.4];
       var lo = rerKcal(weight) * f[0] * 1.1;
       var hi = rerKcal(weight) * f[1] * 1.2;
-      return '推荐增重/恢复方案：约 ' + Math.round(lo) + '–' + Math.round(hi) + ' kcal/日（标准热量 × 1.1–1.2）';
+      return '推荐增重/恢复方案：约 ' + Math.round(lo) + '–' + Math.round(hi) + ' kcal/日（本工具按标准热量 × 1.1–1.2 估算，需先由兽医排查病因）';
     }
     return '推荐维持方案：按当前年龄系数喂量，每 2–4 周复评';
   }
@@ -1143,11 +1205,11 @@
       modeClass = 'loss';
       modeLabel = '推荐减重方案';
       if (bcs >= 8) {
-        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：按 AAHA 2021 估算超出理想体重约 ' + Math.round(excess * 100) + '%，目标体重约 ' + fmtKg(targetWeight) + ' kg。肥胖猫请勿自行断食或快速节食（可能诱发脂肪肝），建议尽快在兽医指导下使用减重处方粮，并筛查糖尿病、关节与心脏问题；减重速度每周不超过体重的 1%。';
+        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：按 AAHA 2021 估算超出理想体重约 ' + Math.round(excess * 100) + '%，目标体重约 ' + fmtKg(targetWeight) + ' kg。肥胖猫请勿自行断食或快速节食（可能诱发脂肪肝），建议尽快在兽医指导下使用减重处方粮，并筛查糖尿病、关节与心脏问题；AAHA 建议猫每周减重不超过体重的 1%–2%，本工具保守按每周 ≤1% 提示。';
       } else {
-        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：按 AAHA 2021 估算超出理想体重约 ' + Math.round(excess * 100) + '%，目标体重约 ' + fmtKg(targetWeight) + ' kg。按 0.8 × RER(目标体重) 作为减重起始热量，少量多餐、减少零食与自由采食；不建议只把维持粮减半（易缺乏维生素与矿物质），优先兽医推荐的减重配方；每周固定称重，减重速度不超过每周体重的 1%。';
+        advice = 'BCS ' + bcs + '/9（' + (lv ? lv.label : '') + '）：按 AAHA 2021 估算超出理想体重约 ' + Math.round(excess * 100) + '%，目标体重约 ' + fmtKg(targetWeight) + ' kg。按 0.8 × RER(目标体重) 作为减重起始热量，少量多餐、减少零食与自由采食；不建议只把维持粮减半（易缺乏维生素与矿物质），优先兽医推荐的减重配方；每周固定称重，AAHA 建议猫每周减重不超过体重的 1%–2%，本工具保守按每周 ≤1% 提示，具体以兽医方案为准。';
       }
-      formulaExtra = '目标体重 = 当前体重 ÷ (1 + 超出比例)，BCS 6/7/8/9 分别按超出理想体重 10%/20%/30%/40% 计（AAHA 2021 Table 2）；减重热量按 0.8 × RER(目标体重) 估算，需兽医复核。';
+      formulaExtra = '目标体重 = 当前体重 ÷ (1 + 超出比例)，BCS 6/7/8/9 分别按超出理想体重 10%/20%/30%/40% 计（AAHA 2021 Table 2）；减重热量按 0.8 × RER(目标体重) 估算，需兽医复核。AAHA 建议猫每周减重不超过体重的 1%–2%。';
     } else if (bcsMode === 'gain') {
       kcalLo = rerKcal(wLo) * f[0] * 1.1;
       kcalHi = rerKcal(wHi) * f[1] * 1.2;
@@ -1159,7 +1221,7 @@
       } else {
         advice = 'BCS 3/9（偏瘦）：先排查换粮、寄生虫、应激或潜在疾病；无明确病因时可在标准热量上增加约 10–20%，少量多餐，每周称重，目标回到 BCS 4–5。';
       }
-      formulaExtra = '增重/恢复期热量按标准年龄系数 × 1.1–1.2 估算（需兽医确认并先排查消瘦原因）；目标体重由兽医结合体况与肌肉状况评估。';
+      formulaExtra = '增重/恢复期热量 = 标准维持热量 × 1.1–1.2，属本工具的保守估算（并非 AAHA 生命阶段系数）；必须先由兽医排查消瘦原因并确认方案，目标体重由兽医结合体况与肌肉状况评估。';
     } else {
       kcalLo = rerKcal(wLo) * f[0];
       kcalHi = rerKcal(wHi) * f[1];
@@ -1215,7 +1277,7 @@
       {
         label: '总饮水',
         value: numRange(waterLo, waterHi, 'ml/日', 5),
-        sub: water[0] + '–' + water[1] + ' ml/kg·日，含食物水分' + (bcsMode === 'loss' ? '（按当前体重）' : '')
+        sub: water[0] + '–' + water[1] + ' ml/kg·日，含食物水分（Merck 参考 44–66 ml/kg）' + (bcsMode === 'loss' ? '；按当前体重' : '')
       },
       {
         label: '每日餐次',
@@ -1245,6 +1307,17 @@
       standards: '营养底线（干物质基础）：幼猫粗蛋白 ' + ((FEED.proteinDm || {}).growth || '≥30%') + '、成猫 ' + ((FEED.proteinDm || {}).adult || '≥26%') + '；粗脂肪 ' + (FEED.fatDm || '≥9%') + '；牛磺酸 ' + (FEED.taurineDm || '干粮 ≥0.10%，罐头 ≥0.20%') + '。'
         + (bcsMode === 'loss' ? ' 减重期建议使用兽医推荐的减重处方粮/配方，保证蛋白与微量营养素。' : '')
     };
+  }
+
+  function mergeRefs() {
+    var out = [];
+    for (var i = 0; i < arguments.length; i++) {
+      var arr = arguments[i] || [];
+      for (var j = 0; j < arr.length; j++) {
+        if (out.indexOf(arr[j]) === -1) out.push(arr[j]);
+      }
+    }
+    return out;
   }
 
   function feedingPlanHtml(breed, terms) {
@@ -1277,6 +1350,7 @@
         '<span class="plan-basis">' + escapeHtml(calc.basisLabel) + '</span>' +
       '</div>' +
       adviceHtml +
+      (plan.intro ? '<p class="age-intro">' + hl(plan.intro) + '</p>' : '') +
       '<div class="feed-grid">' + tiles + '</div>' +
       (calc.note ? '<p class="feed-note">' + escapeHtml(calc.note) + '</p>' : '') +
       '<p class="feed-formula">' + escapeHtml(calc.formula) + '</p>' +
@@ -1285,7 +1359,7 @@
         '<h4>' + icon('paw', 15) + '这个年龄的养育重点</h4>' +
         '<ul class="bullets">' + (plan.focus || []).map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul>' +
       '</div>' +
-      refsHtml(FEED.refs) +
+      refsHtml(mergeRefs(FEED.refs, plan.refs, plan.milk ? [] : (BCS.refs || []))) +
     '</section>';
     return html;
   }
@@ -1600,7 +1674,8 @@
       '<ol class="principles-list">' + (p.items || []).map(function (it, i) {
         return '<li><span class="principle-num">' + (i + 1) + '</span>' +
           '<div><strong>' + escapeHtml(it.title) + '</strong><p>' + escapeHtml(it.text) + '</p></div></li>';
-      }).join('') + '</ol>';
+      }).join('') + '</ol>' +
+      refsHtml(p.refs);
   }
 
   function renderShopNav() {
@@ -1774,7 +1849,8 @@
   function stageBodyHtml(stage) {
     return '<p class="stage-intro">' + escapeHtml(stage.intro) + '</p>' +
       '<div class="section-grid">' + stage.sections.map(sectionHtml).join('') + '</div>' +
-      checklistHtml(stage);
+      checklistHtml(stage) +
+      refsHtml(stage.refs);
   }
 
   function renderCurrentStage() {
@@ -2098,14 +2174,17 @@
     $('#redFlags').innerHTML = DATA.redFlags.map(function (f) {
       return '<div class="card flag-card">' +
         '<span class="flag-dot" aria-hidden="true"></span>' +
-        '<div><h3>' + escapeHtml(f.title) + '</h3><p>' + escapeHtml(f.desc) + '</p></div>' +
+        '<div><h3>' + escapeHtml(f.title) + '</h3><p>' + escapeHtml(f.desc) + '</p>' + refsHtml(f.refs) + '</div>' +
       '</div>';
     }).join('');
 
     $('#emergencySteps').innerHTML = DATA.emergencySteps.map(function (s, i) {
       return '<li><span class="step-num">' + (i + 1) + '</span>' +
-        '<div><h3>' + escapeHtml(s.title) + '</h3><p>' + escapeHtml(s.text) + '</p></div></li>';
+        '<div><h3>' + escapeHtml(s.title) + '</h3><p>' + escapeHtml(s.text) + '</p>' + refsHtml(s.refs) + '</div></li>';
     }).join('');
+
+    var eRefs = $('#emergencyRefs');
+    if (eRefs) eRefs.innerHTML = refsHtml(DATA.emergencyRefs || []);
 
     renderToxicChips();
     renderToxicList();
@@ -2131,6 +2210,7 @@
         '<div class="toxic-top"><strong>' + escapeHtml(t.name) + '</strong>' +
           '<span class="level-pill lvl-' + t.level + '">' + (LEVEL_TEXT[t.level] || '留意') + '</span></div>' +
         '<p>' + escapeHtml(t.note) + '</p>' +
+        refsHtml(t.refs) +
       '</div>';
     }).join('');
   }
@@ -2330,6 +2410,18 @@
         return;
       }
 
+      el = e.target.closest('#methodOpenBtn');
+      if (el) {
+        openMethodDialog();
+        return;
+      }
+
+      el = e.target.closest('#methodDialogClose');
+      if (el) {
+        closeMethodDialog();
+        return;
+      }
+
       el = e.target.closest('#ageChips .chip');
       if (el) {
         syncAgeUI(Number(el.dataset.months));
@@ -2469,6 +2561,12 @@
     $('#refsDialog').addEventListener('click', function (e) {
       if (e.target === this) closeRefsDialog();
     });
+    var methodDlg = $('#methodDialog');
+    if (methodDlg) {
+      methodDlg.addEventListener('click', function (e) {
+        if (e.target === this) closeMethodDialog();
+      });
+    }
 
     // 深浅色切换
     $('#themeToggle').addEventListener('click', function () {

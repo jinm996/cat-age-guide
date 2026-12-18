@@ -73,8 +73,9 @@ window.CAT_DATA = {
     {
       id: 'r-iris',
       label: 'IRIS 慢性肾病分期与治疗建议',
-      detail: 'International Renal Interest Society. IRIS Staging of CKD & Treatment Recommendations for CKD in Cats.',
-      url: 'https://iris-kidney.com/guidelines'
+      detail:
+        'International Renal Interest Society. IRIS Guidelines：IRIS Staging of CKD（2026 修订版）与 IRIS Treatment Recommendations for CKD in Cats（2026 修订版）.',
+      url: 'https://www.iris-kidney.com/iris-guidelines-1'
     },
     {
       id: 'r-dental-2020',
@@ -97,7 +98,8 @@ window.CAT_DATA = {
     {
       id: 'r-uo-2022',
       label: '猫尿道梗阻临床研究（2022）',
-      detail: 'Sampaio KdO, Silva-Junior VA, Sousa-Filho RP, et al. Neutering is not associated with early-onset urethral obstruction in cats. J Feline Med Surg. 2022;24(12):e611–e617. doi:10.1177/1098612X221128781（文中指出尿道梗阻为内科急症）',
+      detail:
+        'Sampaio KdO, Silva-Junior VA, Sousa-Filho RP, et al. Neutering is not associated with early-onset urethral obstruction in cats. J Feline Med Surg. 2022;24(12):e611–e617. doi:10.1177/1098612X221128781（84 只尿道梗阻公猫的临床与病理研究；记录的主要症状包括排尿困难、血尿、尿频）',
       url: 'https://doi.org/10.1177/1098612X221128781'
     },
     {
@@ -146,6 +148,69 @@ window.CAT_DATA = {
       label: 'Cornell Feline Health Center（康奈尔猫科健康中心）',
       detail: 'Cornell University College of Veterinary Medicine, Cornell Feline Health Center：面向兽医与养猫者的猫科健康专题资料.',
       url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center'
+    },
+    {
+      id: 'r-aaha-bcs',
+      label: '2021 AAHA 犬猫 BCS 与体重关系表（Table 2）',
+      detail:
+        'American Animal Hospital Association. Summary of BCS Scales and Their Relationship with BF and BW（2021 AAHA Nutrition and Weight Management Guidelines, Table 2）：9 分制 BCS 4–5 理想；BCS 6/7/8/9 分别约超出理想体重 10%/20%/30%/40%.',
+      url: 'https://www.aaha.org/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_table2.pdf'
+    },
+    {
+      id: 'r-aaha-weightloss',
+      label: 'AAHA 猫安全减重指南（Feline Fitness，2024）',
+      detail:
+        'American Animal Health Association. Feline Fitness: How to Help Your Cat Lose Weight. 2024. 指出猫每周减重不应超过体重的 1%–2%，减重过快可诱发肝脂肪变性（hepatic lipidosis），减重计划应先由兽医评估并定期复核.',
+      url: 'https://www.aaha.org/?p=26576'
+    },
+    {
+      id: 'r-merck-neonatal',
+      label: 'Merck Veterinary Manual：新生犬猫环境温度表',
+      detail:
+        'Merck Veterinary Manual. Environmental Warmth Required for Neonatal Dogs and Cats（第 1 周 28.9–31.7℃；第 2–3 周约 26.7℃；第 4 周 20.6–23.9℃；第 5 周约 20.6℃）.',
+      url: 'https://www.merckvetmanual.com/multimedia/table/environmental-warmth-required-for-neonatal-dogs-and-cats'
+    },
+    {
+      id: 'r-pdsa-kittens',
+      label: 'PDSA 新生幼猫人工喂养指南（Hand Rearing Kittens）',
+      detail:
+        'People\'s Dispensary for Sick Animals. Hand Rearing Kittens（PetWise Pet Health Hub）：出生后 7–10 天环境温度 29–32℃，随后 4–6 周逐渐降至室温；0–2 周约每 2 小时喂一次（含夜间），3 周每 3 小时，4 周起引入湿软幼猫粮，6–7 周完成断奶.',
+      url: 'https://www.pdsa.org.uk/media/10728/phh_cat_o_hand-rearing-kittens.pdf'
+    },
+    {
+      id: 'r-merck-water',
+      label: 'Merck Veterinary Manual：小动物营养需要（饮水量）',
+      detail:
+        'Merck Veterinary Manual. Nutritional Requirements of Small Animals（在适宜温度环境下，多数哺乳动物每日总水分需要约 44–66 ml/kg；湿粮约含 60–87% 以上水分，干粮约 3–11%）.',
+      url: 'https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals'
+    },
+    {
+      id: 'r-aspca-foods',
+      label: 'ASPCA：对宠物有害的人类食物清单',
+      detail:
+        'ASPCA Animal Poison Control. People Foods to Avoid Feeding Your Pets（含酒精、生面团、巧克力/咖啡因、葡萄干、洋葱大蒜、木糖醇、高盐食物、生肉生蛋等；猫对洋葱大蒜更敏感）.',
+      url: 'https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets'
+    },
+    {
+      id: 'r-aspca-plants',
+      label: 'ASPCA：对宠物有毒与无毒植物数据库',
+      detail:
+        'ASPCA Animal Poison Control. Toxic and Non-Toxic Plants（可按猫/犬与植物名称查询毒性；百合对猫可致严重肾损伤）.',
+      url: 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants'
+    },
+    {
+      id: 'r-aspca-oils',
+      label: 'ASPCA：宠物周围使用精油的安全提示',
+      detail:
+        'ASPCA. The Essentials of Essential Oils Around Pets（浓缩精油可经皮肤、口腔吸收，可能引起步态不稳、精神沉郁、低体温、呕吐腹泻；不建议直接涂抹于宠物，扩香应放在宠物无法接触的区域）.',
+      url: 'https://www.aspca.org/news/essentials-essential-oils-around-pets'
+    },
+    {
+      id: 'r-siberian-allergen',
+      label: '西伯利亚猫 Fel d 1 过敏原基因多态性研究（2017）',
+      detail:
+        'Sartore S, Landoni E, Maione S, et al. Polymorphism Analysis of Ch1 and Ch2 Genes in the Siberian Cat. Vet Sci. 2017;4(4):63. doi:10.3390/vetsci4040063（西伯利亚猫被部分繁育者认为致敏性较低；该研究分析其 Fel d 1 基因多态性，指出是否与更低致敏性相关仍需进一步研究）.',
+      url: 'https://doi.org/10.3390/vetsci4040063'
     }
   ],
 
@@ -159,6 +224,7 @@ window.CAT_DATA = {
       min: 0,
       max: 2,
       aa: '幼猫期 Kitten',
+      refs: ['r-vax-2020', 'r-pdsa-kittens', 'r-merck-neonatal', 'r-wsava-nutrition'],
       tagline: '最脆弱的前八周，保暖和喂奶决定一切。',
       intro:
         '出生到断奶前，小猫的体温调节、排便和免疫力都依赖照顾者。这个阶段变化以天计算，体重是最直观的健康指标。',
@@ -167,9 +233,9 @@ window.CAT_DATA = {
           icon: 'bowl',
           title: '喂养',
           items: [
-            '0–4 周以母乳或幼猫专用羊奶粉为主，每 2–4 小时喂一次，按体重定时定量；不要喂牛奶，乳糖不耐会引发腹泻。',
-            '冲奶温度约 38℃，现配现喂；没喝完的奶不要留到下一顿。',
-            '4 周龄左右开始离乳：用羊奶把幼猫奶糕或慕斯罐泡软，从少量开始，8 周龄左右完成断奶。',
+            '0–4 周以母乳或幼猫专用羊奶粉为主：0–2 周约每 2 小时喂一次（含夜间），3 周后可每 3–4 小时，按体重与奶粉包装说明调整；不要喂牛奶，乳糖不耐会引发腹泻。',
+            '冲奶温度约 38℃（温热不烫手），现配现喂；没喝完的奶不要留到下一顿。',
+            '4 周龄起用羊奶把幼猫奶糕或慕斯罐泡软、逐步引入离乳食物，6–7 周逐步完成断奶。',
             '喂完竖抱轻拍排气，观察肚子：微微圆润正常，胀得发硬要减少单次喂量。'
           ]
         },
@@ -177,7 +243,7 @@ window.CAT_DATA = {
           icon: 'heart',
           title: '保暖与卫生',
           items: [
-            '3 周龄前无法自主调温：第一周环境保持 29–32℃，之后每周降 2–3℃，最终接近 24℃。用加热垫加毛巾，并留出可以爬开的凉区。',
+            '3 周龄前无法自主调温：第一周环境保持 29–32℃，第 2–3 周约 27℃，第 4 周起逐步接近室温（约 21–24℃）。用加热垫加毛巾，并留出可以爬开的凉区。',
             '每 2–3 小时看一眼：蜷成团发抖、耳朵和脚掌冰凉是受凉信号。',
             '3–4 周龄前不会自己排便，每次喂奶后用温湿棉签轻擦肛门，刺激排尿排便。',
             '疫苗完成前尽量不洗澡，脏了用温热湿巾局部擦净并及时吹干。'
@@ -188,7 +254,7 @@ window.CAT_DATA = {
           title: '健康与疫苗',
           items: [
             '从第 1 周起每天同一时间称体重：正常应逐日增加，连续 2 天不增或下降要尽快就医。',
-            '2 周龄起可做第一次体内驱虫，选幼猫可用规格，之后按月进行，具体听兽医。',
+            '2 周龄起可咨询兽医开始首次体内驱虫，选幼猫可用规格，之后按兽医计划进行。',
             '6–8 周龄接种第一针核心疫苗（猫三联，预防猫瘟、猫鼻支、猫杯状）。',
             '拒奶、腹泻、呕吐、体温偏低、精神沉郁：幼猫脱水极快，当天就要就医，不要拖到第二天。'
           ]
@@ -205,11 +271,11 @@ window.CAT_DATA = {
       ],
       checklist: [
         { id: 'nb-1', text: '备好保温设施（加热垫 + 毛巾）与幼猫羊奶粉、奶瓶' },
-        { id: 'nb-2', text: '每 2–4 小时喂奶，喂完刺激排便' },
+        { id: 'nb-2', text: '0–2 周约每 2 小时喂奶（含夜间），3 周后每 3–4 小时，喂完刺激排便' },
         { id: 'nb-3', text: '每天固定时间称重并记录' },
         { id: 'nb-4', text: '2 周龄进行首次体内驱虫' },
         { id: 'nb-5', text: '6–8 周龄接种第一针猫三联' },
-        { id: 'nb-6', text: '8 周龄左右完成断奶，学会用猫砂盆' }
+        { id: 'nb-6', text: '4 周龄起引入离乳食物，6–7 周逐步完成断奶，学会用猫砂盆' }
       ]
     },
     {
@@ -220,6 +286,7 @@ window.CAT_DATA = {
       min: 2,
       max: 4,
       aa: '幼猫期 Kitten',
+      refs: ['r-vax-2020', 'r-life-2021', 'r-behavior-2015', 'r-wsava-nutrition'],
       tagline: '疫苗连打三针，也是社会化的黄金窗口。',
       intro:
         '这段时期的重点只有两件：把核心疫苗打齐，把该见的世界见够。2–7 周龄是社会化的黄金期，4 月龄后接受新事物的速度会明显下降。',
@@ -282,6 +349,7 @@ window.CAT_DATA = {
       min: 4,
       max: 6,
       aa: '幼猫期 Kitten',
+      refs: ['r-life-2021', 'r-vax-2020', 'r-dental-2020', 'r-behavior-2015'],
       tagline: '乳牙换成恒牙，绝育也提上日程。',
       intro:
         '4 月龄起乳牙逐渐脱落、恒牙长出，6 月龄左右 30 颗恒牙基本出齐。牙龈红肿、爱咬东西、偶尔食欲下降属于常见现象，同时这一阶段也迎来绝育的常见窗口。',
@@ -341,6 +409,7 @@ window.CAT_DATA = {
       min: 6,
       max: 12,
       aa: '幼猫期 Kitten',
+      refs: ['r-life-2021', 'r-vax-2020', 'r-behavior-2015', 'r-wsava-nutrition'],
       tagline: '体型接近成年，精力旺盛，规矩要立住。',
       intro:
         '6 月龄后猫咪体型已接近成年，但心理上仍处于青少年期：精力旺、好奇心强、爱测试边界。绝育、行为习惯和口腔护理都在这一年定型。',
@@ -360,7 +429,7 @@ window.CAT_DATA = {
           title: '喂养',
           items: [
             '6 月龄后可逐步换成青年猫或全期猫粮，每天 2–3 顿定时定量。',
-            '绝育后能量需求下降约 20–30%，喂量要相应下调，避免绝育后发胖。',
+            '绝育后能量需求会下降、更容易发胖，喂量需按体况评分相应下调。',
             '每周称一次体重，对照体况评分调整喂量；零食算进总热量。'
           ]
         },
@@ -401,6 +470,7 @@ window.CAT_DATA = {
       min: 12,
       max: 84,
       aa: '青年成猫 Young Adult（1–6 岁）',
+      refs: ['r-life-2021', 'r-wsava-nutrition', 'r-vax-2020', 'r-dental-2020', 'r-uo-2022'],
       tagline: '身体最好的几年，把体检、体重和牙齿守住。',
       intro:
         '1 岁以后进入漫长而稳定的成年期，目标不是“多做什么”，而是把几件小事变成习惯：每年体检、控制体重、坚持刷牙、保证饮水。多数健康问题都在这个阶段埋下伏笔。',
@@ -461,6 +531,7 @@ window.CAT_DATA = {
       min: 84,
       max: 120,
       aa: '成熟成猫 Mature Adult（7–10 岁）',
+      refs: ['r-senior-2021', 'r-ckd-2016', 'r-iris', 'r-hcm-2020', 'r-dental-2020'],
       tagline: '开始半年一检，让猫老得慢一点、舒服一点。',
       intro:
         '7 岁起，猫进入成熟期，身体修复能力下降，慢性病开始有机会冒头。这一阶段最重要的是“早发现”：很多肾病、甲亢、关节炎在明显症状出现前，都藏在体检数据里。',
@@ -519,6 +590,7 @@ window.CAT_DATA = {
       min: 120,
       max: 9999,
       aa: '老年猫 Senior（10 岁以上）',
+      refs: ['r-senior-2021', 'r-ckd-2016', 'r-iris', 'r-dental-2020', 'r-wsava-nutrition'],
       tagline: '过得舒服，比活得久更重要。',
       intro:
         '10 岁以上的猫进入老年期（AAFP 老年猫指南将 10 岁以上统一称为 senior），慢性肾病、甲亢、高血压和认知障碍更常见。照护重点从“治病”更多地转向“维持生活质量”：让吃饭、睡觉、排泄和行动都尽量轻松。',
@@ -1522,54 +1594,56 @@ window.CAT_DATA = {
     { id: 'other', name: '药物与其他' }
   ],
   toxics: [
-    { group: 'food', name: '洋葱、大葱、韭菜、大蒜（含汤汁）', level: 'high', note: '破坏红细胞，可致溶血性贫血；熟食汤汁和调味料里的也算。' },
-    { group: 'food', name: '巧克力、可可粉、咖啡、浓茶、能量饮料', level: 'high', note: '可可碱与咖啡因会引起心律异常、抽搐；黑巧克力毒性最高。' },
-    { group: 'food', name: '葡萄、葡萄干', level: 'high', note: '可致急性肾损伤，少量也要避免，机制尚不明确。' },
-    { group: 'food', name: '木糖醇（无糖口香糖、糖果、部分烘焙食品）', level: 'high', note: '引起低血糖和肝损伤，剂量很小时就可能危险。' },
-    { group: 'food', name: '酒精、含酒精饮料', level: 'high', note: '乙醇中毒导致低血糖、体温下降、中枢抑制，一滴都别给。' },
-    { group: 'food', name: '生面团', level: 'high', note: '在胃里发酵产气导致胃扩张，同时产生酒精。' },
-    { group: 'food', name: '澳洲坚果（夏威夷果）', level: 'mid', note: '可引起呕吐、虚弱、体温升高。' },
-    { group: 'food', name: '生肉、生蛋、未经巴氏消毒的奶', level: 'mid', note: '沙门氏菌、大肠杆菌风险；长期生蛋清还会导致生物素缺乏。' },
-    { group: 'food', name: '牛奶及含奶制品', level: 'watch', note: '多数猫乳糖不耐，易腹泻；不是中毒，但应避免。' },
-    { group: 'food', name: '大量动物肝脏、长期只喂金枪鱼罐头', level: 'watch', note: '维生素 A 中毒；长期单一鱼罐头可能维生素 E 缺乏。' },
-    { group: 'food', name: '人类饭菜、高盐零食', level: 'watch', note: '盐、油和调味料负担大，咸食过量会钠中毒。' },
-    { group: 'food', name: '狗粮', level: 'watch', note: '猫需要牛磺酸，长期吃狗粮会缺乏；狗粮的维生素 A 也可能过量。' },
-    { group: 'plant', name: '百合（所有品种，含花粉和花瓶水）', level: 'high', note: '全株剧毒，可致急性肾衰，致死剂量极低，家里不要养。' },
-    { group: 'plant', name: '杜鹃花、夹竹桃、水仙、郁金香', level: 'high', note: '含强心苷或石蒜碱等，可引起心律失常、呕吐、腹泻。' },
-    { group: 'plant', name: '绿萝、万年青、龟背竹、滴水观音', level: 'mid', note: '草酸钙针晶刺激口腔，导致口腔灼痛、流涎、吞咽困难。' },
-    { group: 'plant', name: '常春藤、芦荟、发财树', level: 'mid', note: '误食可致呕吐、腹泻等胃肠不适。' },
-    { group: 'other', name: '人用药物（对乙酰氨基酚、布洛芬、阿司匹林、感冒药）', level: 'high', note: '对乙酰氨基酚极小剂量即可致猫急性肝损伤和溶血，任何人类药物都不要自行喂。' },
-    { group: 'other', name: '防冻液（乙二醇）', level: 'high', note: '少量即可致急性肾衰；有甜味，猫可能会舔食。' },
-    { group: 'other', name: '杀虫剂、老鼠药、蟑螂药', level: 'high', note: '抗凝血类鼠药可致内出血，症状可能延迟数天；家中尽量不用。' },
-    { group: 'other', name: '精油、香薰、茶树精油', level: 'high', note: '猫代谢精油的能力差，茶树、桉树、薄荷、柑橘类尤其危险；涂了精油的手不要让它舔。' },
-    { group: 'other', name: '尼古丁（香烟、电子烟液、烟头）', level: 'high', note: '误食可致抽搐、心律失常；烟草和烟灰都不要让猫接触。' },
-    { group: 'other', name: '纽扣电池、干电池', level: 'high', note: '腐蚀消化道，纽扣电池是急症，误吞立刻就医。' },
-    { group: 'other', name: '清洁剂、漂白水、消毒液、洗衣凝珠', level: 'mid', note: '腐蚀或刺激消化道；地面消毒后要干透、冲洗干净再让猫活动。' }
+    { group: 'food', name: '洋葱、大葱、韭菜、大蒜（含汤汁）', level: 'high', note: '破坏红细胞，可致溶血性贫血；猫比犬更敏感，熟食汤汁和调味料里的也算。', refs: ['r-aspca-foods', 'r-merck'] },
+    { group: 'food', name: '巧克力、可可粉、咖啡、浓茶、能量饮料', level: 'high', note: '可可碱与咖啡因会引起心律异常、抽搐；黑巧克力毒性最高。', refs: ['r-aspca-foods', 'r-merck'] },
+    { group: 'food', name: '葡萄、葡萄干', level: 'high', note: '在犬可致急性肾损伤，机制可能与酒石酸有关；猫的病例资料有限，但同样建议完全避免。', refs: ['r-aspca-foods', 'r-merck'] },
+    { group: 'food', name: '木糖醇（无糖口香糖、糖果、部分烘焙食品）', level: 'high', note: '在犬可致明显低血糖与肝损伤；猫的敏感性资料有限，但仍应避免含木糖醇的食品。', refs: ['r-aspca-foods', 'r-merck'] },
+    { group: 'food', name: '酒精、含酒精饮料', level: 'high', note: '乙醇中毒导致低血糖、体温下降、中枢抑制，一滴都别给。', refs: ['r-aspca-foods'] },
+    { group: 'food', name: '生面团', level: 'high', note: '在胃里发酵产气导致胃扩张，同时产生酒精。', refs: ['r-aspca-foods'] },
+    { group: 'food', name: '澳洲坚果（夏威夷果）', level: 'mid', note: '主要见于犬：呕吐、虚弱、体温升高；猫的资料有限，仍应避免。', refs: ['r-aspca-foods'] },
+    { group: 'food', name: '生肉、生蛋、未经巴氏消毒的奶', level: 'mid', note: '沙门氏菌、大肠杆菌风险；长期生蛋清还会导致生物素缺乏。', refs: ['r-aspca-foods'] },
+    { group: 'food', name: '牛奶及含奶制品', level: 'watch', note: '多数猫乳糖不耐，易腹泻；不是中毒，但应避免。', refs: ['r-aspca-foods'] },
+    { group: 'food', name: '大量动物肝脏、长期只喂金枪鱼罐头', level: 'watch', note: '维生素 A 中毒；长期单一鱼罐头可能维生素 E 缺乏。', refs: ['r-merck', 'r-cornell'] },
+    { group: 'food', name: '人类饭菜、高盐零食', level: 'watch', note: '盐、油和调味料负担大，咸食过量会钠中毒。', refs: ['r-aspca-foods'] },
+    { group: 'food', name: '狗粮', level: 'watch', note: '猫需要牛磺酸，长期吃狗粮会缺乏；狗粮的维生素 A 也可能过量。', refs: ['r-wsava-nutrition', 'r-aafco'] },
+    { group: 'plant', name: '百合（所有品种，含花粉和花瓶水）', level: 'high', note: '全株剧毒，可致急性肾衰，致死剂量极低，家里不要养。', refs: ['r-aspca-plants', 'r-merck'] },
+    { group: 'plant', name: '杜鹃花、夹竹桃、水仙、郁金香', level: 'high', note: '含强心苷或石蒜碱等，可引起心律失常、呕吐、腹泻。', refs: ['r-aspca-plants', 'r-merck'] },
+    { group: 'plant', name: '绿萝、万年青、龟背竹、滴水观音', level: 'mid', note: '草酸钙针晶刺激口腔，导致口腔灼痛、流涎、吞咽困难。', refs: ['r-aspca-plants', 'r-merck'] },
+    { group: 'plant', name: '常春藤、芦荟、发财树', level: 'mid', note: '误食可致呕吐、腹泻等胃肠不适。', refs: ['r-aspca-plants', 'r-merck'] },
+    { group: 'other', name: '人用药物（对乙酰氨基酚、布洛芬、阿司匹林、感冒药）', level: 'high', note: '对乙酰氨基酚极小剂量即可致猫急性肝损伤和溶血，任何人类药物都不要自行喂。', refs: ['r-aspca', 'r-merck'] },
+    { group: 'other', name: '防冻液（乙二醇）', level: 'high', note: '少量即可致急性肾衰；有甜味，猫可能会舔食。', refs: ['r-aspca', 'r-merck'] },
+    { group: 'other', name: '杀虫剂、老鼠药、蟑螂药', level: 'high', note: '抗凝血类鼠药可致内出血，症状可能延迟数天；家中尽量不用。', refs: ['r-aspca', 'r-merck'] },
+    { group: 'other', name: '精油、香薰、茶树精油', level: 'high', note: '猫肝脏代谢某些精油成分的能力有限，茶树、桉树、薄荷、柑橘类等精油及香薰应避免接触与舔食；涂了精油的手不要让它舔。', refs: ['r-aspca-oils', 'r-merck'] },
+    { group: 'other', name: '尼古丁（香烟、电子烟液、烟头）', level: 'high', note: '误食可致抽搐、心律失常；烟草和烟灰都不要让猫接触。', refs: ['r-aspca', 'r-merck'] },
+    { group: 'other', name: '纽扣电池、干电池', level: 'high', note: '腐蚀消化道，纽扣电池是急症，误吞立刻就医。', refs: ['r-aspca', 'r-merck'] },
+    { group: 'other', name: '清洁剂、漂白水、消毒液、洗衣凝珠', level: 'mid', note: '腐蚀或刺激消化道；地面消毒后要干透、冲洗干净再让猫活动。', refs: ['r-aspca', 'r-merck'] }
   ],
 
   /* ============ 必须立刻就医的信号 ============ */
   redFlags: [
-    { title: '公猫蹲猫砂盆却尿不出', desc: '频繁进出、只滴出几滴甚至血尿、嚎叫：尿闭 24 小时可致命，立刻急诊。' },
-    { title: '误食毒物', desc: '洋葱、葡萄、巧克力、木糖醇、百合、人用药物、清洁剂等，带上包装立刻就医。' },
-    { title: '呼吸困难', desc: '张口呼吸、呼吸急促、牙龈发紫或发白、无法趴卧，可能是心衰、肺水肿或胸腔问题。' },
-    { title: '抽搐或突然倒地', desc: '抽搐、意识丧失、步态不稳撞墙，保持安静防止摔伤，立即送医。' },
-    { title: '高处坠落或外伤', desc: '从窗台、柜顶或楼上掉落，被门夹、车祸、出血，即使表面没事也要检查内伤。' },
-    { title: '反复呕吐或腹泻', desc: '持续超过 24 小时（幼猫 12 小时），或呕吐物带血、呈黄绿色胆汁。' },
-    { title: '超过 24 小时不吃不喝', desc: '幼猫 12 小时；伴随躲藏、精神沉郁，可能很快脱水，甚至引发脂肪肝。' },
-    { title: '腹部急剧胀大、碰腹抗拒', desc: '可能见于胃扩张、胰腺炎、腹水，常伴干呕、休克。' },
-    { title: '误吞线绳或异物', desc: '干呕、流涎、拒食、拉不出。不要拉线头，立刻就医。' },
-    { title: '急性过敏', desc: '脸肿、眼睑肿、荨麻疹、呕吐，常见于疫苗或昆虫叮咬后，立即回医院。' },
-    { title: '体温异常', desc: '肛温高于 40℃ 或低于 37.5℃，耳爪冰凉、发抖或张口喘气。' },
-    { title: '幼猫眼鼻脓性分泌物', desc: '打喷嚏、眼鼻有脓性分泌物、不吃不动，警惕猫鼻支或肺炎。' }
+    { title: '公猫蹲猫砂盆却尿不出', desc: '频繁进出、只滴出几滴甚至血尿、嚎叫：尿闭 24 小时可致命，立刻急诊。', refs: ['r-uo-2022', 'r-merck', 'r-cornell'] },
+    { title: '误食毒物', desc: '洋葱、葡萄、巧克力、木糖醇、百合、人用药物、清洁剂等，带上包装立刻就医。', refs: ['r-aspca', 'r-aspca-foods', 'r-aspca-plants'] },
+    { title: '呼吸困难', desc: '张口呼吸、呼吸急促、牙龈发紫或发白、无法趴卧，可能是心衰、肺水肿或胸腔问题。', refs: ['r-hcm-2020', 'r-merck', 'r-cornell'] },
+    { title: '抽搐或突然倒地', desc: '抽搐、意识丧失、步态不稳撞墙，保持安静防止摔伤，立即送医。', refs: ['r-merck', 'r-cornell'] },
+    { title: '高处坠落或外伤', desc: '从窗台、柜顶或楼上掉落，被门夹、车祸、出血，即使表面没事也要检查内伤。', refs: ['r-merck', 'r-cornell'] },
+    { title: '反复呕吐或腹泻', desc: '持续超过 24 小时（幼猫 12 小时），或呕吐物带血、呈黄绿色胆汁。', refs: ['r-merck', 'r-cornell'] },
+    { title: '超过 24 小时不吃不喝', desc: '幼猫 12 小时；伴随躲藏、精神沉郁，可能很快脱水，甚至引发脂肪肝。', refs: ['r-cornell', 'r-merck'] },
+    { title: '腹部急剧胀大、碰腹抗拒', desc: '可能见于胃扩张、胰腺炎、腹水，常伴干呕、休克。', refs: ['r-merck', 'r-cornell'] },
+    { title: '误吞线绳或异物', desc: '干呕、流涎、拒食、拉不出。不要拉线头，立刻就医。', refs: ['r-merck', 'r-cornell'] },
+    { title: '急性过敏', desc: '脸肿、眼睑肿、荨麻疹、呕吐，常见于疫苗或昆虫叮咬后，立即回医院。', refs: ['r-vax-2020', 'r-merck'] },
+    { title: '体温异常', desc: '肛温高于 40℃ 或低于 37.5℃，耳爪冰凉、发抖或张口喘气。', refs: ['r-merck', 'r-cornell'] },
+    { title: '幼猫眼鼻脓性分泌物', desc: '打喷嚏、眼鼻有脓性分泌物、不吃不动，警惕猫鼻支或肺炎。', refs: ['r-vax-2020', 'r-merck', 'r-cornell'] }
   ],
   emergencySteps: [
-    { title: '保持冷静，先移开危险源', text: '把猫与毒物、电线、高处边缘隔开；受惊的猫可能抓咬，用毛巾包裹或直接放进航空箱。' },
-    { title: '不要自行催吐或解毒', text: '不要喂牛奶、食用油、盐水，也不要按网上偏方喂药；是否催吐、如何解毒必须由兽医决定，部分毒物催吐反而造成二次伤害。' },
-    { title: '记下关键信息', text: '误食物名称、数量、时间，保留包装；拍下呕吐物、排泄物或伤口照片；记下猫的体重和出现症状的时间。' },
-    { title: '立刻联系最近的 24 小时宠物医院', text: '打电话说明情况，按对方指示处理；路途中保持航空箱通风、安静、保暖。' },
-    { title: '带上这些去医院', text: '疫苗本、既往病历、正在用的药物、误食物包装，以及押金或支付方式。' },
-    { title: '误食越早处理越好', text: '很多中毒有 1–3 天潜伏期（如肾损伤、洋葱溶血），没有立即症状也要就医，不要“再观察一晚”。' }
+    { title: '保持冷静，先移开危险源', text: '把猫与毒物、电线、高处边缘隔开；受惊的猫可能抓咬，用毛巾包裹或直接放进航空箱。', refs: ['r-handling-2011', 'r-merck'] },
+    { title: '不要自行催吐或解毒', text: '不要喂牛奶、食用油、盐水，也不要按网上偏方喂药；是否催吐、如何解毒必须由兽医决定，部分毒物催吐反而造成二次伤害。', refs: ['r-aspca', 'r-merck'] },
+    { title: '记下关键信息', text: '误食物名称、数量、时间，保留包装；拍下呕吐物、排泄物或伤口照片；记下猫的体重和出现症状的时间。', refs: ['r-aspca', 'r-merck'] },
+    { title: '立刻联系最近的 24 小时宠物医院', text: '打电话说明情况，按对方指示处理；路途中保持航空箱通风、安静、保暖。', refs: ['r-merck', 'r-aspca'] },
+    { title: '带上这些去医院', text: '疫苗本、既往病历、正在用的药物、误食物包装，以及押金或支付方式。', refs: ['r-merck', 'r-cornell'] },
+    { title: '误食越早处理越好', text: '很多中毒有 1–3 天潜伏期（如肾损伤、洋葱溶血），没有立即症状也要就医，不要“再观察一晚”。', refs: ['r-aspca', 'r-merck'] }
   ],
   emergencyNote:
-    '如出现任一红旗信号，请立刻前往有急诊的宠物医院，不要等到第二天。途中保持猫安静、保温，不要自行喂药或催吐。'
+    '如出现任一红旗信号，请立刻前往有急诊的宠物医院，不要等到第二天。途中保持猫安静、保温，不要自行喂药或催吐。',
+  emergencyRefs: ['r-aspca', 'r-merck', 'r-cornell']
+
 };
