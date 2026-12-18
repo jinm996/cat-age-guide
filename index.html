@@ -66,6 +66,22 @@
         </div>
       </div>
 
+      <section class="card plan-card" id="homePlanCard" aria-labelledby="homePlanTitle">
+        <div class="plan-card-head">
+          <span class="eyebrow">AGE-BASED FEEDING</span>
+          <h2 id="homePlanTitle">你家猫多大了？</h2>
+          <p class="muted">选择年龄（可再填当前体重），搜索品种时会按品种 × 年龄生成每日热量、干粮/湿粮克数、饮水量与养育重点。</p>
+        </div>
+        <div class="plan-controls">
+          <div id="homeAgeChips" class="chips plan-age-chips" role="group" aria-label="选择猫的年龄"></div>
+          <label class="plan-weight">
+            <span>当前体重（kg，可选）</span>
+            <input id="homePlanWeight" type="number" min="0.2" max="25" step="0.1" inputmode="decimal" placeholder="如 4.5" autocomplete="off">
+          </label>
+        </div>
+        <p class="plan-summary" id="homePlanSummary" aria-live="polite"></p>
+      </section>
+
       <div id="searchEmpty" class="search-empty">
         <section class="block" id="recentBlock" hidden aria-labelledby="recentTitle">
           <div class="block-head">
@@ -110,6 +126,22 @@
         <h1>品种养护库</h1>
         <p class="hero-sub">常见品种逐个整理：每个品种都有独立的喂养方式、梳毛与清洁、健康重点、性格与居家说明。按名字、别名或特征搜索，例如“英短”“长毛”“爱叫”“易胖”。</p>
       </div>
+
+      <section class="card plan-card" id="breedPlanCard" aria-labelledby="breedPlanTitle">
+        <div class="plan-card-head">
+          <span class="eyebrow">AGE-BASED FEEDING</span>
+          <h2 id="breedPlanTitle">你家猫多大了？</h2>
+          <p class="muted">选定年龄（可再填当前体重），下方每个品种都会按「品种 × 年龄」生成定量喂养表与养育重点。</p>
+        </div>
+        <div class="plan-controls">
+          <div id="breedAgeChips" class="chips plan-age-chips" role="group" aria-label="选择猫的年龄"></div>
+          <label class="plan-weight">
+            <span>当前体重（kg，可选）</span>
+            <input id="breedPlanWeight" type="number" min="0.2" max="25" step="0.1" inputmode="decimal" placeholder="如 4.5" autocomplete="off">
+          </label>
+        </div>
+        <p class="plan-summary" id="breedPlanSummary" aria-live="polite"></p>
+      </section>
 
       <div class="search-box breed-search-box">
         <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

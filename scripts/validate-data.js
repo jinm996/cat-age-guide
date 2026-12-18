@@ -103,6 +103,29 @@ SHOP.guides.forEach((g) => {
   useRefs(g.refs, '攻略 ' + g.id);
 });
 
+/* ---------- 喂养定量基底与年龄方案 ---------- */
+const basis = BREEDS.feedingBasis || {};
+ok(Array.isArray(basis.dryKcalPerKg) && basis.dryKcalPerKg.length === 2 && basis.dryKcalPerKg[0] < basis.dryKcalPerKg[1], 'feedingBasis.dryKcalPerKg 非法');
+ok(Array.isArray(basis.wetKcalPer100g) && basis.wetKcalPer100g.length === 2 && basis.wetKcalPer100g[0] < basis.wetKcalPer100g[1], 'feedingBasis.wetKcalPer100g 非法');
+ok(Array.isArray(basis.waterMlPerKg) && basis.waterMlPerKg.length === 2 && basis.waterMlPerKg[0] < basis.waterMlPerKg[1], 'feedingBasis.waterMlPerKg 非法');
+ok(basis.treatRatio > 0 && basis.treatRatio <= 0.1, 'feedingBasis.treatRatio 应为不超过 10% 的正数');
+useRefs(basis.refs, 'feedingBasis');
+
+const agePlans = BREEDS.agePlans || [];
+ok(agePlans.length === 7, 'agePlans 应为 7 个年龄档，实际 ' + agePlans.length);
+ok(agePlans.length && agePlans[0].min === 0, 'agePlans 首个档位应从 0 开始');
+agePlans.forEach((p, i) => {
+  ok(p.id && p.label && p.short, 'agePlan 缺少 id/label/short');
+  ok(typeof p.min === 'number' && typeof p.max === 'number' && p.min < p.max, 'agePlan ' + p.id + ' 范围非法');
+  if (i > 0) ok(p.min === agePlans[i - 1].max, 'agePlan ' + p.id + ' 与上一档未首尾相接');
+  ok(p.meals, 'agePlan ' + p.id + ' 缺少 meals');
+  if (!p.milk) {
+    ok(Array.isArray(p.factor) && p.factor.length === 2 && p.factor[0] > 0 && p.factor[0] <= p.factor[1], 'agePlan ' + p.id + ' factor 非法');
+    ok(p.factorLabel, 'agePlan ' + p.id + ' 缺少 factorLabel');
+  }
+  ok(Array.isArray(p.focus) && p.focus.length >= 3, 'agePlan ' + p.id + ' focus 不足 3 条');
+});
+
 /* ---------- 品种养护库 ---------- */
 const breedIds = new Set();
 const breedNames = new Set();
@@ -119,6 +142,9 @@ BREEDS.breeds.forEach((b) => {
   });
   ok(coatTypes.includes(b.coat), `品种 ${b.id} 被毛取值非法：${b.coat}`);
   ok(sizeTypes.includes(b.size), `品种 ${b.id} 体型取值非法：${b.size}`);
+  ok(Array.isArray(b.weightKg) && b.weightKg.length === 2 && b.weightKg[0] > 0 && b.weightKg[0] < b.weightKg[1],
+    `品种 ${b.id} weightKg 非法`);
+  ok(b.weight === `${b.weightKg[0]}–${b.weightKg[1]} kg`, `品种 ${b.id} weight 与 weightKg 不一致`);
   ok(Array.isArray(b.aliases) && b.aliases.length >= 3, `品种 ${b.id} 别名不足 3 个`);
   ok(new Set(b.aliases).size === (b.aliases || []).length, `品种 ${b.id} 别名重复`);
   ok(Array.isArray(b.temperament) && b.temperament.length >= 3, `品种 ${b.id} 性格关键词不足 3 个`);
@@ -144,6 +170,7 @@ console.log(`知识库：${DATA.library.length} 条（状况 ${symptomCount}，�
 console.log(`毒物 ${DATA.toxics.length} 项 / 红旗 ${DATA.redFlags.length} 条 / 急救步骤 ${DATA.emergencySteps.length} 步`);
 console.log(`购物攻略：${SHOP.guides.length} 篇 / 快检 ${SHOP.guides.reduce((n, g) => n + g.checklist.length, 0)} 条`);
 console.log(`品种库：${BREEDS.breeds.length} 个品种 / ${BREEDS.breeds.reduce((n, b) => n + b.sections.length, 0)} 个养护分节 / ${BREEDS.breeds.reduce((n, b) => n + b.sections.reduce((m, s) => m + s.items.length, 0), 0)} 条要点 / ${BREEDS.breeds.reduce((n, b) => n + b.watch.length, 0)} 条留意信号`);
+console.log(`年龄方案：${agePlans.length} 档（${agePlans.map((p) => p.short).join(' / ')}）`);
 
 if (errors.length) {
   console.error('\n校验未通过：');

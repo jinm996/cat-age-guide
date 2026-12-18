@@ -10,6 +10,10 @@
   var SHOP = window.CAT_SHOPPING || { principles: null, categories: [], guides: [] };
   var BREEDS = window.CAT_BREEDS || { meta: {}, references: [], coatTypes: [], sizeTypes: [], breeds: [] };
   var BREED_LIST = BREEDS.breeds || [];
+  var AGE_PLANS = BREEDS.agePlans || [];
+  var FEED = BREEDS.feedingBasis || {
+    dryKcalPerKg: [3600, 4200], wetKcalPer100g: [80, 100], waterMlPerKg: [50, 60], treatRatio: 0.1, refs: []
+  };
   if (!DATA) return;
 
   var MAX_MONTHS = 300; // 25 岁
@@ -20,6 +24,8 @@
   var STORE_THEME = 'catguide:theme';
   var STORE_VET = 'catguide:vet';
   var STORE_RECENT = 'catguide:recent';
+  var STORE_PLAN_AGE = 'catguide:planAge';
+  var STORE_PLAN_WEIGHT = 'catguide:planWeight';
   var MAX_RECENT = 8;
 
   var AVATAR_COLORS = ['#E07A2E', '#558B6B', '#4C7FA3', '#BF6577', '#8668B0', '#9A7647'];
@@ -271,6 +277,8 @@
     breedQuery: '',
     breedCoat: 'all',
     breedSize: 'all',
+    planAge: 'adult',
+    planWeight: null,
     vetTimer: null
   };
 
@@ -957,6 +965,247 @@
     '</details>';
   }
 
+  /* ============================================================
+   * 喂养定量与年龄方案（品种 × 年龄）
+   * ============================================================ */
+  function agePlanById(id) {
+    for (var i = 0; i < AGE_PLANS.length; i++) {
+      if (AGE_PLANS[i].id === id) return AGE_PLANS[i];
+    }
+    return null;
+  }
+
+  function currentAgePlan() {
+    return agePlanById(state.planAge) || agePlanById('adult') || AGE_PLANS[0];
+  }
+
+  function normalizePlanWeight(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0 || n > 25) return null;
+    return Math.round(n * 10) / 10;
+  }
+
+  function rerKcal(kg) {
+    return 70 * Math.pow(kg, 0.75);
+  }
+
+  function roundTo(n, step) {
+    return Math.round(n / step) * step;
+  }
+
+  function numRange(lo, hi, unit, step) {
+    var a = step ? roundTo(lo, step) : Math.round(lo);
+    var b = step ? roundTo(hi, step) : Math.round(hi);
+    if (a === b) return a + ' ' + unit;
+    return a + '–' + b + ' ' + unit;
+  }
+
+  function fmtKg(n) {
+    return String(Math.round(n * 100) / 100);
+  }
+
+  function computeFeedingPlan(breed, plan, weightKg) {
+    var dry = FEED.dryKcalPerKg || [3600, 4200];
+    var wet = FEED.wetKcalPer100g || [80, 100];
+    var water = FEED.waterMlPerKg || [50, 60];
+    var treatRatio = typeof FEED.treatRatio === 'number' ? FEED.treatRatio : 0.1;
+
+    if (plan.milk) {
+      return {
+        milk: true,
+        basisLabel: '奶猫期 · 按频次与温度管理',
+        tiles: [
+          { label: '喂养方式', value: '母乳 / 幼猫奶粉', sub: '不喂牛奶；冲调约 38℃' },
+          { label: '喂奶频次', value: plan.meals, sub: '现配现喂，剩奶不留到下一顿' },
+          { label: '离乳安排', value: '4 周龄起', sub: '羊奶泡软幼猫奶糕，约 8 周龄完成' },
+          { label: '饮水', value: '离乳后供给', sub: '奶液含大部分水分；4 周后放浅水碗' },
+          { label: '环境温度', value: '第一周 29–32℃', sub: '每周降 2–3℃，留出可爬开的凉区' },
+          { label: '禁忌', value: '牛奶 / 人类食物', sub: '不喂生肉生蛋，不自行喂药' }
+        ],
+        formula: '奶猫期不按干粮热量表定量：以母乳或幼猫专用奶粉为主，按体重与奶粉说明冲调；4 周龄起离乳后，再按幼猫粮热量计算。',
+        note: '',
+        standards: '离乳后选幼猫粮或全阶段粮（干物质粗蛋白 ' + ((FEED.proteinDm || {}).growth || '≥30%') + '）；3 月龄前不喂零食。'
+      };
+    }
+
+    var wLo, wHi, exact = false;
+    if (weightKg != null) {
+      wLo = wHi = weightKg;
+      exact = true;
+    } else {
+      wLo = breed.weightKg[0];
+      wHi = breed.weightKg[1];
+    }
+
+    // 生长期（<12 月龄）体重变化大，不能用成年体重外推
+    if (!exact && plan.min < 12) {
+      return {
+        needWeight: true,
+        basisLabel: '生长期 · 请先填写当前体重',
+        tiles: [
+          { label: '每日热量', value: '填体重后计算', sub: '生长期不能按成年体重外推' },
+          { label: '干粮（单喂）', value: '—', sub: '需先知道当前体重（kg）' },
+          { label: '湿粮（单喂）', value: '—', sub: '需先知道当前体重（kg）' },
+          { label: '总饮水', value: water[0] + '–' + water[1] + ' ml/kg·日', sub: '含食物水分' },
+          { label: '每日餐次', value: plan.meals, sub: '按每日热量均分' },
+          { label: '零食上限', value: '—', sub: '需先知道当前体重（kg）' }
+        ],
+        formula: 'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（本档：' + plan.factorLabel + '）。',
+        note: '当前选择的是生长期（' + plan.label + '）。幼猫/少年的体重与成年差异很大，请在上方「当前体重」填入现在的体重（kg），即可生成对应的 kcal、干粮/湿粮克数与零食上限。',
+        standards: ''
+      };
+    }
+
+    var f = plan.factor || [1.2, 1.4];
+    var kcalLo = rerKcal(wLo) * f[0];
+    var kcalHi = rerKcal(wHi) * f[1];
+    var dryLo = kcalLo / (dry[1] / 1000);
+    var dryHi = kcalHi / (dry[0] / 1000);
+    var wetLo = kcalLo / (wet[1] / 100);
+    var wetHi = kcalHi / (wet[0] / 100);
+    var waterLo = wLo * water[0];
+    var waterHi = wHi * water[1];
+    var treatLo = kcalLo * treatRatio;
+    var treatHi = kcalHi * treatRatio;
+    var factorText = f[0] === f[1] ? String(f[0]) : f[0] + '–' + f[1];
+    var basisLabel = exact
+      ? '按当前体重 ' + fmtKg(weightKg) + ' kg 计算'
+      : '按品种成年体重 ' + fmtKg(wLo) + '–' + fmtKg(wHi) + ' kg 估算';
+
+    var tiles = [
+      {
+        label: '每日热量（MER）',
+        value: numRange(kcalLo, kcalHi, 'kcal/日', 1),
+        sub: 'RER × ' + factorText + '；RER ' + Math.round(rerKcal(wLo)) + (exact ? '' : '–' + Math.round(rerKcal(wHi))) + ' kcal'
+      },
+      {
+        label: '干粮（单喂）',
+        value: numRange(dryLo, dryHi, 'g/日', 1),
+        sub: '按干粮 ' + dry[0] + '–' + dry[1] + ' kcal/kg'
+      },
+      {
+        label: '湿粮（单喂）',
+        value: numRange(wetLo, wetHi, 'g/日', 5),
+        sub: '按湿粮 ' + wet[0] + '–' + wet[1] + ' kcal/100g'
+      },
+      {
+        label: '总饮水',
+        value: numRange(waterLo, waterHi, 'ml/日', 5),
+        sub: water[0] + '–' + water[1] + ' ml/kg·日，含食物水分'
+      },
+      {
+        label: '每日餐次',
+        value: plan.meals,
+        sub: '按每日热量均分'
+      },
+      {
+        label: '零食上限',
+        value: numRange(treatLo, treatHi, 'kcal/日', 1),
+        sub: '≤每日热量 ' + Math.round(treatRatio * 100) + '%，约 ' + numRange(treatLo / 4, treatHi / 4, 'g', 1) + ' 干粮'
+      }
+    ];
+
+    return {
+      basisLabel: basisLabel,
+      tiles: tiles,
+      formula: 'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（本档：' + plan.factorLabel + '）。干粮按 ' + dry[0] + '–' + dry[1] + ' kcal/kg、湿粮按 ' + wet[0] + '–' + wet[1] + ' kcal/100g 估算；实际喂量请用包装标示代谢能（ME）换算：每日克数 = 每日热量 ÷ 每克热量；混喂按比例折算；饮水为总需水量（含食物水分）。',
+      note: '',
+      standards: '营养底线（干物质基础）：幼猫粗蛋白 ' + ((FEED.proteinDm || {}).growth || '≥30%') + '、成猫 ' + ((FEED.proteinDm || {}).adult || '≥26%') + '；粗脂肪 ' + (FEED.fatDm || '≥9%') + '；牛磺酸 ' + (FEED.taurineDm || '干粮 ≥0.10%，罐头 ≥0.20%') + '。'
+    };
+  }
+
+  function feedingPlanHtml(breed, terms) {
+    var plan = currentAgePlan();
+    if (!plan) return '';
+    var calc = computeFeedingPlan(breed, plan, state.planWeight);
+    var hl = function (t) { return highlight(t, terms || []); };
+
+    var tiles = calc.tiles.map(function (t) {
+      return '<div class="feed-tile"><span class="feed-tile-label">' + escapeHtml(t.label) + '</span>' +
+        '<strong class="feed-tile-value">' + escapeHtml(t.value) + '</strong>' +
+        '<span class="feed-tile-sub">' + escapeHtml(t.sub) + '</span></div>';
+    }).join('');
+
+    var html = '<section class="feed-plan" data-feed-plan="' + escapeHtml(breed.id) + '" data-plan-age="' + escapeHtml(plan.id) + '">' +
+      '<div class="feed-plan-head">' +
+        '<span class="plan-badge">' + icon('sparkles', 14) + '按年龄生成 · ' + escapeHtml(plan.label) + '</span>' +
+        '<span class="plan-basis">' + escapeHtml(calc.basisLabel) + '</span>' +
+      '</div>' +
+      '<div class="feed-grid">' + tiles + '</div>' +
+      (calc.note ? '<p class="feed-note">' + escapeHtml(calc.note) + '</p>' : '') +
+      '<p class="feed-formula">' + escapeHtml(calc.formula) + '</p>' +
+      (calc.standards ? '<p class="feed-standards">' + escapeHtml(calc.standards) + '</p>' : '') +
+      '<div class="age-focus">' +
+        '<h4>' + icon('paw', 15) + '这个年龄的养育重点</h4>' +
+        '<ul class="bullets">' + (plan.focus || []).map(function (t) { return '<li>' + hl(t) + '</li>'; }).join('') + '</ul>' +
+      '</div>' +
+      refsHtml(FEED.refs) +
+    '</section>';
+    return html;
+  }
+
+  function renderPlanControls() {
+    var plan = currentAgePlan();
+    if (!AGE_PLANS.length) return;
+    var chips = AGE_PLANS.map(function (p) {
+      var active = plan && p.id === plan.id;
+      return '<button class="chip age-plan-chip' + (active ? ' is-active' : '') + '" type="button" data-breed-age="' + escapeHtml(p.id) +
+        '" aria-pressed="' + (active ? 'true' : 'false') + '">' + escapeHtml(p.label) + '</button>';
+    }).join('');
+    ['homeAgeChips', 'breedAgeChips'].forEach(function (id) {
+      var el = $('#' + id);
+      if (el) el.innerHTML = chips;
+    });
+    ['homePlanWeight', 'breedPlanWeight'].forEach(function (id) {
+      var el = $('#' + id);
+      if (el && document.activeElement !== el) el.value = state.planWeight == null ? '' : String(state.planWeight);
+    });
+    if (plan) {
+      var txt = '当前方案：' + plan.label + ' · ' + plan.factorLabel + ' · 每日 ' + plan.meals;
+      if (state.planWeight != null) txt += ' · 当前体重 ' + state.planWeight + ' kg';
+      else if (plan.min < 12) txt += ' · 生长期请填当前体重以生成精确克数';
+      else txt += ' · 未填体重时按品种成年体重区间估算';
+      ['homePlanSummary', 'breedPlanSummary'].forEach(function (id) {
+        var el = $('#' + id);
+        if (el) el.textContent = txt;
+      });
+    }
+  }
+
+  function refreshPlanOutputs() {
+    if (state.view === 'breeds') renderBreeds();
+    else if (state.view === 'search' && state.searchQuery.trim()) renderSearchResults();
+  }
+
+  function setPlanAge(id) {
+    if (!agePlanById(id)) return;
+    state.planAge = id;
+    store.set(STORE_PLAN_AGE, id);
+    renderPlanControls();
+    refreshPlanOutputs();
+  }
+
+  function onPlanWeightInput(e) {
+    var raw = e.target.value.trim();
+    var v = parseFloat(raw.replace(',', '.'));
+    state.planWeight = (raw !== '' && isFinite(v) && v > 0 && v <= 25) ? Math.round(v * 10) / 10 : null;
+    store.set(STORE_PLAN_WEIGHT, state.planWeight);
+    ['homePlanWeight', 'breedPlanWeight'].forEach(function (id) {
+      var el = $('#' + id);
+      if (el && el !== e.target) el.value = state.planWeight == null ? '' : String(state.planWeight);
+    });
+    renderPlanControls();
+    refreshPlanOutputs();
+  }
+
+  function initPlanState() {
+    var storedAge = store.get(STORE_PLAN_AGE, 'adult');
+    state.planAge = agePlanById(storedAge) ? storedAge : 'adult';
+    if (!agePlanById(state.planAge)) state.planAge = AGE_PLANS.length ? AGE_PLANS[0].id : 'adult';
+    state.planWeight = normalizePlanWeight(store.get(STORE_PLAN_WEIGHT, null));
+  }
+
   function breedCardHtml(b, opts) {
     opts = opts || {};
     var terms = opts.terms || [];
@@ -978,6 +1227,7 @@
     ].filter(function (f) { return f.v; });
 
     var body = '<p class="entry-lead">' + hl(b.summary) + '</p>' +
+      feedingPlanHtml(b, terms) +
       '<dl class="breed-facts">' + facts.map(function (f) {
         return '<div><dt>' + f.k + '</dt><dd>' + hl(f.v) + '</dd></div>';
       }).join('') + '</dl>';
@@ -1801,6 +2051,12 @@
         return;
       }
 
+      el = e.target.closest('[data-breed-age]');
+      if (el) {
+        setPlanAge(el.dataset.breedAge);
+        return;
+      }
+
       el = e.target.closest('[data-lib-cat]');
       if (el) {
         state.libCat = el.dataset.libCat;
@@ -1941,6 +2197,16 @@
       });
     }
 
+    // 年龄选择与体重输入（首页与品种页共用同一状态）
+    ['homePlanWeight', 'breedPlanWeight'].forEach(function (id) {
+      var input = $('#' + id);
+      if (!input) return;
+      input.addEventListener('input', onPlanWeightInput);
+      input.addEventListener('blur', function () {
+        input.value = state.planWeight == null ? '' : String(state.planWeight);
+      });
+    });
+
     // 年龄滑块
     $('#ageRange').addEventListener('input', function (e) {
       syncAgeUI(Number(e.target.value), e.target);
@@ -2042,6 +2308,8 @@
     renderEmergency();
     renderShopping();
     renderLibrary();
+    initPlanState();
+    renderPlanControls();
     renderBreeds();
     bindEvents();
     initTheme();

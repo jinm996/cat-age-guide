@@ -81,6 +81,143 @@ window.CAT_BREEDS = {
       detail:
         'Cat Fanciers\' Association. CFA Recognized Breeds（各品种被毛、体型与性格特征简介）.',
       url: 'https://cfa.org/breeds/'
+    },
+    {
+      id: 'r-aaha-2021',
+      label: '2021 AAHA 犬猫营养与体重管理指南',
+      detail:
+        'American Animal Hospital Association. 2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats. 能量计算公式：RER = 70 × 体重(kg)^0.75，MER = RER × 生命阶段系数；猫系数：绝育成猫 1.2–1.4、未绝育成猫 1.4–1.6、不活跃/易胖 1.0、减重 0.8、生长（<4 月龄 3.0；≥4 月龄 2.0）. 系数为估算起点，需按体重与体况评分动态调整.',
+      url: 'https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf'
+    }
+  ],
+
+  /* ============ 喂养定量基底（所有品种共用；按实际体重与包装热量校正） ============ */
+  feedingBasis: {
+    refs: ['r-aaha-2021', 'r-wsava-nutrition', 'r-merck'],
+    dryKcalPerKg: [3600, 4200],
+    wetKcalPer100g: [80, 100],
+    waterMlPerKg: [50, 60],
+    treatRatio: 0.1,
+    proteinDm: { growth: '≥30%', adult: '≥26%' },
+    fatDm: '≥9%',
+    taurineDm: '干粮 ≥0.10%，罐头 ≥0.20%',
+    note:
+      'RER = 70 × 体重(kg)^0.75；MER = RER × 年龄系数（AAHA 2021）。干粮按 3600–4200 kcal/kg、湿粮按 80–100 kcal/100g 估算，实际喂量请用包装标示代谢能（ME）换算：每日克数 = 每日热量 ÷ 每克热量。饮水为总需水量（含食物水分）。所有数值为健康猫估算起点，需按体况评分（BCS 5/9）每 2–4 周校准；患病、妊娠、哺乳或减重请遵兽医方案。'
+  },
+
+  /* ============ 年龄档位（用于生成喂养定量与养育重点） ============ */
+  agePlans: [
+    {
+      id: 'kitten0',
+      label: '奶猫 0–2 月',
+      short: '0–2 月',
+      min: 0,
+      max: 2,
+      milk: true,
+      factor: null,
+      factorLabel: '奶猫期不按干粮热量表',
+      meals: '6–8 次（每 3–4 小时）',
+      focus: [
+        '喂养：母乳或幼猫专用奶粉，按体重与产品说明冲调，温度约 38℃、现配现喂；4 周龄起用羊奶泡软幼猫奶糕逐步离乳，不喂牛奶和人类食物。',
+        '健康：2 周龄起首次体内驱虫（幼猫规格），6–8 周龄接种第一针猫三联；每天固定时间称重，连续 2 天不增或下降要尽快就医。',
+        '环境：3 周龄前无法自主调温，第一周窝温 29–32℃ 并留出可爬开的凉区；疫苗完成前尽量不洗澡、不接触未免疫动物。'
+      ]
+    },
+    {
+      id: 'kitten2',
+      label: '幼猫 2–4 月',
+      short: '2–4 月',
+      min: 2,
+      max: 4,
+      milk: false,
+      factor: [3.0, 3.0],
+      factorLabel: '生长系数 3.0（<4 月龄）',
+      meals: '4–5 次（少量多餐）',
+      focus: [
+        '喂养：幼猫专用粮或全阶段粮（干物质粗蛋白 ≥30%），按每日热量分 4–5 餐；2 月龄完成断奶后不再喂奶，3 月龄后才开始极少量零食。',
+        '健康：按兽医计划完成猫三联与狂犬疫苗、每月体内外驱虫；4 月龄前后进入换牙期，准备耐咬玩具，避免咬电线。',
+        '行为：2–7 周龄是社会化黄金期（此阶段延续），多接触不同声音、人和环境；提供猫抓板与高处，开始用猫砂盆。'
+      ]
+    },
+    {
+      id: 'kitten4',
+      label: '幼猫 4–6 月',
+      short: '4–6 月',
+      min: 4,
+      max: 6,
+      milk: false,
+      factor: [2.0, 2.0],
+      factorLabel: '生长系数 2.0（≥4 月龄）',
+      meals: '4 次（少量多餐）',
+      focus: [
+        '喂养：继续幼猫粮（粗蛋白 ≥30%），每日热量按 2.0 × RER；换粮用 7 天过渡，每周称重一次并按体况微调喂量。',
+        '健康：4–6 月龄进入换牙期，牙龈可能红肿、流涎；确认疫苗与驱虫记录，可按兽医建议讨论绝育时间。',
+        '行为：精力最旺盛的阶段，每天 2–3 次互动游戏并准备攀爬架；开始教它接受梳毛、刷牙和剪指甲。'
+      ]
+    },
+    {
+      id: 'junior',
+      label: '少年 6–12 月',
+      short: '6–12 月',
+      min: 6,
+      max: 12,
+      milk: false,
+      factor: [2.0, 2.0],
+      factorLabel: '生长系数 2.0（≥4 月龄）',
+      meals: '3 次',
+      focus: [
+        '喂养：12 月龄前继续幼猫粮或全阶段粮，每日热量按 2.0 × RER；接近 1 岁时逐步过渡到成猫粮，绝育后及时下调喂量。',
+        '健康：确认完成基础免疫与驱虫；多数猫在 6–9 月龄可绝育，术前禁食禁水听从兽医安排。',
+        '行为：青春期可能出现半夜嚎叫、想出门、扑咬；用游戏消耗精力、封窗并保持固定作息，不建议惩罚。'
+      ]
+    },
+    {
+      id: 'adult',
+      label: '成猫 1–7 岁',
+      short: '1–7 岁',
+      min: 12,
+      max: 84,
+      milk: false,
+      factor: [1.2, 1.4],
+      factorLabel: '绝育成猫 1.2–1.4（不活跃/易胖 1.0；未绝育 1.4–1.6）',
+      meals: '2 次（定时定量）',
+      focus: [
+        '喂养：成猫全价粮（干物质粗蛋白 ≥26%、粗脂肪 ≥9%），每日热量按 1.2–1.4 × RER 起步，零食 ≤每日热量的 10%；按体况评分每 2–4 周调整。',
+        '健康：每年 1 次体检与疫苗加强，每月体内外驱虫；7 岁前关注体重、口腔与下泌尿道（公猫尤其注意排尿）。',
+        '行为：每天 2 次、每次 10–15 分钟互动游戏，配合猫爬架、抓板和躲藏位；多猫家庭遵循「猫砂盆 = 猫数 + 1」。'
+      ]
+    },
+    {
+      id: 'mature',
+      label: '成熟 7–10 岁',
+      short: '7–10 岁',
+      min: 84,
+      max: 120,
+      milk: false,
+      factor: [1.0, 1.4],
+      factorLabel: '成猫系数 1.0–1.4（按体况与活动量调整）',
+      meals: '2–3 次（少量多餐）',
+      focus: [
+        '喂养：维持优质蛋白并保证饮水，热量按 1.0–1.4 × RER 并结合体况调整；若体重下降或食欲变差，不要自行限食，应尽快化验检查。',
+        '健康：建议每年 1–2 次体检，加做血常规、生化、尿检、血压与甲状腺检查；关注慢性肾病、HCM、甲亢、糖尿病与关节炎。',
+        '行为：提供低台阶、软垫与温暖猫窝；睡眠增加属正常，但躲藏、乱尿、叫唤或活动骤减要就医。'
+      ]
+    },
+    {
+      id: 'senior',
+      label: '老年 10 岁+',
+      short: '10 岁+',
+      min: 120,
+      max: 400,
+      milk: false,
+      factor: [1.0, 1.4],
+      factorLabel: '成猫系数 1.0–1.4（个体差异大，以体重趋势为准）',
+      meals: '2–3 次（少量多餐，必要时自由采食）',
+      focus: [
+        '喂养：优先高消化率优质蛋白与足够热量，少量多餐；肾脏或心脏有问题时按兽医处方调整蛋白、磷、钠，不自行买处方粮。',
+        '健康：每 6 个月体检一次（血常规、生化、尿检、血压、甲状腺）；每天观察饮水、尿量、食欲、体重与步态。',
+        '行为：环境保持稳定，猫砂盆边沿放低方便进出；提供止滑垫与加热垫，减少高处跳跃。'
+      ]
     }
   ],
 
@@ -99,6 +236,7 @@ window.CAT_BREEDS = {
       origin: '中国',
       lifespan: '12–18 年',
       weight: '3.5–6 kg',
+      weightKg: [3.5, 6],
       temperament: ['适应力强', '活泼', '亲人', '体质好'],
       summary: '本土自然繁衍的家猫总称，涵盖狸花、橘猫、三花、奶牛等花色；基因多样、适应力强，但橘猫易胖、公猫下泌尿道疾病仍需重点预防。',
       sections: [
@@ -150,6 +288,7 @@ window.CAT_BREEDS = {
       origin: '英国',
       lifespan: '12–17 年',
       weight: '4–8 kg',
+      weightKg: [4, 8],
       temperament: ['安静', '温和', '慢热', '亲人'],
       summary: '圆脸、厚绒短毛的“蓝猫”代表，性格安静慢热；最需要防范的是肥胖，以及肥厚性心肌病（HCM）与多囊肾（PKD）的定期筛查。',
       sections: [
@@ -201,6 +340,7 @@ window.CAT_BREEDS = {
       origin: '美国',
       lifespan: '14–18 年',
       weight: '3.5–7 kg',
+      weightKg: [3.5, 7],
       temperament: ['活泼', '亲人', '耐玩', '适应力强'],
       summary: '银虎斑、加白花色的常见家庭猫，体格结实、活跃耐玩；性格亲人但不黏人，需关注 HCM、PKD 与公猫泌尿健康。',
       sections: [
@@ -252,6 +392,7 @@ window.CAT_BREEDS = {
       origin: '美国',
       lifespan: '12–16 年',
       weight: '4.5–9 kg',
+      weightKg: [4.5, 9],
       temperament: ['温顺', '黏人', '安静', '亲人'],
       summary: '蓝眼重点色的大型半长毛猫，性格温顺黏人；大型晚熟，喂养要兼顾生长与控重，重点筛查 HCM，并做好长毛和软便护理。',
       sections: [
@@ -303,6 +444,7 @@ window.CAT_BREEDS = {
       origin: '泰国',
       lifespan: '12–18 年',
       weight: '3–5.5 kg',
+      weightKg: [3, 5.5],
       temperament: ['爱叫', '黏人', '活泼', '聪明'],
       summary: '短毛重点色、蓝眼的“话痨”猫，极黏人且怕冷；喂养偏高蛋白定时定量，重点留意呼吸道敏感、牙齿和老年肾病，别让它长时间独处。',
       sections: [
@@ -354,6 +496,7 @@ window.CAT_BREEDS = {
       origin: '美国',
       lifespan: '10–14 年',
       weight: '5–11 kg',
+      weightKg: [5, 11],
       temperament: ['温顺', '聪明', '亲人', '大只'],
       summary: '体型最大的家猫品种之一，长毛、大骨架、性格温和；生长慢、食量大，喂养要护关节控体重，重点筛查 HCM、脊髓性肌萎缩与髋关节问题。',
       sections: [
@@ -405,6 +548,7 @@ window.CAT_BREEDS = {
       origin: '伊朗（波斯）',
       lifespan: '12–16 年',
       weight: '3–5.5 kg',
+      weightKg: [3, 5.5],
       temperament: ['安静', '温顺', '懒散', '亲人'],
       summary: '长毛扁脸的代表品种，安静温顺但护理强度高：每日梳毛与擦眼、浅口碗喂养、控重，并重点筛查多囊肾（PKD）与短头相关呼吸/眼部问题。',
       sections: [
@@ -456,6 +600,7 @@ window.CAT_BREEDS = {
       origin: '美国',
       lifespan: '12–16 年',
       weight: '3–6 kg',
+      weightKg: [3, 6],
       temperament: ['安静', '黏人', '温顺', '慵懒'],
       summary: '波斯猫的短毛版本，圆脸扁鼻、性格安静黏人；日常护理比波斯省事，但短头呼吸、泪溢、角膜与 PKD 风险一样要重视。',
       sections: [
@@ -507,6 +652,7 @@ window.CAT_BREEDS = {
       origin: '英国（苏格兰）',
       lifespan: '11–15 年',
       weight: '3–6 kg',
+      weightKg: [3, 6],
       temperament: ['温顺', '安静', '亲人', '怕生'],
       summary: '折耳基因与软骨发育异常相关，所有折耳猫都有程度不等的骨软骨发育不良风险；养护核心是控体重、护关节、定期疼痛评估，不建议折耳×折耳繁育。',
       sections: [
@@ -558,6 +704,7 @@ window.CAT_BREEDS = {
       origin: '美国',
       lifespan: '12–15 年',
       weight: '2.5–4.5 kg',
+      weightKg: [2.5, 4.5],
       temperament: ['活泼', '亲人', '好奇', '聪明'],
       summary: '短腿长身的矮脚猫，活泼好奇；短肢会改变脊柱与关节受力，必须从小控体重、布置低矮家具，并避免与折耳基因叠加。',
       sections: [
@@ -609,6 +756,7 @@ window.CAT_BREEDS = {
       origin: '加拿大',
       lifespan: '10–15 年',
       weight: '3–5.5 kg',
+      weightKg: [3, 5.5],
       temperament: ['黏人', '活泼', '好奇', '亲人'],
       summary: '没有明显被毛的“无毛猫”，极度黏人怕冷；喂养能量需求偏高，护理重点是皮肤清洁、耳垢与保暖，并重点筛查 HCM 和皮肤问题。',
       sections: [
@@ -660,6 +808,7 @@ window.CAT_BREEDS = {
       origin: '英国',
       lifespan: '12–16 年',
       weight: '2.5–4.5 kg',
+      weightKg: [2.5, 4.5],
       temperament: ['黏人', '活泼', '调皮', '亲人'],
       summary: '大耳、卷毛、精灵脸的“小狗猫”，极度黏人、代谢旺盛且怕冷；耳道出油多，需重点留意遗传性肌病、皮肤与保暖。',
       sections: [
@@ -711,6 +860,7 @@ window.CAT_BREEDS = {
       origin: '英国',
       lifespan: '12–16 年',
       weight: '2.5–4 kg',
+      weightKg: [2.5, 4],
       temperament: ['活泼', '黏人', '好奇', '爱玩'],
       summary: '身材纤细、被毛呈波浪卷的“小猎犬”式家猫，活泼亲人、体脂低而怕冷；需注意保暖、皮肤清洁、耳垢与髌骨/心脏检查。',
       sections: [
@@ -762,6 +912,7 @@ window.CAT_BREEDS = {
       origin: '美国',
       lifespan: '12–16 年',
       weight: '4–7 kg',
+      weightKg: [4, 7],
       temperament: ['精力旺盛', '聪明', '好奇', '爱水'],
       summary: '带豹纹的短毛猫，运动量极大、智商高、爱玩水；关键不是“好看”而是给足垂直空间与互动，并做 PRA、PK 缺乏与 HCM 筛查。',
       sections: [
@@ -813,6 +964,7 @@ window.CAT_BREEDS = {
       origin: '俄罗斯',
       lifespan: '15–20 年',
       weight: '3–5.5 kg',
+      weightKg: [3, 5.5],
       temperament: ['安静', '敏感', '亲人', '怕生'],
       summary: '银蓝色双层短毛、绿眼，安静敏感、对陌生人警惕；体质总体健康长寿，但怕环境变动，需防应激性膀胱炎与发胖。',
       sections: [
@@ -864,6 +1016,7 @@ window.CAT_BREEDS = {
       origin: '挪威',
       lifespan: '12–16 年',
       weight: '4–9 kg',
+      weightKg: [4, 9],
       temperament: ['独立', '活跃', '亲人', '温顺'],
       summary: '厚实双层长毛、大骨架的北欧自然品种，独立又亲人、善攀爬；大型晚熟需控重护关节，重点筛查糖原贮积病 IV 型、HCM 与髋关节发育不良。',
       sections: [
@@ -915,6 +1068,7 @@ window.CAT_BREEDS = {
       origin: '俄罗斯',
       lifespan: '12–16 年',
       weight: '4–9 kg',
+      weightKg: [4, 9],
       temperament: ['亲人', '安静', '活跃', '温顺'],
       summary: '俄罗斯原生大型长毛猫，三层被毛、性格温和亲人；食量大易胖，重点筛查 HCM 与 PKD2，并理性看待“低敏猫”宣传。',
       sections: [
@@ -966,6 +1120,7 @@ window.CAT_BREEDS = {
       origin: '埃塞俄比亚（历史称阿比西尼亚）',
       lifespan: '12–16 年',
       weight: '3–5 kg',
+      weightKg: [3, 5],
       temperament: ['极活泼', '聪明', '好奇', '黏人'],
       summary: '短毛细纹、体态修长的“小猎豹”，永远精力充沛、极需互动；重点筛查进行性视网膜萎缩、丙酮酸激酶缺乏与家族性淀粉样变性。',
       sections: [
@@ -1017,6 +1172,7 @@ window.CAT_BREEDS = {
       origin: '美国（阿比西尼亚猫的长毛突变）',
       lifespan: '12–16 年',
       weight: '3–5 kg',
+      weightKg: [3, 5],
       temperament: ['活泼', '聪明', '亲人', '好奇'],
       summary: '长毛版的阿比西尼亚猫，蓬松狐尾、活泼聪明；喂养需兼顾高蛋白与防毛球，遗传筛查与阿比西尼亚一致，重点查视网膜、PK 缺乏与淀粉样变性。',
       sections: [
@@ -1068,6 +1224,7 @@ window.CAT_BREEDS = {
       origin: '美国（暹罗猫的长毛突变）',
       lifespan: '12–18 年',
       weight: '3–5 kg',
+      weightKg: [3, 5],
       temperament: ['爱叫', '黏人', '活泼', '聪明'],
       summary: '长毛版暹罗猫，丝滑半长毛、蓝眼重点色，一样爱叫黏人；喂养与暹罗相近，额外要做好长毛防毛球和保暖。',
       sections: [
@@ -1119,6 +1276,7 @@ window.CAT_BREEDS = {
       origin: '英国 / 美国（波斯与暹罗的杂交培育）',
       lifespan: '12–16 年',
       weight: '3–5.5 kg',
+      weightKg: [3, 5.5],
       temperament: ['安静', '温顺', '黏人', '懒散'],
       summary: '波斯猫的重点色长毛类型，安静温顺；同时继承波斯的扁脸结构、PKD 风险与暹罗的重点色，护理重点是每日梳毛擦眼、控重和筛查多囊肾。',
       sections: [
@@ -1170,6 +1328,7 @@ window.CAT_BREEDS = {
       origin: '英国（波斯猫的银色/金色被毛类型）',
       lifespan: '12–16 年',
       weight: '3–5.5 kg',
+      weightKg: [3, 5.5],
       temperament: ['安静', '干净', '温顺', '慢热'],
       summary: '通常归为波斯猫的银色或金色长毛色系（部分协会单独登记），被毛蓬松、眼周有“眼线”；扁脸程度往往比极端波斯稍轻，但 PKD、泪溢与毛球仍需重视。',
       sections: [
@@ -1221,6 +1380,7 @@ window.CAT_BREEDS = {
       origin: '缅甸 / 法国',
       lifespan: '12–16 年',
       weight: '4–6.5 kg',
+      weightKg: [4, 6.5],
       temperament: ['温顺', '亲人', '安静', '好奇'],
       summary: '重点色加“白手套”的半长毛猫，蓝眼、性格温顺亲人；被毛丝滑打结少，护理比波斯轻松，但仍需关注 HCM、PKD 与老年肾脏问题。',
       sections: [
@@ -1272,6 +1432,7 @@ window.CAT_BREEDS = {
       origin: '土耳其',
       lifespan: '12–17 年',
       weight: '3–5 kg',
+      weightKg: [3, 5],
       temperament: ['聪明', '活泼', '亲人', '爱撒娇'],
       summary: '单层丝质长毛、体态优雅的土耳其自然品种，聪明活泼；被毛打结少但怕冷，需关注遗传性共济失调、HCM 与白色蓝眼个体的耳聋风险。',
       sections: [
@@ -1323,6 +1484,7 @@ window.CAT_BREEDS = {
       origin: '土耳其',
       lifespan: '12–16 年',
       weight: '4–8 kg',
+      weightKg: [4, 8],
       temperament: ['活泼', '爱水', '聪明', '亲人'],
       summary: '以“爱玩水”出名的半长毛土耳其猫，体格结实、活动量大；需注意控重、玩水后的干燥护理，并了解罕见的肠病性肢端皮炎与 HCM 风险。',
       sections: [
@@ -1374,6 +1536,7 @@ window.CAT_BREEDS = {
       origin: '英国马恩岛',
       lifespan: '12–15 年',
       weight: '3.5–6 kg',
+      weightKg: [3.5, 6],
       temperament: ['温顺', '安静', '亲人', '活泼'],
       summary: '原产马恩岛的无尾猫，性格温顺像小狗；无尾基因可能累及骶尾神经，需重点观察步态、排便排尿，控重护脊柱，购买前查看尾部与体检。',
       sections: [
@@ -1425,6 +1588,7 @@ window.CAT_BREEDS = {
       origin: '日本',
       lifespan: '13–17 年',
       weight: '3–5 kg',
+      weightKg: [3, 5],
       temperament: ['活泼', '聪明', '爱叫', '亲人'],
       summary: '尾巴像兔尾一样短卷的日本自然品种，活泼聪明、爱叫；短尾是自然突变，通常不影响脊柱，但仍要留意尾部皮肤与常规体检。',
       sections: [
@@ -1476,6 +1640,7 @@ window.CAT_BREEDS = {
       origin: '美国',
       lifespan: '12–16 年',
       weight: '3–5 kg',
+      weightKg: [3, 5],
       temperament: ['亲人', '活泼', '聪明', '温顺'],
       summary: '耳朵向后卷曲的美国品种，性格亲人活泼；卷耳来自耳软骨特征，耳道更易积垢和发炎，护理重点是耳部检查，不要强行拉直耳朵。',
       sections: [
@@ -1527,6 +1692,7 @@ window.CAT_BREEDS = {
       origin: '新加坡',
       lifespan: '12–15 年',
       weight: '2–3.5 kg',
+      weightKg: [2, 3.5],
       temperament: ['好奇', '活泼', '亲人', '安静'],
       summary: '体型最小的家猫品种之一，大眼大耳、短毛贴体，好奇活泼；食量小要防幼猫低血糖，口腔牙周问题与心脏筛查需重视。',
       sections: [
@@ -1578,6 +1744,7 @@ window.CAT_BREEDS = {
       origin: '缅甸 / 美国',
       lifespan: '12–16 年',
       weight: '3–5.5 kg',
+      weightKg: [3, 5.5],
       temperament: ['黏人', '活泼', '爱叫', '亲人'],
       summary: '短毛丝滑、身材结实的“小狗猫”，极度黏人、食欲旺盛；喂养首要是防肥胖，重点了解遗传性低钾性多发性肌病、糖尿病与 HCM。',
       sections: [
